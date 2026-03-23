@@ -1,6 +1,6 @@
 var express = require('express');
 var router = express.Router();
-var logsModel = require('./logsModel'); // käytä oikeaa polkua
+var logsModel = require('./logsModel');
 
 router.get('/:accountId', function (req, res) {
   console.log("Logs route hit, accountId:", req.params.accountId);
@@ -23,38 +23,5 @@ router.get('/:accountId', function (req, res) {
     });
   });
 });
-
-//*/
-
-/*
-
-//  TESTI \/ \/
-
-router.get('/:accountId', function (req, res) {
-  console.log("Logs route hit:", req.params.accountId);
-
-  res.json({
-    accountId: req.params.accountId,
-    count: 2,
-    items: [
-      {
-        id: 1,
-        type: "deposit",
-        amount: 100,
-        created_at: "2026-03-23",
-        description: "Test deposit"
-      },
-      {
-        id: 2,
-        type: "withdraw",
-        amount: 50,
-        created_at: "2026-03-22",
-        description: "ATM withdraw"
-      }
-    ]
-  });
-});
-
-*/
 
 module.exports = router;
