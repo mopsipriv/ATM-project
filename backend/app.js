@@ -10,6 +10,7 @@ var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var loginRouter = require('./routes/login');
 var transactionsRouter = require('./routes/transactions');
+var logsRouter = require('./routes/logs');
 
 var app = express();
 
@@ -23,5 +24,6 @@ app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/login', loginRouter);
 app.use('/transactions', transactionsRouter);
+app.use('/logs', logsRouter);
 
 module.exports = app;
