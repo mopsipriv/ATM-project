@@ -11,6 +11,7 @@ var usersRouter = require('./routes/users');
 var loginRouter = require('./routes/login');
 var transactionsRouter = require('./routes/transactions');
 var logsRouter = require('./routes/logs');
+var authMiddleware = require('./middleware/auth');
 
 var app = express();
 
@@ -23,7 +24,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/login', loginRouter);
-app.use('/transactions', transactionsRouter);
-app.use('/logs', logsRouter);
+app.use('/transactions', authMiddleware, transactionsRouter);
+app.use('/logs', authMiddleware, logsRouter);
 
 module.exports = app;
