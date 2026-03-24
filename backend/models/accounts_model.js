@@ -17,6 +17,6 @@ const accounts ={
         return db.query("delete from user where user_id = ?",[un], callback);
     }
 }
-
+ 
 module.exports=accounts;
 

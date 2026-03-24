@@ -47,5 +47,5 @@ router.get('/:id_account', function (req, res) {
     });
   });
 });
-
+ 
 module.exports = router;

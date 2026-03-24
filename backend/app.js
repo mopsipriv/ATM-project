@@ -36,5 +36,5 @@ app.listen(port, function() {
 
 app.use('/transactions', authMiddleware, transactionsRouter);
 app.use('/logs', authMiddleware, logsRouter);
-
+ 
 module.exports = app;

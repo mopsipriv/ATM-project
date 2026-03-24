@@ -62,5 +62,5 @@ function generateToken(id_card)
 {
     return jwt.sign({id_card}, process.env.MY_SECRET,{'expiresIn':'1800s'});
 }
-
+ 
 module.exports=router;

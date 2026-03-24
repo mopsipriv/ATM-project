@@ -55,6 +55,6 @@ accounts.getOneAccount(request.params.card_number, function(err,result){
 })
 
 });
-
+ 
 module.exports=router;
 
