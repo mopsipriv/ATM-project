@@ -5,13 +5,14 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 const pool = require('./db');
+const port = 3000;
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
 var loginRouter = require('./routes/login');
 var transactionsRouter = require('./routes/transactions');
 var logsRouter = require('./routes/logs');
-
+var accountsRouter = require('./routes/accounts');
 var app = express();
 
 app.use(logger('dev'));
@@ -25,5 +26,10 @@ app.use('/users', usersRouter);
 app.use('/login', loginRouter);
 app.use('/transactions', transactionsRouter);
 app.use('/logs', logsRouter);
+app.use('/accounts', accountsRouter)
+
+app.listen(port, function() {
+  console.log('Serveri pyörii portissa 3000');
+});
 
 module.exports = app;
