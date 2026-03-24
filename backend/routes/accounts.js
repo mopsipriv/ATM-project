@@ -3,6 +3,22 @@ var router = express.Router();
 var accounts=require('../models/accounts_model');
 
 
+router.delete("/info/:id_user/delete", function(request, response){
+
+accounts.deleteOneAccount(request.params.id_user, function(err,result){
+
+    if(err){
+        response.send(err);
+    }
+    else{
+        response.json(result);
+    }
+
+});
+}
+
+
+
 router.get("/info", function(request, response){
 
 accounts.getAllAccounts(function(err,result){
