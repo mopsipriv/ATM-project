@@ -1,12 +1,8 @@
 const express=require('express');
-//const dotenv=require('dotenv');
 const jwt=require('jsonwebtoken');
 const bcrypt=require('bcryptjs');
 const router=express.Router();
 const cards=require('../models/cardModel');
-
-//seuraava on jo app.js tiedostossa
-//dotenv.config();
 
 router.post('/', function(request, response)
 {
