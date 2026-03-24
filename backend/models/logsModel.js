@@ -1,4 +1,4 @@
-const db = require('../../db');
+const db = require('../db');
 
 const logs = {
   getLogs: function(id_account, callback) {
