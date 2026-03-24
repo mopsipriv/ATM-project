@@ -1,8 +1,11 @@
 var express = require('express');
 var router = express.Router();
 var accounts=require('../models/accounts_model');
-
-
+/*
+router.post("/info/add", function(request,response){
+accounts.add(request.params.)
+})
+*/
 router.delete("/info/:id_user/delete", function(request, response){
 
 accounts.deleteOneAccount(request.params.id_user, function(err,result){
@@ -15,7 +18,7 @@ accounts.deleteOneAccount(request.params.id_user, function(err,result){
     }
 
 });
-}
+});
 
 
 

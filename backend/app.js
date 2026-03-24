@@ -13,6 +13,8 @@ var loginRouter = require('./routes/login');
 var transactionsRouter = require('./routes/transactions');
 var logsRouter = require('./routes/logs');
 var accountsRouter = require('./routes/accounts');
+var authMiddleware = require('./middleware/auth');
+
 var app = express();
 
 app.use(logger('dev'));
@@ -27,9 +29,12 @@ app.use('/login', loginRouter);
 app.use('/transactions', transactionsRouter);
 app.use('/logs', logsRouter);
 app.use('/accounts', accountsRouter)
-
+/*
 app.listen(port, function() {
   console.log('Serveri pyörii portissa 3000');
-});
+}); */
+
+app.use('/transactions', authMiddleware, transactionsRouter);
+app.use('/logs', authMiddleware, logsRouter);
 
 module.exports = app;

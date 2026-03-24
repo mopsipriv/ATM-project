@@ -12,7 +12,7 @@ if(request.body.id_account && request.body.amount){
 
     transactionModel.deposit(id_account,amount,function(err,result){
         if(err){
-            return response.status(500).json({"error":"palvelinvirhe"});
+            return response.status(500).json({"error":"Server error"});
         }
         else{
             console.log("Success in database");
@@ -21,7 +21,7 @@ if(request.body.id_account && request.body.amount){
     });
     }
     else{
-        return response.status(401).json({"message":"missing account or amount"});
+        return response.status(401).json({"message":"Missing account or amount"});
     }
 });
 
@@ -35,7 +35,7 @@ if(request.body.id_account && request.body.amount){
 
     transactionModel.withdraw(id_account,amount,function(err,result){
         if(err){
-            return response.status(500).json({"error":"palvelinvirhe"});
+            return response.status(500).json({"error":"Server error"});
         }
         if (result.affectedRows === 0) {
             return response.status(400).json({ "message": "Not enough money or invalid account" });
@@ -44,7 +44,7 @@ if(request.body.id_account && request.body.amount){
     });
     }
     else{
-        return response.status(401).json({"message":"missing account or amount"});
+        return response.status(401).json({"message":"Missing account or amount"});
     }
 });
 

@@ -2,6 +2,9 @@ const db = require('../db');
 
 const transaction = {
     deposit: function(id_account, amount, callback) {
+        if(amount<=0){
+            return callback(new Error("Amount must be positive number"));
+        }
         return db.query(
             "UPDATE accounts SET balance = balance + ? WHERE id_account = ?",
             [amount, id_account],
@@ -24,8 +27,11 @@ const transaction = {
     },
 
     withdraw: function(id_account, amount, callback) {
+        if(amount<=0 || amount%5!=0){
+            return callback(new Error("Amount must be positive number. Withdraw fail!"));
+        }
         return db.query(
-            "UPDATE accounts SET balance = balance - ? WHERE id_account = ? AND balance >= ?",
+            "UPDATE accounts SET balance = balance - ? WHERE id_account = ? AND (balance+credit_limit) >= ?",
             [amount, id_account, amount],
             function(err, result) {
                 if (err)
