@@ -2,29 +2,29 @@ var express = require('express');
 var router = express.Router();
 var logsModel = require('./logsModel');
 
-router.get('/:accountId', function (req, res) {
-  console.log("Logs reitti, accountId:", req.params.accountId);
+router.get('/:id_account', function (req, res) {
+  console.log("Logs reitti, id_account:", req.params.id_account);
 
-  var accountId = parseInt(req.params.accountId, 10);
+  var id_account = parseInt(req.params.id_account, 10);
 
-  if (isNaN(accountId)) {
+  if (isNaN(id_account)) {
     return res.status(400).json({ error: 'Invalid accountId' });
   }
 
-  const userAccountId = req.user?.accountId;
+  const userAccountId = req.user?.id_account;
 
-  if (!userAccountId || userAccountId !== accountId) {
+  if (!userAccountId || userAccountId !== id_account) {
     return res.status(403).json({ error: 'No access' });
   }
 
-  logsModel.getLogs(accountId, function(err, rows) {
+  logsModel.getLogs(id_account, function(err, rows) {
     if (err) {
       console.error('Database error:', err);
       return res.status(500).json({ error: 'Database error' });
     }
 
     res.json({
-      accountId: accountId,
+      id_account: id_account,
       count: rows.length,
       items: rows
     });

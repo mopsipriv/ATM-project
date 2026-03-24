@@ -1,7 +1,7 @@
 const db = require('../../db');
 
 const logs = {
-  getLogs: function(accountId, callback) {
+  getLogs: function(id_account, callback) {
     const sql = `
       SELECT id_transaction, id_account, operation_type, amount, transaction_time
       FROM transactions
@@ -9,7 +9,7 @@ const logs = {
       ORDER BY transaction_time DESC
       LIMIT 10
     `;
-    return db.query(sql, [accountId], callback);
+    return db.query(sql, [id_account], callback);
   }
 };
 
