@@ -5,12 +5,12 @@ const transactionModel = require('../models/transaction_model');
 router.post('/deposit',function(request,response){
     console.log(request.body);
 
-if(request.body.accountId && request.body.amount){
-    const accountId=request.body.accountId;
+if(request.body.id_account && request.body.amount){
+    const id_account=request.body.id_account;
     const amount=request.body.amount;
-    console.log("Data is found:", accountId,amount);
+    console.log("Data is found:", id_account,amount);
 
-    transactionModel.deposit(accountId,amount,function(err,result){
+    transactionModel.deposit(id_account,amount,function(err,result){
         if(err){
             return response.status(500).json({"error":"palvelinvirhe"});
         }
@@ -28,12 +28,12 @@ if(request.body.accountId && request.body.amount){
 router.post('/withdraw',function(request,response){
     console.log(request.body);
 
-if(request.body.accountId && request.body.amount){
-    const accountId=request.body.accountId;
+if(request.body.id_account && request.body.amount){
+    const id_account=request.body.id_account;
     const amount=request.body.amount;
-    console.log("Data is found:", accountId,amount);
+    console.log("Data is found:", id_account,amount);
 
-    transactionModel.withdraw(accountId,amount,function(err,result){
+    transactionModel.withdraw(id_account,amount,function(err,result){
         if(err){
             return response.status(500).json({"error":"palvelinvirhe"});
         }
