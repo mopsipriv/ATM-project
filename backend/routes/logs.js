@@ -1,6 +1,6 @@
-var express = require('express');
-var router = express.Router();
-var logsModel = require('./logsModel');
+const express = require('express');
+const router = express.Router();
+const logsModel = require('../models/logsModel');
 
 router.get('/:id_account', function (req, res) {
   console.log("Logs reitti, id_account:", req.params.id_account);
