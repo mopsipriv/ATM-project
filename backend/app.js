@@ -15,6 +15,31 @@ var logsRouter = require('./routes/logs');
 var accountsRouter = require('./routes/accounts');
 var cardsRouter = require('./routes/cards');
 var authMiddleware = require('./middleware/auth');
+const swaggerDocsData = require('./docs/openapi');
+
+
+const swaggerOptions = {
+  definition: {
+    openapi: '3.0.0',
+    info: {
+      title: 'ATM API',
+      version: '1.0.0',
+      description: 'API for Bank Project',
+    },
+    servers: [{ url: 'http://localhost:3000' }],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        }
+      }
+    },
+    paths: swaggerDocsData 
+  },
+  apis: [],
+};
 
 var app = express();
 
@@ -27,8 +52,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/login', loginRouter);
-//app.use('/transactions', transactionsRouter);
-//app.use('/logs', logsRouter);
+app.use('/transactions', transactionsRouter);
+app.use('/logs', logsRouter);
 app.use('/accounts', accountsRouter);
 app.use('/cards', cardsRouter);
 
@@ -39,5 +64,11 @@ app.listen(port, function() {
 
 app.use('/transactions', authMiddleware, transactionsRouter);
 app.use('/logs', authMiddleware, logsRouter);
+
+const swaggerUI = require('swagger-ui-express');
+const swaggerJsDoc = require('swagger-jsdoc');
+
+const swaggerDocs = swaggerJsDoc(swaggerOptions);
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerDocs));
  
 module.exports = app;

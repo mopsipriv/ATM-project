@@ -1,0 +1,67 @@
+module.exports = {
+  "/transactions/withdraw": {
+    "post": {
+      "summary": "Cash withdrawal",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id_account": { "type": "integer", "example": 1 },
+                "amount": { "type": "number", "example": 50 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "Money withdrawn successfully" },
+        "400": { "description": "Incorrect amount (20/50 multiple) or insufficient funds" },
+        "401": { "description": "Authorization error (token needed)" }
+      }
+    }
+  },
+  "/transactions/deposit": {
+    "post": {
+      "summary": "Cash deposit",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id_account": { "type": "integer", "example": 1 },
+                "amount": { "type": "number", "example": 100 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "The balance has been replenished" }
+      }
+    }
+  },
+  "/logs/{id_account}": {
+    "get": {
+      "summary": "Operation history",
+      "tags": ["Logs"],
+      "security": [{ "bearerAuth": [] }],
+      "parameters": [
+        { "name": "id_account", "in": "path", "required": true, "schema": { "type": "integer" } },
+        { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 10 } },
+        { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } }
+      ],
+      "responses": {
+        "200": { "description": "List of transactions" }
+      }
+    }
+  }
+};
