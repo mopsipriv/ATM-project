@@ -7,7 +7,7 @@ const cards = {
     // READ ALL
     getAll: function(callback) 
     {
-        return db.query("SELECT id_card, card_number, locked, attempts, id_user FROM cards", callback);
+        return db.query("SELECT id_card, card_number, pin_hash,locked, attempts, id_user FROM cards", callback);
     },
 
     // READ ONE by id_card

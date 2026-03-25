@@ -125,6 +125,48 @@ module.exports = {
     }
   },
   "/cards": {
+    "get": {
+      "summary": "Get all cards (Admin only)",
+      "tags": ["Cards"],
+      "parameters": [
+        { 
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": { "type": "integer", "example": 10 } 
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": { "type": "integer", "example": 0 }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "List of all cards",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id_card": { "type": "integer", "example": 1 },
+                    "card_number": { "type": "string", "example": "1234567890123456" },
+                    "pin_hash": { "type": "string", "example": "$2b$12$lyaZuQ8yZzjvVM9mO0Plt.4mAlC5CnPcDY77jbn3FmclADuphod4K" },
+                    "locked": { "type": "integer", "example": 0 },
+                    "attempts": { "type": "integer", "example": 0 },
+                    "id_user": { "type": "integer", "example": 1 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "500": { "description": "Server error" }
+      }
+    },
     "post": {
       "summary": "Create new card",
       "tags": ["Cards"],
