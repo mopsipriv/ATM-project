@@ -129,11 +129,11 @@ module.exports = {
       "summary": "Get all cards (Admin only)",
       "tags": ["Cards"],
       "parameters": [
-        { 
+        {
           "name": "limit",
           "in": "query",
           "required": false,
-          "schema": { "type": "integer", "example": 10 } 
+          "schema": { "type": "integer", "example": 10 }
         },
         {
           "name": "offset",
@@ -198,33 +198,33 @@ module.exports = {
       "summary": "Get card by ID",
       "tags": ["Cards"],
       "parameters": [
-      {
-        "name": "id_card",
-        "in": "path",
-        "required": true,
-        "description": "Card ID",
-        "schema": { "type": "integer", "example": 6 }
-      }
+        {
+          "name": "id_card",
+          "in": "path",
+          "required": true,
+          "description": "Card ID",
+          "schema": { "type": "integer", "example": 6 }
+        }
       ],
       "responses": {
         "200": {
-        "description": "Card details",
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "id": { "type": "integer", "example": 6 },
-                "card_number": { "type": "string", "example": "1234567890123456" },
-                "pin_hash": { "type": "string", "example": "$2b$12$lyaZuQ8yZzjvVM9mO0Plt.4mAlC5CnPcDY77jbn3FmclADuphod4K" },
-                "locked": { "type": "integer", "example": 0 },
-                "attempts": { "type": "integer", "example": 0 },
-                "id_user": { "type": "integer", "example": 1 }
+          "description": "Card details",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "integer", "example": 6 },
+                  "card_number": { "type": "string", "example": "1234567890123456" },
+                  "pin_hash": { "type": "string", "example": "$2b$12$lyaZuQ8yZzjvVM9mO0Plt.4mAlC5CnPcDY77jbn3FmclADuphod4K" },
+                  "locked": { "type": "integer", "example": 0 },
+                  "attempts": { "type": "integer", "example": 0 },
+                  "id_user": { "type": "integer", "example": 1 }
+                }
               }
             }
           }
-        }
-      },
+        },
         "404": { "description": "Card not found" },
         "500": { "description": "Server error" }
       }
@@ -281,7 +281,25 @@ module.exports = {
       }
     }
   },
-  
+  "/cards/{id_card}/unlock": {
+    "put": {
+      "summary": "Unlock a locked card (Admin only)",
+      "tags": ["Cards"],
+      "parameters": [
+        {
+          "name": "id_card",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "example": 6 }
+        }
+      ],
+      "responses": {
+        "200": { "description": "Card unlocked successfully" },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
+    }
+  },
   '/accounts/info': {
     get: {
       tags: ['Accounts'],
@@ -380,5 +398,4 @@ module.exports = {
       }
     }
   }
-
 };

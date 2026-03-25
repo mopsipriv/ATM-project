@@ -54,8 +54,7 @@ const cards = {
         return db.query("SELECT id_card, pin_hash, locked, attempts FROM cards WHERE card_number = ?", [card_number], callback);
     },
 
-    // FOR LATER VVVVVVV
-    // Update attempts/locked directly 
+    // Update attempts/locked
     updateAttempts: function(id_card, attempts, locked, callback) 
     {
         return db.query("UPDATE cards SET attempts = ?, locked = ? WHERE id_card = ?", [attempts, locked, id_card], callback);

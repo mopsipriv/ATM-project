@@ -55,6 +55,25 @@ router.post('/', function(req, res)
     });
 });
 
+// PUT unlock card by id
+router.put('/:id_card/unlock', function(req, res)
+{
+    cards.resetAttempts(req.params.id_card, function(err, result)
+    {
+        if (err)
+        {
+            return res.status(500).json({ error: 'Server error' });
+        }
+
+        if (result.affectedRows === 0)
+        {
+            return res.status(404).json({ error: 'Card not found' });
+        }
+
+        return res.status(200).json({ message: 'Card unlocked successfully' });
+    });
+});
+
 // PUT update card by id
 router.put('/:id_card', function(req, res) 
 {
