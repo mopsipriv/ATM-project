@@ -228,7 +228,40 @@ module.exports = {
         "404": { "description": "Card not found" },
         "500": { "description": "Server error" }
       }
+    },
+    "put": {
+      "summary": "Update card details",
+      "tags": ["Cards"],
+      "parameters": [
+        {
+          "name": "id_card",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "example": 6 }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin": { "type": "string", "example": "1234" },
+                "locked": { "type": "integer", "example": 0 },
+                "id_user": { "type": "integer", "example": 1 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "Card updated successfully" },
+        "400": { "description": "Invalid input data" },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
     }
   }
-
 };
