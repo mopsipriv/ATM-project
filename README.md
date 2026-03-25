@@ -17,44 +17,54 @@ Tämä projekti on pankkiautomaatti järjestelmä joka on tehty TVT25/OAMK sovel
 
 ![MopsiMopsi](https://github.com/user-attachments/assets/a1c3aaa7-0332-4eca-9c5f-f7bc89e488ef)
 
-## Käyttöönotto :battery:  
+## Käyttöönotto
 
-asenna kaikki tarvittava jne
+asenna kaikki tarvittava jne (-work in progress-)
 
-## Backend :battery:  
+## Backend  
 
-onko ok että tekee näin, sitte noihin kaikkien tiedostojen alle kirjottaa mitä ne tekkee
-- Models
-  - account_model.js
-    
-  - cardModel.js
-    
-  - logsModel.js
-    
-  - transaction_model.js
+API:ssa on käytössä seuraavat sovellukset, Docker, Swagger, Mysql, node.js ja express.js
 
-- Routes
-  - accounts.js
-    
-  - cards.js
-    
-  - index.js
-    
-  - login.js
-    
-  - logs.js
-    
-  - transactions.js
-    
-  - users.js
-    
-  - app.js
-    
-  - db.js
+Sovelluksen käynnistyttyä, käyttäjä kirjautuu sisään ja hänelle luodaan istunnon ajaksi token. Sisäänkirjautuneena käyttäjä voi nostaa ja tallettaa rahaa, sekä katsoa hänen lokeja kaikesta mitä hän on tehnyt istunnollaan. Uloskurjauduttua käyttäjän tokenin tiedot poistetaan ja uudelleenkirjauduttua käyttäjälle luodaan uusi token. Vain tilin käyttäjä voi katsoa hänen lokejaan.
 
-## Endpointit :battery:  
+```
+├───backend
+│app.js
+│db.js
+│package-lock.json
+│package.json
+│
+│───docs
+│   │openapi.js
+│
+│───middleware
+│   │auth.js
+│
+│───models
+│    │accounts_model.js
+│    │cardModel.js
+│    │logsModel.js
+│    │transaction_model.js
+│
+├───public
+│    │index.html
+│
+└───stylesheets
+│    │style.css
+│
+└───routes
+     │ accounts.js
+     │ cards.js
+     │ index.js
+     │ login.js
+     │ logs.js
+     │ transactions.js
+     │ users.js
+```
 
-tietoa
+## Endpointit
+
+tietoa en tiiä mitä kaikkea pittää laittaa :( -topi
 
 ## ER-kaavio :chart_with_upwards_trend:  
 
