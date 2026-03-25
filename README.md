@@ -1,3 +1,8 @@
-# Group 1 Project
+# Pankkiautomaatti sovellusprojekti
 
-teseti
+Ryhmä: SPO01
+Tekijät, Andrei Tsiptsou, Paulus Määttä, Christopher Mikhaltsevitch, Topi Kuha
+
+pomo, andrei
+right hand man, toponen
+
