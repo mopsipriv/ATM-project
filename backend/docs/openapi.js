@@ -216,9 +216,9 @@ module.exports = {
               "properties": {
                 "id": { "type": "integer", "example": 6 },
                 "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin_hash": { "type": "string", "example": "$2b$12$lyaZuQ8yZzjvVM9mO0Plt.4mAlC5CnPcDY77jbn3FmclADuphod4K" },
                 "locked": { "type": "integer", "example": 0 },
                 "attempts": { "type": "integer", "example": 0 },
-                "pin": { "type": "string", "example": "1234" },
                 "id_user": { "type": "integer", "example": 1 }
               }
             }
