@@ -1,0 +1,284 @@
+module.exports = {
+  "/transactions/withdraw": {
+    "post": {
+      "summary": "Cash withdrawal",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id_account": { "type": "integer", "example": 1 },
+                "amount": { "type": "number", "example": 50 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "Money withdrawn successfully" },
+        "400": { "description": "Incorrect amount (20/50 multiple) or insufficient funds" },
+        "401": { "description": "Authorization error (token needed)" }
+      }
+    }
+  },
+  "/transactions/deposit": {
+    "post": {
+      "summary": "Cash deposit",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id_account": { "type": "integer", "example": 1 },
+                "amount": { "type": "number", "example": 100 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "The balance has been replenished" }
+      }
+    }
+  },
+  "/logs/{id_account}": {
+    "get": {
+      "summary": "Operation history",
+      "tags": ["Logs"],
+      "security": [{ "bearerAuth": [] }],
+      "parameters": [
+        { "name": "id_account", "in": "path", "required": true, "schema": { "type": "integer" } },
+        { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 10 } },
+        { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } }
+      ],
+      "responses": {
+        "200": { "description": "List of transactions" }
+      }
+    }
+  },
+  "/transactions/{id}": {
+    "put": {
+      "summary": "Update transaction (Admin only)",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "amount": { "type": "number" },
+                "operation_type": { "type": "string" },
+                "id_account": { "type": "integer" }
+              }
+            }
+          }
+        }
+      },
+      "responses": { "200": { "description": "Updated" } }
+    },
+    "delete": {
+      "summary": "Delete transaction",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "responses": { "200": { "description": "Deleted" } }
+    }
+  },
+  "/login": {
+    "post": {
+      "summary": "User login",
+      "tags": ["Authentication"],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": ["card_number", "pin"],
+              "properties": {
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin": { "type": "string", "example": "1234" }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "Login successful" },
+        "401": { "description": "Invalid credentials" },
+        "500": { "description": "Server error" }
+      }
+    }
+  },
+  "/cards": {
+    "get": {
+      "summary": "Get all cards (Admin only)",
+      "tags": ["Cards"],
+      "parameters": [
+        { 
+          "name": "limit",
+          "in": "query",
+          "required": false,
+          "schema": { "type": "integer", "example": 10 } 
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "required": false,
+          "schema": { "type": "integer", "example": 0 }
+        }
+      ],
+      "responses": {
+        "200": {
+          "description": "List of all cards",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id_card": { "type": "integer", "example": 1 },
+                    "card_number": { "type": "string", "example": "1234567890123456" },
+                    "pin_hash": { "type": "string", "example": "$2b$12$lyaZuQ8yZzjvVM9mO0Plt.4mAlC5CnPcDY77jbn3FmclADuphod4K" },
+                    "locked": { "type": "integer", "example": 0 },
+                    "attempts": { "type": "integer", "example": 0 },
+                    "id_user": { "type": "integer", "example": 1 }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "500": { "description": "Server error" }
+      }
+    },
+    "post": {
+      "summary": "Create new card",
+      "tags": ["Cards"],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": ["card_number", "pin", "id_user"],
+              "properties": {
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin": { "type": "string", "example": "1234" },
+                "id_user": { "type": "integer", "example": 1 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": { "description": "Card created successfully" },
+        "400": { "description": "Invalid input data" },
+        "500": { "description": "Server error" }
+      }
+    }
+  },
+  "/cards/{id_card}": {
+    "get": {
+      "summary": "Get card by ID",
+      "tags": ["Cards"],
+      "parameters": [
+      {
+        "name": "id_card",
+        "in": "path",
+        "required": true,
+        "description": "Card ID",
+        "schema": { "type": "integer", "example": 6 }
+      }
+      ],
+      "responses": {
+        "200": {
+        "description": "Card details",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "integer", "example": 6 },
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin_hash": { "type": "string", "example": "$2b$12$lyaZuQ8yZzjvVM9mO0Plt.4mAlC5CnPcDY77jbn3FmclADuphod4K" },
+                "locked": { "type": "integer", "example": 0 },
+                "attempts": { "type": "integer", "example": 0 },
+                "id_user": { "type": "integer", "example": 1 }
+              }
+            }
+          }
+        }
+      },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
+    },
+    "put": {
+      "summary": "Update card details",
+      "tags": ["Cards"],
+      "parameters": [
+        {
+          "name": "id_card",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "example": 6 }
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin": { "type": "string", "example": "1234" },
+                "locked": { "type": "integer", "example": 0 },
+                "id_user": { "type": "integer", "example": 1 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "Card updated successfully" },
+        "400": { "description": "Invalid input data" },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
+    },
+    "delete": {
+      "summary": "Delete card by id_card",
+      "tags": ["Cards"],
+      "parameters": [
+        {
+          "name": "id_card",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "example": 6 }
+        }
+      ],
+      "responses": {
+        "200": { "description": "Card deleted successfully" },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
+    }
+  }
+};

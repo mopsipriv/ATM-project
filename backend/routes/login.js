@@ -1,12 +1,8 @@
 const express=require('express');
-//const dotenv=require('dotenv');
 const jwt=require('jsonwebtoken');
 const bcrypt=require('bcryptjs');
 const router=express.Router();
 const cards=require('../models/cardModel');
-
-//seuraava on jo app.js tiedostossa
-//dotenv.config();
 
 router.post('/', function(request, response)
 {
@@ -62,5 +58,5 @@ function generateToken(id_card)
 {
     return jwt.sign({id_card}, process.env.MY_SECRET,{'expiresIn':'1800s'});
 }
-
+ 
 module.exports=router;

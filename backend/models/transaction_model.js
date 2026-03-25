@@ -1,6 +1,24 @@
 const db = require('../db');
 
 const transaction = {
+
+    //READ ALL
+    getAll:function(callback)
+    {
+        return db.query(
+            "SELECT id_transaction,id_account, amount, transaction_time, operation_type FROM transactions",callback);
+    },
+
+    //READ ONE
+    getOne: function(id, callback) {
+    return db.query(
+        "SELECT * FROM transactions WHERE id_transaction = ?",
+        [id],
+        callback
+    );
+},
+
+    //DEPOSIT(CREATE,UPDATE)
     deposit: function(id_account, amount, callback) {
         if(amount<=0){
             return callback(new Error("Amount must be positive number"));
@@ -26,9 +44,11 @@ const transaction = {
         );
     },
 
+    //WITHDRAW(CREATE,UPDATE)
     withdraw: function(id_account, amount, callback) {
-        if(amount<=0 || amount%5!=0){
-            return callback(new Error("Amount must be positive number. Withdraw fail!"));
+        const banknotes=(amount>=20 && amount!=30 && amount%10==0)
+        if(!banknotes){
+            return callback(new Error("ATM cannot dispense this amount with 20€ and 50€ notes."));
         }
         return db.query(
             "UPDATE accounts SET balance = balance - ? WHERE id_account = ? AND (balance+credit_limit) >= ?",
@@ -51,7 +71,25 @@ const transaction = {
                 );
             }
         );
-    }
-};
+    },
 
+    //DELETE
+    delete: function(id,callback){
+        return db.query(
+            "DELETE FROM transactions WHERE id_transaction=?",
+            [id],callback
+        );
+    },
+
+    //UPDATE(PUT)
+    update: function(id,data,callback){
+        return db.query(
+            "UPDATE transactions SET amount=?, operation_type=?, id_account=? WHERE id_transaction=?",
+            [data.amount,data.operation_type,data.id_account,id],
+            callback
+        );
+    }
+    
+};
+ 
 module.exports = transaction;

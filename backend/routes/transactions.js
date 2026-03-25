@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const transactionModel = require('../models/transaction_model');
+const transaction = require('../models/transaction_model');
 
 router.post('/deposit',function(request,response){
     console.log(request.body);
@@ -48,4 +49,26 @@ if(request.body.id_account && request.body.amount){
     }
 });
 
+router.delete('/:id',function(request,response){
+    transactionModel.delete(request.params.id,function(err,result){
+        if(err){
+            return response.status(500).json(err);
+        }
+        else{
+            return response.status(200).json(result);
+        }
+    });
+});
+
+router.put('/:id',function(request,response){
+    transactionModel.update(request.params.id,request.body,function(err,result){
+        if(err){
+            return response.status(500).json(err);
+        }
+        else{
+            return response.status(200).json(result);
+        }
+    });
+});
+ 
 module.exports=router;

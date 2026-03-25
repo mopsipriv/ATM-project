@@ -22,5 +22,5 @@ const logs = {
     return db.query(sql, [id_account], callback);
   }
 };
-
+ 
 module.exports = logs;
