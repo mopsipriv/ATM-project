@@ -280,5 +280,105 @@ module.exports = {
         "500": { "description": "Server error" }
       }
     }
+  },
+  
+  '/accounts/info': {
+    get: {
+      tags: ['Accounts'],
+      summary: 'Get all accounts',
+      responses: {
+        200: { description: 'Success' }
+      }
+    },
+    post: {
+      tags: ['Accounts'],
+      summary: 'Create a new account',
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                account_type: { type: 'string', example: 'debit' },
+                balance: { type: 'number', example: 500.00 },
+                credit_limit: { type: 'number', example: 0 },
+                id_user: { type: 'integer', example: 1 }
+              }
+            }
+          }
+        }
+      },
+      responses: {
+        200: { description: 'Created' }
+      }
+    }
+  },
+  '/accounts/info/{card_number}': {
+    get: {
+      tags: ['Accounts'],
+      summary: 'Get account by card number',
+      parameters: [
+        {
+          name: 'card_number',
+          in: 'path',
+          required: true,
+          schema: { type: 'string' }
+        }
+      ],
+      responses: {
+        200: { description: 'Success' }
+      }
+    }
+  },
+  '/accounts/info/{id_account}': {
+    patch: {
+      tags: ['Accounts'],
+      summary: 'Update account',
+      parameters: [
+        {
+          name: 'id_account',
+          in: 'path',
+          required: true,
+          schema: { type: 'integer' }
+        }
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                account_type: { type: 'string', example: 'credit' },
+                balance: { type: 'number', example: 1500.50 },
+                credit_limit: { type: 'number', example: 2000 }
+              }
+            }
+          }
+        }
+      },
+      responses: {
+        200: { description: 'Updated' }
+      }
+    }
+  },
+  '/accounts/info/{id_account}/delete': {
+    delete: {
+      tags: ['Accounts'],
+      summary: 'Delete account',
+      parameters: [
+        {
+          name: 'id_account',
+          in: 'path',
+          required: true,
+          schema: { type: 'integer' }
+        }
+      ],
+      responses: {
+        200: { description: 'Deleted' }
+      }
+    }
   }
+
 };
