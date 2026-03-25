@@ -262,6 +262,23 @@ module.exports = {
         "404": { "description": "Card not found" },
         "500": { "description": "Server error" }
       }
+    },
+    "delete": {
+      "summary": "Delete card by id_card",
+      "tags": ["Cards"],
+      "parameters": [
+        {
+          "name": "id_card",
+          "in": "path",
+          "required": true,
+          "schema": { "type": "integer", "example": 6 }
+        }
+      ],
+      "responses": {
+        "200": { "description": "Card deleted successfully" },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
     }
   }
 };
