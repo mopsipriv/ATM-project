@@ -192,6 +192,43 @@ module.exports = {
         "500": { "description": "Server error" }
       }
     }
+  },
+  "/cards/{id_card}": {
+    "get": {
+      "summary": "Get card by ID",
+      "tags": ["Cards"],
+      "parameters": [
+      {
+        "name": "id_card",
+        "in": "path",
+        "required": true,
+        "description": "Card ID",
+        "schema": { "type": "integer", "example": 6 }
+      }
+      ],
+      "responses": {
+        "200": {
+        "description": "Card details",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": { "type": "integer", "example": 6 },
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "locked": { "type": "integer", "example": 0 },
+                "attempts": { "type": "integer", "example": 0 },
+                "pin": { "type": "string", "example": "1234" },
+                "id_user": { "type": "integer", "example": 1 }
+              }
+            }
+          }
+        }
+      },
+        "404": { "description": "Card not found" },
+        "500": { "description": "Server error" }
+      }
+    }
   }
 
 };
