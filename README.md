@@ -8,18 +8,18 @@ osana opintoja ensimmäisellä vuodella.
 
 ## Sisältöluettelo
 
-- [Yleiskatsaus](#-yleiskatsaus)
-- [Käyttöönotto](#-käyttöönotto)
-- [Frontend](#-frontend)
-- [Backend](#-backend)
-- [ER-kaavio](#-er-kaavio)
+- [Yleiskatsaus](#yleiskatsaus)
+- [Käyttöönotto](#käyttöönotto)
+- [Frontend](#frontend)
+- [Backend](#backend)
+- [ER-kaavio](#er-kaavio)
 
 
 
 
 ![MopsiMopsi](https://github.com/user-attachments/assets/a1c3aaa7-0332-4eca-9c5f-f7bc89e488ef)
 
-## [Yleiskatsaus]
+## Yleiskatsaus
 
 ## ER-kaavio  
 
