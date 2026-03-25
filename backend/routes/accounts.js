@@ -1,14 +1,23 @@
 var express = require('express');
 var router = express.Router();
 var accounts=require('../models/accounts_model');
-/*
-router.post("/info/add", function(request,response){
-accounts.add(request.params.)
-})
-*/
-router.delete("/info/:id_user/delete", function(request, response){
 
-accounts.deleteOneAccount(request.params.id_user, function(err,result){
+router.post("/info", function(request,response){
+accounts.addAccount(request.body, function(err,result){
+
+    if(err){
+        response.send(err);
+    }
+    else{
+        response.json(result);
+    }
+
+});
+});
+
+router.delete("/info/:id_account/delete", function(request, response){
+
+accounts.deleteOneAccount(request.params.id_account, function(err,result){
 
     if(err){
         response.send(err);
@@ -54,6 +63,19 @@ accounts.getOneAccount(request.params.card_number, function(err,result){
     }
 })
 
+});
+
+router.patch("/info/:id_account", function(request,response){
+
+    accounts.updateAccount(request.params.id_account,request.body, function(err,result){
+    if(err){
+        response.send(err)
+    }
+    else{
+        response.json(result)
+    }
+
+    })
 });
 
 module.exports=router;
