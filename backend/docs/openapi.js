@@ -97,5 +97,31 @@ module.exports = {
       ],
       "responses": { "200": { "description": "Deleted" } }
     }
+  },
+  "/login": {
+    "post": {
+      "summary": "User login",
+      "tags": ["Authentication"],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": ["card_number", "pin"],
+              "properties": {
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin": { "type": "string", "example": "1234" }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": { "description": "Login successful" },
+        "401": { "description": "Invalid credentials" },
+        "500": { "description": "Server error" }
+      }
+    }
   }
 };
