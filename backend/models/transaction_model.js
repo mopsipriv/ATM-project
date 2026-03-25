@@ -1,6 +1,21 @@
 const db = require('../db');
 
 const transaction = {
+
+    getAll:function(callback)
+    {
+        return db.query(
+            "SELECT id_transaction,id_account, amount, transaction_time, operation_type FROM transactions",callback);
+    },
+
+    getOne: function(id, callback) {
+    return db.query(
+        "SELECT * FROM transactions WHERE id_transaction = ?",
+        [id],
+        callback
+    );
+},
+
     deposit: function(id_account, amount, callback) {
         if(amount<=0){
             return callback(new Error("Amount must be positive number"));
@@ -51,7 +66,23 @@ const transaction = {
                 );
             }
         );
+    },
+
+    delete: function(id,callback){
+        return db.query(
+            "DELETE FROM transactions WHERE id_transaction=?",
+            [id],callback
+        );
+    },
+
+    update: function(id,data,callback){
+        return db.query(
+            "UPDATE transactions SET amount=?, operation_type=?, id_account=? WHERE id_transaction=?",
+            [data.amount,data.operation_type,data.id_account,id],
+            callback
+        );
     }
+    
 };
  
 module.exports = transaction;

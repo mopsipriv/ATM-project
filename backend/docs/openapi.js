@@ -63,5 +63,39 @@ module.exports = {
         "200": { "description": "List of transactions" }
       }
     }
+  },
+  "/transactions/{id}": {
+    "put": {
+      "summary": "Update transaction (Admin only)",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "requestBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "amount": { "type": "number" },
+                "operation_type": { "type": "string" },
+                "id_account": { "type": "integer" }
+              }
+            }
+          }
+        }
+      },
+      "responses": { "200": { "description": "Updated" } }
+    },
+    "delete": {
+      "summary": "Delete transaction",
+      "tags": ["Transactions"],
+      "security": [{ "bearerAuth": [] }],
+      "parameters": [
+        { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "responses": { "200": { "description": "Deleted" } }
+    }
   }
 };
