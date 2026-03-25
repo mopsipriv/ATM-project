@@ -19,7 +19,7 @@ osana opintoja ensimmäisellä vuodella.
 
 ![MopsiMopsi](https://github.com/user-attachments/assets/a1c3aaa7-0332-4eca-9c5f-f7bc89e488ef)
 
-## Yleiskatsaus(#-yleiskatsaus)
+## [Yleiskatsaus]
 
 ## ER-kaavio  
 
