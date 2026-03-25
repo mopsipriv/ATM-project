@@ -123,5 +123,33 @@ module.exports = {
         "500": { "description": "Server error" }
       }
     }
+  },
+  "/cards": {
+    "post": {
+      "summary": "Create new card",
+      "tags": ["Cards"],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": ["card_number", "pin", "id_user"],
+              "properties": {
+                "card_number": { "type": "string", "example": "1234567890123456" },
+                "pin": { "type": "string", "example": "1234" },
+                "id_user": { "type": "integer", "example": 1 }
+              }
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": { "description": "Card created successfully" },
+        "400": { "description": "Invalid input data" },
+        "500": { "description": "Server error" }
+      }
+    }
   }
+
 };
