@@ -15,8 +15,6 @@ Tämä projekti on pankkiautomaatti järjestelmä joka on tehty TVT25/OAMK sovel
 - [Endpointit](#endpointit)
 - [ER-kaavio](#er-kaavio)
 
-![MopsiMopsi](https://github.com/user-attachments/assets/a1c3aaa7-0332-4eca-9c5f-f7bc89e488ef)
-
 ## Käyttöönotto
 
 asenna kaikki tarvittava jne (-work in progress-)
