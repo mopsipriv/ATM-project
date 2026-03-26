@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const transactionModel = require('../models/transaction_model');
-const transaction = require('../models/transaction_model');
 
 router.post('/deposit',function(request,response){
     console.log(request.body);
