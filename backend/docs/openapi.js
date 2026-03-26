@@ -397,5 +397,101 @@ module.exports = {
         200: { description: 'Deleted' }
       }
     }
-  }
+  },
+  '/users': {
+    get: {
+      tags: ['Users'],
+      summary: 'Get all users',
+      description: 'Returns a list of all customers. Access: Admin only.',
+      security: [{ bearerAuth: [] }],
+      responses: {
+        200: { description: 'A list of users' },
+        403: { description: 'Forbidden - Admin role required' }
+      }
+    },
+    post: {
+      tags: ['Users'],
+      summary: 'Register a new user',
+      description: 'Creates a new user with a hashed password.',
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                fname: { type: 'string', example: 'Mops' },
+                lname: { type: 'string', example: 'Mopsov' },
+                address: { type: 'string', example: 'fdsfasdf 42, Oulu' },
+                phone_number: { type: 'string', example: '+358123456789' },
+                email: { type: 'string', example: 'mops_unique@example.com' },
+                password: { type: 'string', example: 'secret123' }
+              }
+            }
+          }
+        }
+      },
+      responses: {
+        200: { description: 'User created successfully' },
+        409: { description: 'Conflict - Email already exists' },
+        500: { description: 'Database error' }
+      }
+    }
+  },
+  '/users/{id}': {
+    get: {
+      tags: ['Users'],
+      summary: 'Get user by ID',
+      description: 'Returns data for a single user. Users can only see their own data.',
+      security: [{ bearerAuth: [] }],
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' } }
+      ],
+      responses: {
+        200: { description: 'User found' },
+        404: { description: 'User not found' }
+      }
+    },
+    put: {
+      tags: ['Users'],
+      summary: 'Update user',
+      security: [{ bearerAuth: [] }],
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' } }
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                fname: { type: 'string' },
+                lname: { type: 'string' },
+                address: { type: 'string' },
+                phone_number: { type: 'string' },
+                email: { type: 'string' },
+                password: { type: 'string' }
+              }
+            }
+          }
+        }
+      },
+      responses: {
+        200: { description: 'User updated' }
+      }
+    },
+    delete: {
+      tags: ['Users'],
+      summary: 'Delete user',
+      description: 'Admin only.',
+      security: [{ bearerAuth: [] }],
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' } }
+      ],
+      responses: {
+        200: { description: 'User deleted' }
+      }
+    }
+  },
 };
