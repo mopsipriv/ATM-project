@@ -62,7 +62,7 @@ Sovelluksen käynnistyttyä, käyttäjä kirjautuu sisään ja hänelle luodaan 
 
 ## Endpointit
 
-tietoa en tiiä mitä kaikkea pittää laittaa :( -topi
+
 
 ## ER-kaavio :chart_with_upwards_trend:  
 
