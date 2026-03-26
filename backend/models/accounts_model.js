@@ -5,7 +5,7 @@ const db=require('../db');
 const accounts ={
 
     getAllAccounts(callback){
-    return db.query("select * from accounts", callback);
+    return db.query("select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, c.id_card from accounts a left join card_accounts c on a.id_account = c.id_account", callback);
     },
 
     getOneAccount(un, callback){
@@ -17,16 +17,57 @@ const accounts ={
         return db.query("delete from accounts where id_account = ?",[un], callback);
     },
 
-    addAccount(newA, callback){
-        return db.query(
+    addAccount(id_card, newA, callback){
+        
+        const checkAccount = "select account_type from accounts join card_accounts on accounts.id_account = card_accounts.id_account where card_accounts.id_card = ?";
+
+        db.query(checkAccount, [id_card], function(err, result){
+            if(err){
+                return callback(err)
+            }
+            
+            else{}
+            
+            const accTypeExists = result.some(function(row){
+               return row.account_type === newA.account_type;
+            });
+
+            if(accTypeExists){
+                //return callback(new Error("ERROR, card can only have 1 debit and 1 credit account"));
+                return callback(err);
+            }
+            else{}
+
+            return db.query(
             "INSERT INTO accounts (account_type, balance, credit_limit, id_user) VALUES(?,?,?,?)",
                     [
                         newA.account_type,
                         newA.balance,
                         newA.credit_limit,
-                        newA.id_user
+                        newA.id_user,
+                        
 
-                    ],callback);
+                    ]
+                    , function(err,result){
+
+                    if(err){
+                    return callback(err)
+                    } 
+
+                    const newAccId = result.insertId;
+
+                        db.query(
+                        "insert into card_accounts (id_account, id_card) values(?,?)",
+                    [
+                        newAccId,
+                        id_card
+                    ],
+                    callback);
+                }
+            );
+        
+        });
+
     },
 
     updateAccount(un, updA, callback){

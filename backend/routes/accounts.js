@@ -2,10 +2,13 @@ var express = require('express');
 var router = express.Router();
 var accounts=require('../models/accounts_model');
 
-router.post("/info", function(request,response){
-accounts.addAccount(request.body, function(err,result){
+router.post("/:id_card/info", function(request,response){
+accounts.addAccount(request.params.id_card, request.body, function(err,result){
 
     if(err){
+        /*
+        response.status(400).json;
+        error: err.message;*/
         response.send(err);
     }
     else{
