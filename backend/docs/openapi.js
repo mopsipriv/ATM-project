@@ -307,7 +307,9 @@ module.exports = {
       responses: {
         200: { description: 'Success' }
       }
-    },
+    }
+  },
+    /*
     post: {
       tags: ['Accounts'],
       summary: 'Create a new account',
@@ -325,10 +327,56 @@ module.exports = {
               }
             }
           }
+        }*/
+       '/accounts/{id_card}/info': { // Huom: Lisätty polkuparametri tähän
+    post: {
+      tags: ['Accounts'],
+      summary: 'Create a new account and link it to a card',
+      parameters: [
+        {
+          name: 'id_card',
+          in: 'path',
+          required: true,
+          description: 'The ID of the card to link the account to',
+          schema: { type: 'integer', example: 3 }
+        }
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                account_type: { type: 'string', example: 'debit', enum: ['debit', 'credit'] },
+                balance: { type: 'number', example: 500.00 },
+                credit_limit: { type: 'number', example: 0 },
+                id_user: { type: 'integer', example: 1 }
+              }
+            }
+          }
         }
       },
       responses: {
-        200: { description: 'Created' }
+        200: { 
+          description: 'Account created and linked successfully' 
+        },
+        400: { 
+          description: 'Bad Request - e.g. Card already has this account type',
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                properties: {
+                  error: { type: 'string', example: 'Kortilla voi olla vain 1 debit- ja 1 credit-tili' }
+                }
+              }
+            }
+          }
+        },
+        500: { 
+          description: 'Internal server error' 
+        }
       }
     }
   },
