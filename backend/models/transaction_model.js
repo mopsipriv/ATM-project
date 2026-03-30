@@ -48,9 +48,29 @@ const transaction = {
         if(!banknotes){
             return callback(new Error("ATM cannot dispense this amount with 20€ and 50€ notes."));
         }
+
+            db.query("SELECT account_type, balance, credit_limit FROM accounts WHERE id_account = ?",
+        [id_account],
+        function(err, rows) {
+            if (err) return callback(err);
+            if (rows.length === 0) return callback(new Error("Account not found"));
+ 
+            const account = rows[0];
+            const balance = parseFloat(account.balance);
+            const credit_limit = parseFloat(account.credit_limit);
+
+            let available = balance;
+            if (account.account_type === 'credit') {
+                available = balance + credit_limit;
+            }
+
+            if (available < amount) {
+                return callback(new Error("Insufficient funds"));
+            }
+
         return db.query(
-            "UPDATE accounts SET balance = balance - ? WHERE id_account = ? AND (balance+credit_limit) >= ?",
-            [amount, id_account, amount],
+            "UPDATE accounts SET balance = balance - ? WHERE id_account = ?",
+            [amount, id_account],
             function(err, result) {
                 if (err)
                      return callback(err);
@@ -69,6 +89,7 @@ const transaction = {
                 );
             }
         );
+    });
     },
 
     //DELETE
