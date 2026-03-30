@@ -13,10 +13,8 @@ const transaction = {
     getOne: function(id, callback) {
     return db.query(
         "SELECT * FROM transactions WHERE id_transaction = ?",
-        [id],
-        callback
-    );
-},
+        [id],callback);
+    },
 
     //DEPOSIT(CREATE,UPDATE)
     deposit: function(id_account, amount, callback) {

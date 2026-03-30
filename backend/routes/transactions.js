@@ -2,6 +2,27 @@ const express = require('express');
 const router = express.Router();
 const transactionModel = require('../models/transaction_model');
 
+router.get('/', function(request, response) {
+    transactionModel.getAll(function(err, result) {
+        if (err) {
+            return response.status(500).json(err);
+        }
+        response.json(result);
+    });
+});
+
+router.get('/:id', function(request, response) {
+    transactionModel.getOne(request.params.id, function(err, result) {
+        if (err) {
+            return response.status(500).json(err);
+        }
+        if (result.length === 0) {
+            return response.status(404).json({ message: "Transaction not found" });
+        }
+        response.json(result[0]);
+    });
+});
+
 router.post('/deposit',function(request,response){
     console.log(request.body);
 
@@ -12,7 +33,7 @@ if(request.body.id_account && request.body.amount){
 
     transactionModel.deposit(id_account,amount,function(err,result){
         if(err){
-            return response.status(500).json({"error":"Server error"});
+            return response.status(400).json({"error":err.message});
         }
         else{
             console.log("Success in database");
@@ -35,7 +56,7 @@ if(request.body.id_account && request.body.amount){
 
     transactionModel.withdraw(id_account,amount,function(err,result){
         if(err){
-            return response.status(500).json({"error":"Server error"});
+            return response.status(500).json({"error":err.message});
         }
         if (result.affectedRows === 0) {
             return response.status(400).json({ "message": "Not enough money or invalid account" });
