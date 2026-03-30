@@ -1,0 +1,95 @@
+const express=require('express');
+const jwt=require('jsonwebtoken');
+const bcrypt=require('bcryptjs');
+const router=express.Router();
+const cards=require('../models/cardModel');
+
+router.post('/', function(request, response)
+{
+    console.log(request.body);
+
+    if(request.body.card_number && request.body.pin)
+    {
+        const card_number=request.body.card_number;
+        const pin=request.body.pin;
+        cards.check_login(card_number, function(err, result)
+        {
+            if(err)
+            {
+                return response.status(500).json({"error": "palvelinvirhe"});
+            }
+            else
+            {
+                // tarkistetaan jos kortti löytyy tietokannasta
+                if(result.length > 0)
+                {
+                    // jos kortti löytyy, tarkistetaan onko se lukittu
+                    if (result[0].locked === 1)
+                    {
+                        return response.status(401).json({"message": "Kortti on lukittu"});
+                    }
+                    else
+                    {
+                        const id_card = result[0].id_card;
+
+                        // jos korrti löytyy ja se ei ole lukittu, verrataan pin-koodia tietokannassa olevaan hash-arvoon
+                        bcrypt.compare(pin, result[0].pin_hash, function(bcError, bcResult)
+                        {
+                            if(bcError)
+                            {
+                                return response.status(500).json({"error": "palvelinvirhe"});
+                            }
+                            else if(bcResult)
+                            {
+                                cards.resetAttempts(id_card, function() {});
+                                const token=generateToken(id_card);
+                                return response.status(200).json({"success": "OK", "token": token});
+                            }
+                            else
+                            {
+                                const newAttempts = result[0].attempts + 1;
+                                let newLocked = 0;
+                                if (newAttempts >= 3) 
+                                {
+                                    newLocked = 1;
+                                }
+                                
+                                cards.updateAttempts(id_card, newAttempts, newLocked, function(err, result)
+                                {
+                                    if (err)
+                                    {
+                                        return response.status(500).json({"error": "palvelinvirhe"});
+                                    }
+
+                                    if (newLocked === 1)
+                                    {
+                                        return response.status(401).json({"message": "Kortti on lukittu liian monen väärän yrityksen jälkeen"});
+                                    }
+
+                                    return response.status(401).json({"message":"Card number ja pin eivät täsmää"})
+                                });
+                            }
+                        });
+                    }
+                }
+                else
+                {
+                    console.log("Tunnusta ei ole tietokannassa");
+                    return response.status(401).json({"message":"Card number ei ole tietokannassa"});
+                }
+            }
+        });
+    }
+    else
+    {
+        console.log("card number tai pin puuttuu");
+        return response.status(400).json({"message":"Card number ja pin eivät täsmää"})
+    }
+});
+
+function generateToken(id_card)
+{
+    return jwt.sign({id_card}, process.env.MY_SECRET,{'expiresIn':'1800s'});
+}
+ 
+module.exports=router;
