@@ -25,6 +25,41 @@ module.exports = {
       }
     }
   },
+  "/transactions": {
+  "get": {
+    "tags": ["Transactions"],
+    "summary": "Get all transactions (Admin only)",
+    "security": [{ "bearerAuth": [] }], 
+    "responses": {
+      "200": { "description": "List of all transactions" }
+    }
+  }
+},
+
+"/transactions/{id}": {
+  "get": {
+    "tags": ["Transactions"],
+    "summary": "Get one transaction by ID",
+    "security": [{ "bearerAuth": [] }],
+    "parameters": [
+      { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
+    ],
+    "responses": {
+      "200": { "description": "Transaction details" },
+      "404": { "description": "Transaction not found" }
+    }
+  },
+  "put": {
+    "summary": "Update transaction (Admin only)",
+    "tags": ["Transactions"],
+    "security": [{ "bearerAuth": [] }],
+  },
+  "delete": {
+    "summary": "Delete transaction",
+    "tags": ["Transactions"],
+    "security": [{ "bearerAuth": [] }],
+  }
+},
   "/transactions/deposit": {
     "post": {
       "summary": "Cash deposit",
@@ -62,40 +97,6 @@ module.exports = {
       "responses": {
         "200": { "description": "List of transactions" }
       }
-    }
-  },
-  "/transactions/{id}": {
-    "put": {
-      "summary": "Update transaction (Admin only)",
-      "tags": ["Transactions"],
-      "security": [{ "bearerAuth": [] }],
-      "parameters": [
-        { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
-      ],
-      "requestBody": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "amount": { "type": "number" },
-                "operation_type": { "type": "string" },
-                "id_account": { "type": "integer" }
-              }
-            }
-          }
-        }
-      },
-      "responses": { "200": { "description": "Updated" } }
-    },
-    "delete": {
-      "summary": "Delete transaction",
-      "tags": ["Transactions"],
-      "security": [{ "bearerAuth": [] }],
-      "parameters": [
-        { "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }
-      ],
-      "responses": { "200": { "description": "Deleted" } }
     }
   },
   "/login": {

@@ -42,7 +42,6 @@ const swaggerOptions = {
 };
 
 var app = express();
-
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
@@ -51,8 +50,6 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/login', loginRouter);
-//app.use('/transactions', transactionsRouter);
-//app.use('/logs', logsRouter);
 app.use('/accounts', accountsRouter);
 app.use('/cards', cardsRouter);
 app.use('/users',usersRouter);
@@ -64,7 +61,6 @@ app.listen(port, function() {
 
 app.use('/transactions', authMiddleware, transactionsRouter);
 app.use('/logs', authMiddleware, logsRouter);
-//????? app.use('/users', authMiddleware, usersRouter);
 
 const swaggerUI = require('swagger-ui-express');
 const swaggerJsDoc = require('swagger-jsdoc');
