@@ -2,9 +2,6 @@ const express=require('express');
 const router=express.Router();
 const users=require('../models/user_model');
 
-//Version without checking roles!!
-
-
 router.get('/', function(request, response) {
     users.getAllUsers(function(err, result) { 
         if (err) {

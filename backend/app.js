@@ -50,20 +50,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/login', loginRouter);
-//app.use('/transactions', transactionsRouter);
-//app.use('/logs', logsRouter);
 app.use('/accounts', accountsRouter);
 app.use('/cards', cardsRouter);
 app.use('/users',usersRouter);
 
-/*
-app.listen(port, function() {
-  console.log('Serveri pyörii portissa 3000');
-}); */
-
 app.use('/transactions', authMiddleware, transactionsRouter);
 app.use('/logs', authMiddleware, logsRouter);
-//????? app.use('/users', authMiddleware, usersRouter);
 
 const swaggerUI = require('swagger-ui-express');
 const swaggerJsDoc = require('swagger-jsdoc');
