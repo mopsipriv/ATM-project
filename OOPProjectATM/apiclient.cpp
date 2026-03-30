@@ -1,0 +1,44 @@
+#include "apiclient.h"
+#include <QNetworkReply>
+#include <QJsonDocument>
+#include <QJsonObject>
+
+ApiClient::ApiClient(QObject *parent) : QObject(parent)
+{
+    m_manager = new QNetworkAccessManager(this);
+}
+
+QNetworkRequest ApiClient::makeRequest(const QString &path, bool withAuth)
+{
+    QNetworkRequest req(QUrl(m_baseUrl + path));
+    req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    if (withAuth)
+    {
+        req.setRawHeader("Authorization", ("Bearer " + m_token).toUtf8());
+    }
+    return req;
+}
+
+void ApiClient::login(const QString &cardNumber, const QString &pin)
+{
+    QJsonObject body;
+    body["card_number"] = cardNumber;
+    body["pin"] = pin;
+
+    QNetworkReply *reply = m_manager->post(makeRequest("/login"), QJsonDocument(body).toJson());
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() 
+    {
+        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        if (reply->error() == QNetworkReply::NoError) 
+        {
+            m_token = json["token"].toString();
+            emit loginSuccess(m_token);
+        } 
+        else 
+        {
+            emit loginFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}

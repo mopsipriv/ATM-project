@@ -16,7 +16,7 @@ router.post('/', function(request, response)
         {
             if(err)
             {
-                return response.status(500).json({"error": "palvelinvirhe"});
+                return response.status(500).json({"error": "network error"});
             }
             else
             {
@@ -26,7 +26,7 @@ router.post('/', function(request, response)
                     // jos kortti löytyy, tarkistetaan onko se lukittu
                     if (result[0].locked === 1)
                     {
-                        return response.status(401).json({"message": "Kortti on lukittu"});
+                        return response.status(401).json({"message": "Card is locked"});
                     }
                     else
                     {
@@ -37,7 +37,7 @@ router.post('/', function(request, response)
                         {
                             if(bcError)
                             {
-                                return response.status(500).json({"error": "palvelinvirhe"});
+                                return response.status(500).json({"error": "network error"});
                             }
                             else if(bcResult)
                             {
@@ -58,15 +58,15 @@ router.post('/', function(request, response)
                                 {
                                     if (err)
                                     {
-                                        return response.status(500).json({"error": "palvelinvirhe"});
+                                        return response.status(500).json({"error": "network error"});
                                     }
 
                                     if (newLocked === 1)
                                     {
-                                        return response.status(401).json({"message": "Kortti on lukittu liian monen väärän yrityksen jälkeen"});
+                                        return response.status(401).json({"message": "Card is locked after too many failed attempts"});
                                     }
 
-                                    return response.status(401).json({"message":"Card number ja pin eivät täsmää"})
+                                    return response.status(401).json({"message":"Card number and pin do not match"})
                                 });
                             }
                         });
@@ -75,7 +75,7 @@ router.post('/', function(request, response)
                 else
                 {
                     console.log("Tunnusta ei ole tietokannassa");
-                    return response.status(401).json({"message":"Card number ei ole tietokannassa"});
+                    return response.status(401).json({"message":"Card number is not in the database"});
                 }
             }
         });
@@ -83,7 +83,7 @@ router.post('/', function(request, response)
     else
     {
         console.log("card number tai pin puuttuu");
-        return response.status(400).json({"message":"Card number ja pin eivät täsmää"})
+        return response.status(400).json({"message":"Card number and pin do not match"})
     }
 });
 

@@ -1,22 +1,25 @@
 cmake_minimum_required(VERSION 3.19)
 project(OOPProjectATM LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
 
 qt_standard_project_setup()
 
 qt_add_executable(OOPProjectATM
     WIN32 MACOSX_BUNDLE
     main.cpp
-    mainwindow.cpp
-    mainwindow.h
-    mainwindow.ui
+    mainwindow.cpp mainwindow.h mainwindow.ui
+    apiclient.h apiclient.cpp
+    loginwindow.h loginwindow.cpp loginwindow.ui
+
+
 )
 
 target_link_libraries(OOPProjectATM
     PRIVATE
         Qt::Core
         Qt::Widgets
+        Qt::Network
 )
 
 install(TARGETS OOPProjectATM
