@@ -56,13 +56,14 @@ const transaction = {
             if (rows.length === 0) return callback(new Error("Account not found"));
  
             const account = rows[0];
-            let available;
-                if (account.account_type === 'debit') {
-                    available = account.balance;
-                } else {
-                    available = account.balance + account.credit_limit;
-                }
- 
+            const balance = parseFloat(account.balance);
+            const credit_limit = parseFloat(account.credit_limit);
+
+            let available = balance;
+            if (account.account_type === 'credit') {
+                available = balance + credit_limit;
+            }
+
             if (available < amount) {
                 return callback(new Error("Insufficient funds"));
             }
