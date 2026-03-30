@@ -5,7 +5,15 @@ const db=require('../db');
 const accounts ={
 
     getAllAccounts(callback){
-    return db.query("select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, c.id_card from accounts a left join card_accounts c on a.id_account = c.id_account", callback);
+    return db.query("select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, c.id_card from accounts a left join card_accounts c on a.id_account = c.id_account", function(err,result){
+            if(err){
+                const newError = new Error("400: Bad request");
+                return callback(newError);
+            }
+            else{
+                return callback(null,result);
+            }
+        });
     },
 
     getOneAccount(un, callback){
@@ -15,11 +23,27 @@ const accounts ={
             [un], callback);*/
         return db.query(
             "select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, c.id_card from accounts a left join card_accounts c on a.id_account = c.id_account where c.id_card = ?"
-        ,[un], callback);
+        ,[un], function(err,result){
+            if(err){
+                const newError = new Error("400: Bad request");
+                return callback(newError);
+            }
+            else{
+                return callback(null,result);
+            }
+        });
 
     },
     deleteOneAccount(un,callback){
-        return db.query("delete from accounts where id_account = ?",[un], callback);
+        return db.query("delete from accounts where id_account = ?",[un], function(err,result){
+            if(err){
+                const newError = new Error("400: Bad request");
+                return callback(newError);
+            }
+            else{
+                return callback(null,result);
+            }
+    });
     },
 
     addAccount(id_card, newA, callback){
@@ -85,9 +109,15 @@ const accounts ={
             updA.credit_limit,
             un   
             ],
-            callback
-        );
-
+            function(err,result){
+            if(err){
+                const newError = new Error("400: Bad request");
+                return callback(newError);
+            }
+            else{
+                return callback(null,result);
+            }
+        });
     }
 
 }
