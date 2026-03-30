@@ -22,7 +22,7 @@ router.delete("/info/:id_account/delete", function(request, response){
 accounts.deleteOneAccount(request.params.id_account, function(err,result){
 
     if(err){
-        response.send(err);
+        response.status(400).json({Error: err.message});
     }
     else{
         response.json(result);
@@ -38,7 +38,7 @@ router.get("/info", function(request, response){
 accounts.getAllAccounts(function(err,result){
 
     if(err){
-        response.send(err)
+        response.status(400).json({Error: err.message});
     }
     else{
         response.json(result)
@@ -52,7 +52,7 @@ router.get("/info/:id_card", function(request, response){
 accounts.getOneAccount(request.params.id_card, function(err,result){
 
     if(err){
-        response.send(err)
+        response.status(400).json({Error: err.message});
     }
     else{
         /*
@@ -73,7 +73,7 @@ router.patch("/info/:id_account", function(request,response){
 
     accounts.updateAccount(request.params.id_account,request.body, function(err,result){
     if(err){
-        response.send(err)
+        response.status(400).json({Error: err.message});
     }
     else{
         response.json(result)

@@ -306,7 +306,8 @@ module.exports = {
       tags: ['Accounts'],
       summary: 'Get all accounts',
       responses: {
-        200: { description: 'Success' }
+        200: { description: 'Success' },
+        400: { description: 'Bad request' }
       }
     }
   },
@@ -394,7 +395,8 @@ module.exports = {
         }
       ],
       responses: {
-        200: { description: 'Success' }
+        200: { description: 'Success' },
+        400: { description: 'Bad request' }
       }
     }
   },
@@ -426,7 +428,8 @@ module.exports = {
         }
       },
       responses: {
-        200: { description: 'Updated' }
+        200: { description: 'Updated' },
+        400: { description: 'Bad request' }
       }
     }
   },
@@ -443,7 +446,8 @@ module.exports = {
         }
       ],
       responses: {
-        200: { description: 'Deleted' }
+        200: { description: 'Deleted' },
+        400: { description: 'Bad request' }
       }
     }
   },
