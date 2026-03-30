@@ -380,13 +380,13 @@ module.exports = {
       }
     }
   },
-  '/accounts/info/{card_number}': {
+  '/accounts/info/{id_card}': {
     get: {
       tags: ['Accounts'],
-      summary: 'Get account by card number',
+      summary: 'Get account by id_card',
       parameters: [
         {
-          name: 'card_number',
+          name: 'id_card',
           in: 'path',
           required: true,
           schema: { type: 'string' }

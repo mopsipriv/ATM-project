@@ -9,9 +9,14 @@ const accounts ={
     },
 
     getOneAccount(un, callback){
+        /*
         return db.query(
             "SELECT u.fname, u.lname, a.balance, a.account_type FROM cards c JOIN users u ON c.id_user = u.id_user JOIN accounts a ON u.id_user = a.id_user WHERE c.card_number = ?",
-            [un], callback);
+            [un], callback);*/
+        return db.query(
+            "select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, c.id_card from accounts a left join card_accounts c on a.id_account = c.id_account where c.id_card = ?"
+        ,[un], callback);
+
     },
     deleteOneAccount(un,callback){
         return db.query("delete from accounts where id_account = ?",[un], callback);
@@ -22,6 +27,7 @@ const accounts ={
         const checkAccount = "select account_type from accounts join card_accounts on accounts.id_account = card_accounts.id_account where card_accounts.id_card = ?";
 
         db.query(checkAccount, [id_card], function(err, result){
+
             if(err){
                 return callback(err)
             }
@@ -33,8 +39,8 @@ const accounts ={
             });
 
             if(accTypeExists){
-                //return callback(new Error("ERROR, card can only have 1 debit and 1 credit account"));
-                return callback(err);
+                const newError = new Error("400: Bad request");
+                return callback(newError);
             }
             else{}
 
