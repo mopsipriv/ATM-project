@@ -15,6 +15,9 @@ public:
     explicit customerServiceWindow(QWidget *parent = nullptr);
     ~customerServiceWindow();
 
+private slots:
+    void on_backserviceButton_clicked();
+
 private:
     Ui::customerServiceWindow *ui;
 };
