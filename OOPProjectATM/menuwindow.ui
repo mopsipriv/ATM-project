@@ -112,6 +112,79 @@
      <height>111</height>
     </rect>
    </property>
+   <property name="palette">
+    <palette>
+     <active>
+      <colorrole role="WindowText">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>255</red>
+         <green>255</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+      <colorrole role="Button">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>0</red>
+         <green>0</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+      <colorrole role="Text">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>255</red>
+         <green>255</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+     </active>
+     <inactive>
+      <colorrole role="WindowText">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>255</red>
+         <green>255</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+      <colorrole role="Button">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>0</red>
+         <green>0</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+      <colorrole role="Text">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>255</red>
+         <green>255</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+     </inactive>
+     <disabled>
+      <colorrole role="Button">
+       <brush brushstyle="SolidPattern">
+        <color alpha="255">
+         <red>0</red>
+         <green>0</green>
+         <blue>255</blue>
+        </color>
+       </brush>
+      </colorrole>
+     </disabled>
+    </palette>
+   </property>
    <property name="text">
     <string>New operation</string>
    </property>
@@ -179,7 +252,7 @@
     <string>Profile Settings</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label">
+  <widget class="QLabel" name="balancelabel">
    <property name="geometry">
     <rect>
      <x>0</x>
@@ -197,7 +270,7 @@
     <string>BALANCE</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_2">
+  <widget class="QLabel" name="menulabel">
    <property name="geometry">
     <rect>
      <x>710</x>
@@ -268,7 +341,7 @@
     <enum>Qt::Orientation::Vertical</enum>
    </property>
   </widget>
-  <widget class="QLabel" name="label_3">
+  <widget class="QLabel" name="welcomelabel">
    <property name="geometry">
     <rect>
      <x>410</x>
@@ -286,7 +359,7 @@
     <string>Welcome!</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_4">
+  <widget class="QLabel" name="debitlabel">
    <property name="geometry">
     <rect>
      <x>0</x>
@@ -341,7 +414,7 @@
     <string>Debit</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_5">
+  <widget class="QLabel" name="creditlabel">
    <property name="geometry">
     <rect>
      <x>0</x>
@@ -354,7 +427,7 @@
     <string>Credit</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_6">
+  <widget class="QLabel" name="debitcardlabel">
    <property name="geometry">
     <rect>
      <x>60</x>
@@ -367,7 +440,7 @@
     <string>**** 2222</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_7">
+  <widget class="QLabel" name="creditbalancelabel">
    <property name="geometry">
     <rect>
      <x>60</x>
@@ -380,7 +453,7 @@
     <string>123 €</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_8">
+  <widget class="QLabel" name="creditcardlabel">
    <property name="geometry">
     <rect>
      <x>60</x>
@@ -393,7 +466,7 @@
     <string>**** 1111</string>
    </property>
   </widget>
-  <widget class="QLabel" name="label_9">
+  <widget class="QLabel" name="debitbalancelabel">
    <property name="geometry">
     <rect>
      <x>60</x>
