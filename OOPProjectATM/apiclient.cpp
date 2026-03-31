@@ -7,6 +7,16 @@ ApiClient::ApiClient(QObject *parent) : QObject(parent), m_manager(new QNetworkA
 {
 }
 
+void ApiClient::setToken(const QString &token)
+{
+    m_token = token;
+}
+
+QString ApiClient::getToken() const
+{
+    return m_token;
+}
+
 QNetworkRequest ApiClient::makeRequest(const QString &path, bool withAuth)
 {
     QNetworkRequest req(QUrl(m_baseUrl + path));

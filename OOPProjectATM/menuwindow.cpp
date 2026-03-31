@@ -1,11 +1,13 @@
 #include "menuwindow.h"
 #include "ui_menuwindow.h"
 
-menuwindow::menuwindow(QWidget *parent)
-    : QDialog(parent)
-    , ui(new Ui::menuwindow)
+menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
     ui->setupUi(this);
+
+    // Initialize the API Client for menu operations
+    apiClient = new ApiClient(this);
+    apiClient->setToken(m_token);
 }
 
 menuwindow::~menuwindow()

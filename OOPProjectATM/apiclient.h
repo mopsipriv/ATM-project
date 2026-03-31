@@ -9,13 +9,11 @@ class ApiClient : public QObject
     Q_OBJECT  // required for signals/slots to work
 
 public:
-    static ApiClient& instance() {
-        static ApiClient _instance;
-        return _instance;
-    }
+    explicit ApiClient(QObject *parent = nullptr);
 
-    ApiClient(const ApiClient&) = delete;
-    void operator=(const ApiClient&) = delete;
+    // Provide the token for authenticated requests
+    void setToken(const QString &token);
+    QString getToken() const;
 
     void login(const QString &cardNumber, const QString &pin);
 
@@ -25,7 +23,6 @@ signals:
     void loginFailed(const QString &message);
 
 private:
-    explicit ApiClient(QObject *parent = nullptr);
     QNetworkAccessManager *m_manager;
     QString m_token;
     QString m_baseUrl = "http://localhost:3000";

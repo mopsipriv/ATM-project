@@ -2,6 +2,7 @@
 #define MENUWINDOW_H
 
 #include <QDialog>
+#include "apiclient.h"
 
 namespace Ui {
 class menuwindow;
@@ -12,7 +13,7 @@ class menuwindow : public QDialog
     Q_OBJECT
 
 public:
-    explicit menuwindow(QWidget *parent = nullptr);
+    explicit menuwindow(const QString &token, QWidget *parent = nullptr);
     ~menuwindow();
 
 private slots:
@@ -30,6 +31,8 @@ private slots:
 
 private:
     Ui::menuwindow *ui;
+    ApiClient *apiClient;
+    QString m_token;
 };
 
 #endif // MENUWINDOW_H
