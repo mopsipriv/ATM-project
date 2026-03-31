@@ -3,9 +3,8 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-ApiClient::ApiClient(QObject *parent) : QObject(parent)
+ApiClient::ApiClient(QObject *parent) : QObject(parent), m_manager(new QNetworkAccessManager(this))
 {
-    m_manager = new QNetworkAccessManager(this);
 }
 
 QNetworkRequest ApiClient::makeRequest(const QString &path, bool withAuth)

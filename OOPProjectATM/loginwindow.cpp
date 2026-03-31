@@ -6,13 +6,11 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
 {
     ui->setupUi(this);
 
-    m_api = new ApiClient(this);
-
     // Connect button click to our slot
     connect(ui->btnSubmitLogin, &QPushButton::clicked, this, &LoginWindow::onLoginClicked);
 
     // Connect API responses
-    connect(m_api, &ApiClient::loginSuccess, this, [this](const QString &token)
+    connect(&ApiClient::instance(), &ApiClient::loginSuccess, this, [this](const QString &token)
     {
         ui->labelMessage->setText("Login successful!");
         
@@ -21,7 +19,7 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
         this->hide();
     });
 
-    connect(m_api, &ApiClient::loginFailed, this, [this](const QString &msg)
+    connect(&ApiClient::instance(), &ApiClient::loginFailed, this, [this](const QString &msg)
     {
         QString displayMsg = msg;
 
@@ -46,7 +44,7 @@ void LoginWindow::onLoginClicked()
     }
 
     ui->labelMessage->setText("Logging in...");
-    m_api->login(cardNumber, pin);
+    ApiClient::instance().login(cardNumber, pin);
 
 }
 

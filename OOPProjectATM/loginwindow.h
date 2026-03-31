@@ -22,7 +22,6 @@ private slots:
 
 private:
     Ui::LoginWindow *ui;
-    ApiClient *m_api;
 };
 
 #endif
