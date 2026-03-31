@@ -15,6 +15,13 @@ qt_add_executable(OOPProjectATM
     menuwindow.h menuwindow.cpp menuwindow.ui
     registerwindow.h registerwindow.cpp registerwindow.ui
     cardsinformationwindow.h cardsinformationwindow.cpp cardsinformationwindow.ui
+    transactionshistorywindow.h transactionshistorywindow.cpp transactionshistorywindow.ui
+    newoperationwindow.h newoperationwindow.cpp newoperationwindow.ui
+    profilewindow.h profilewindow.cpp profilewindow.ui
+    customerservicewindow.h customerservicewindow.cpp customerservicewindow.ui
+    newwithdrawwindow.h newwithdrawwindow.cpp newwithdrawwindow.ui
+    newdepositwindow.h newdepositwindow.cpp newdepositwindow.ui
+    operationconfirmationwindow.h operationconfirmationwindow.cpp operationconfirmationwindow.ui
 
 
 )
