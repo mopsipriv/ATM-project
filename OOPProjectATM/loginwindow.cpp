@@ -1,5 +1,6 @@
 #include "loginwindow.h"
 #include "ui_loginwindow.h"
+#include "menuwindow.h"
 
 LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWindow)
 {
@@ -14,7 +15,10 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     connect(m_api, &ApiClient::loginSuccess, this, [this](const QString &token)
     {
         ui->labelMessage->setText("Login successful!");
-        // later: open next screen here
+        
+        menuwindow *menuWin = new menuwindow();
+        menuWin->show();
+        this->hide();
     });
 
     connect(m_api, &ApiClient::loginFailed, this, [this](const QString &msg)
@@ -43,6 +47,7 @@ void LoginWindow::onLoginClicked()
 
     ui->labelMessage->setText("Logging in...");
     m_api->login(cardNumber, pin);
+
 }
 
 LoginWindow::~LoginWindow()
