@@ -1,5 +1,5 @@
-#ifndef
-#define
+#ifndef CREATENEWCARDWINDOW_H
+#define CREATENEWCARDWINDOW_H
 
 #include <QWidget>
 
