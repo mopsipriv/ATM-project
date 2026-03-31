@@ -231,7 +231,7 @@
     <string>Password *</string>
    </property>
   </widget>
-  <widget class="QLineEdit" name="addressLabel_2">
+  <widget class="QLineEdit" name="fNameLabel">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -241,7 +241,7 @@
     </rect>
    </property>
   </widget>
-  <widget class="QLineEdit" name="addressLabel_3">
+  <widget class="QLineEdit" name="lNameLabel">
    <property name="geometry">
     <rect>
      <x>190</x>
