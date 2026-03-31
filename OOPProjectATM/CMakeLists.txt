@@ -12,6 +12,7 @@ qt_add_executable(OOPProjectATM
     apiclient.h apiclient.cpp
     loginwindow.h loginwindow.cpp loginwindow.ui
     registerwindow.h registerwindow.cpp registerwindow.ui
+    cardsinformationwindow.h cardsinformationwindow.cpp cardsinformationwindow.ui
 
 
 )
