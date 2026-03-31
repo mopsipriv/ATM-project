@@ -127,7 +127,7 @@
     </font>
    </property>
    <property name="text">
-    <string>Email</string>
+    <string>Email *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -159,7 +159,7 @@
     </font>
    </property>
    <property name="text">
-    <string>Address</string>
+    <string>Address *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -191,7 +191,7 @@
     </font>
    </property>
    <property name="text">
-    <string>Phone Number</string>
+    <string>Phone Number *</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignmentFlag::AlignCenter</set>
