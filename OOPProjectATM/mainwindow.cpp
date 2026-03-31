@@ -1,10 +1,9 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "loginwindow.h"
+#include "registerwindow.h"
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
+MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
 
@@ -14,6 +13,13 @@ MainWindow::MainWindow(QWidget *parent)
         LoginWindow *loginWin = new LoginWindow();
         loginWin->show();
         this->hide(); // hide welcome screen
+    });
+
+    connect(ui->btnRegister, &QPushButton::clicked, this, [this]()
+    {
+        registerWindow *registerWin = new registerWindow();
+        registerWin->show();
+        this->hide();
     });
 }
 
