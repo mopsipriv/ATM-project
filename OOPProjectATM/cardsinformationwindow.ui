@@ -28,10 +28,10 @@
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>160</x>
-     <y>20</y>
-     <width>71</width>
-     <height>21</height>
+     <x>360</x>
+     <y>90</y>
+     <width>91</width>
+     <height>31</height>
     </rect>
    </property>
    <property name="font">
@@ -47,11 +47,16 @@
   <widget class="QLabel" name="accountTypeLabel1">
    <property name="geometry">
     <rect>
-     <x>30</x>
-     <y>90</y>
-     <width>51</width>
-     <height>16</height>
+     <x>200</x>
+     <y>210</y>
+     <width>71</width>
+     <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>Credit/Debit</string>
@@ -60,11 +65,16 @@
   <widget class="QLabel" name="accountTypeLabel2">
    <property name="geometry">
     <rect>
-     <x>30</x>
-     <y>130</y>
-     <width>51</width>
-     <height>16</height>
+     <x>200</x>
+     <y>300</y>
+     <width>71</width>
+     <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>Credit/Debit</string>
@@ -73,11 +83,16 @@
   <widget class="QLabel" name="currencyAmountLabel1">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>90</y>
+     <x>290</x>
+     <y>210</y>
      <width>141</width>
-     <height>16</height>
+     <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>0</string>
@@ -86,11 +101,16 @@
   <widget class="QLabel" name="currencyAMountLabel2">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>130</y>
+     <x>290</x>
+     <y>300</y>
      <width>141</width>
-     <height>16</height>
+     <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>0</string>
@@ -99,11 +119,16 @@
   <widget class="QLabel" name="balanceLabel1">
    <property name="geometry">
     <rect>
-     <x>300</x>
-     <y>90</y>
-     <width>37</width>
-     <height>12</height>
+     <x>500</x>
+     <y>210</y>
+     <width>51</width>
+     <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>Balance</string>
@@ -112,11 +137,16 @@
   <widget class="QLabel" name="balanceLabel2">
    <property name="geometry">
     <rect>
-     <x>300</x>
-     <y>130</y>
-     <width>37</width>
-     <height>12</height>
+     <x>500</x>
+     <y>300</y>
+     <width>51</width>
+     <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>Balance</string>
@@ -125,11 +155,16 @@
   <widget class="QPushButton" name="createNewCardButton">
    <property name="geometry">
     <rect>
-     <x>40</x>
-     <y>220</y>
-     <width>80</width>
-     <height>18</height>
+     <x>20</x>
+     <y>450</y>
+     <width>121</width>
+     <height>51</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>Create new card</string>
@@ -138,11 +173,16 @@
   <widget class="QPushButton" name="BackCardsInfoWindowButton">
    <property name="geometry">
     <rect>
-     <x>319</x>
-     <y>20</y>
-     <width>51</width>
-     <height>20</height>
+     <x>730</x>
+     <y>60</y>
+     <width>91</width>
+     <height>41</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>12</pointsize>
+    </font>
    </property>
    <property name="text">
     <string>Back</string>
