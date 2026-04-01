@@ -52,6 +52,17 @@ void ApiClient::login(const QString &cardNumber, const QString &pin)
     });
 }
 
+void ApiClient::transactionHistory(int id_account, int offset){
+    QNetworkReply *reply=m_manager->get(makeRequest("/logs/"+QString::number(id_account)+"?offset="+QString::number(offset),true));
+
+    connect(reply,&QNetworkReply::finished,this, [this,reply](){
+        QJsonObject json=QJsonDocument::fromJson(reply->readAll()).object();
+        if(reply->error()==QNetworkReply::NoError){
+            QJsonArray items=json["items"].toArray();
+            emit transactionHistorySuccess(items);
+        }
+        else{
+            emit transactionHistoryFailed(json["message"].toString());
 void ApiClient::registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
 {
     QJsonObject body;

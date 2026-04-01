@@ -2,6 +2,7 @@
 #define TRANSACTIONSHISTORYWINDOW_H
 
 #include <QWidget>
+#include "apiclient.h"
 
 namespace Ui {
 class transactionsHistoryWindow;
@@ -15,8 +16,20 @@ public:
     explicit transactionsHistoryWindow(QWidget *parent = nullptr);
     ~transactionsHistoryWindow();
 
+private slots:
+    void on_btnBackViewTransactionsHistory_clicked();
+
+    void on_btnNextViewTransactionsHistoryWindow_clicked();
+
+    void on_btnBackTransactionsHistoryWindow_clicked();
+
 private:
     Ui::transactionsHistoryWindow *ui;
+    int currentPage;
+    int id_account;
+    ApiClient *apiClient;
+    void loadTransactions();
+
 };
 
 #endif // TRANSACTIONSHISTORYWINDOW_H
