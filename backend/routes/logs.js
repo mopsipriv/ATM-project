@@ -7,6 +7,7 @@ router.get('/:id_account', function (req, res) {
 
   var id_account = parseInt(req.params.id_account, 10);
   const id_card = req.user?.id_card;
+  const offset= parseInt(req.query.offset) || 0;
 
   if (isNaN(id_account)) {
     return res.status(400).json({ error: 'Invalid accountId' });
@@ -26,7 +27,7 @@ router.get('/:id_account', function (req, res) {
       return res.status(403).json({ error: 'No access' });
     }
 
-    logsModel.getLogs(id_account, function(err, rows) {
+    logsModel.getLogs(id_account,offset, function(err, rows) {
       if (err) {
         console.error('Database error:', err);
         return res.status(500).json({ error: 'Database error' });
@@ -34,6 +35,7 @@ router.get('/:id_account', function (req, res) {
 
       res.json({
         id_account: id_account,
+        offset:offset,
         count: rows.length,
         items: rows
       });
