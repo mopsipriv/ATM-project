@@ -3,6 +3,7 @@
 
 #include <QObject>
 #include <QNetworkAccessManager>
+#include <QJsonArray>
 
 class ApiClient : public QObject
 {
@@ -16,11 +17,14 @@ public:
     QString getToken() const;
 
     void login(const QString &cardNumber, const QString &pin);
+    void transactionHistory(int id_account,int offset);
 
 signals:
     // UI connects to these to know when results arrive
     void loginSuccess(const QString &token);
     void loginFailed(const QString &message);
+    void transactionHistorySuccess(const QJsonArray &items);
+    void transactionHistoryFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;
