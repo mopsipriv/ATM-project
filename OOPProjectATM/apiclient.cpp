@@ -51,3 +51,30 @@ void ApiClient::login(const QString &cardNumber, const QString &pin)
         reply->deleteLater();
     });
 }
+
+void ApiClient::registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
+{
+    QJsonObject body;
+    body["fname"] = firstName;
+    body["lname"] = lastName;
+    body["address"] = address;
+    body["phone_number"] = phoneNumber;
+    body["email"] = email;
+    body["password"] = password;
+
+    QNetworkReply *reply = m_manager->post(makeRequest("/users"), QJsonDocument(body).toJson());
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply]()
+    {
+        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            emit registerSuccess();
+        }
+        else
+        {
+            emit registerFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}

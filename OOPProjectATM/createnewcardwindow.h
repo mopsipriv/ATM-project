@@ -4,16 +4,16 @@
 #include <QWidget>
 
 namespace Ui {
-class createNewClassWindow;
+class createNewCardWindow;
 }
 
-class createNewClassWindow : public QWidget
+class createNewCardWindow : public QWidget
 {
     Q_OBJECT
 
 public:
-    explicit createNewClassWindow(QWidget *parent = nullptr);
-    ~createNewClassWindow();
+    explicit createNewCardWindow(QWidget *parent = nullptr);
+    ~createNewCardWindow();
 
 private slots:
     void on_confirmCButton_clicked();
@@ -22,7 +22,7 @@ private slots:
     void on_aTypeButton_triggered(QAction *arg1);
 
 private:
-    Ui::createNewClassWindow *ui;
+    Ui::createNewCardWindow *ui;
 };
 
 #endif //

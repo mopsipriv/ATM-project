@@ -1,24 +1,24 @@
 #include "createnewcardwindow.h"
 #include "ui_createnewcardwindow.h"
 
-createNewClassWindow::createNewClassWindow(QWidget *parent)
+createNewCardWindow::createNewCardWindow(QWidget *parent)
     : QWidget(parent)
-    , ui(new Ui::createNewClassWindow)
+    , ui(new Ui::createNewCardWindow)
 {
     ui->setupUi(this);
 }
 
-createNewClassWindow::~createNewClassWindow()
+createNewCardWindow::~createNewCardWindow()
 {
     delete ui;
 }
 
-void createNewClassWindow::on_confirmCButton_clicked()
+void createNewCardWindow::on_confirmCButton_clicked()
 {
 
 }
 
-void createNewClassWindow::on_aTypeButton_triggered(QAction *arg1)
+void createNewCardWindow::on_aTypeButton_triggered(QAction *arg1)
 {
 
 }
