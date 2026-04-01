@@ -66,14 +66,66 @@ void ApiClient::registerUser(const QString &firstName, const QString &lastName, 
 
     connect(reply, &QNetworkReply::finished, this, [this, reply]()
     {
-        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        QByteArray data = reply->readAll();
+        QJsonObject json = QJsonDocument::fromJson(data).object();
         if (reply->error() == QNetworkReply::NoError)
         {
-            emit registerSuccess();
+            emit registerSuccess(json);
         }
         else
         {
             emit registerFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}
+
+void ApiClient::createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit)
+{
+    QJsonObject body;
+    body["card_number"] = cardNumber;
+    body["pin"] = pin;
+    body["id_user"] = userId;
+
+    QNetworkReply *reply = m_manager->post(makeRequest("/cards", true), QJsonDocument(body).toJson());
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply, accountType, creditLimit, userId]()
+    {
+        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            // 1. Fetch the newly generated card ID from the database response
+            int newCardId = json.value("id_card").toInt();
+            
+            // 2. Prepare the second API request to create the account
+            QJsonObject accountBody;
+            accountBody["account_type"] = accountType;
+            accountBody["balance"] = 0;
+            accountBody["credit_limit"] = creditLimit.toInt();
+            accountBody["id_user"] = userId;
+            
+            QString endpoint = "/accounts/" + QString::number(newCardId) + "/info";
+            QNetworkReply *accountReply = m_manager->post(makeRequest(endpoint, true), QJsonDocument(accountBody).toJson());
+            
+            // 3. Listen for the second API request to finish
+            connect(accountReply, &QNetworkReply::finished, this, [this, accountReply]() 
+            {
+                QJsonObject accJson = QJsonDocument::fromJson(accountReply->readAll()).object();
+                if (accountReply->error() == QNetworkReply::NoError)
+                {
+                    // Emit full success only when BOTH card and account are created successfully!
+                    emit cardCreationSuccess();
+                }
+                else
+                {
+                    emit cardCreationFailed("Account creation failed: " + accJson.value("message").toString());
+                }
+                accountReply->deleteLater();
+            });
+        }
+        else
+        {
+            emit cardCreationFailed(json.value("message").toString());
         }
         reply->deleteLater();
     });

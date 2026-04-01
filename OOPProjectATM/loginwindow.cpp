@@ -1,6 +1,7 @@
 #include "loginwindow.h"
 #include "ui_loginwindow.h"
 #include "menuwindow.h"
+#include "mainwindow.h"
 
 LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWindow)
 {
@@ -8,6 +9,14 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     
     // Create the ApiClient object for this window
     apiClient = new ApiClient(this);
+
+    // back button
+    connect(ui->btnBackLoginWindow, &QPushButton::clicked, this, [this]()
+    {
+        MainWindow *mainWin = new MainWindow();
+        mainWin->show();
+        this->hide();
+    });
 
     // Connect button click to our slot
     connect(ui->btnSubmitLogin, &QPushButton::clicked, this, &LoginWindow::onLoginClicked);

@@ -27,7 +27,11 @@ router.post('/', function(request, response) {
         if (err) {
             return response.status(500).json(err);
         } else {
-            response.json(result);
+            response.json({
+                message: "User created successfully",
+                user_id: result.insertId,
+                raw_result: result
+            });
         }
     });
 });

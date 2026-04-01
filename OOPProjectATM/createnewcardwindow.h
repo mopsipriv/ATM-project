@@ -2,9 +2,11 @@
 #define CREATENEWCARDWINDOW_H
 
 #include <QWidget>
+#include "apiclient.h"
 
-namespace Ui {
-class createNewCardWindow;
+namespace Ui 
+{
+    class createNewCardWindow;
 }
 
 class createNewCardWindow : public QWidget
@@ -12,17 +14,17 @@ class createNewCardWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit createNewCardWindow(QWidget *parent = nullptr);
+    explicit createNewCardWindow(int userId, QWidget *parent = nullptr);
     ~createNewCardWindow();
 
 private slots:
     void on_confirmCButton_clicked();
-
-
     void on_aTypeButton_triggered(QAction *arg1);
 
 private:
     Ui::createNewCardWindow *ui;
+    ApiClient *apiClient;
+    int m_userId;
 };
 
-#endif //
+#endif // CREATENEWCARDWINDOW_H

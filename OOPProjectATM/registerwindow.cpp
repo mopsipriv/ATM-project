@@ -2,6 +2,9 @@
 #include "ui_registerwindow.h"
 #include "mainwindow.h"
 #include "createnewcardwindow.h"
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
 
 registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::registerWindow)
 {
@@ -19,11 +22,19 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
     });
 
     // Connect API responses
-    connect(apiClient, &ApiClient::registerSuccess, this, [this]()
+    connect(apiClient, &ApiClient::registerSuccess, this, [this](const QJsonObject &responseData)
     {
+        QJsonDocument doc(responseData);
+        QString jsonString = doc.toJson(QJsonDocument::Indented);
+        qDebug() << "Successfully created new record! Backend returned:" << jsonString;
+
+        // Fetch the user_id from the backend response
+        int newUserId = responseData.value("user_id").toInt();
+        qDebug() << "The new User ID is:" << newUserId;
+
         ui->registerWindowLabel->setText("Registration successful!");
         
-        createNewCardWindow *createNewCardWin = new createNewCardWindow();
+        createNewCardWindow *createNewCardWin = new createNewCardWindow(newUserId);
         createNewCardWin->show();
         this->hide();
     });

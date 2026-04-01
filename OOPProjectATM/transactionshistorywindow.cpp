@@ -13,8 +13,3 @@ transactionsHistoryWindow::~transactionsHistoryWindow()
     delete ui;
 }
 
-void transactionsHistoryWindow::on_btnBackViewTransactionsHistory_clicked()
-{
-
-}
-
