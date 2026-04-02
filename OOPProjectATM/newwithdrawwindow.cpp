@@ -1,5 +1,6 @@
 #include "newwithdrawwindow.h"
 #include "ui_newwithdrawwindow.h"
+#include "newoperationwindow.h"
 
 newWithdrawWindow::newWithdrawWindow(QWidget *parent)
     : QWidget(parent)

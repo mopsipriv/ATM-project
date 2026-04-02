@@ -37,7 +37,7 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 {
 
     newWithdrawWindow *withdrawWin = new newWithdrawWindow();
-    withdrawWin->setAccType(this->accType);
+   // withdrawWin->setAccType(this->accType);
     withdrawWin->show();
     this->hide();
 
@@ -48,7 +48,7 @@ void newOperationWindow::on_DepositBtn_clicked()
 {
 
     newDepositWindow *depositWin = new newDepositWindow();
-    depositWin->setAccType(this->accType);
+    //depositWin->setAccType(this->accType);
     depositWin->show();
     this->hide();
 
