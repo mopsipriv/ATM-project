@@ -1,6 +1,7 @@
 #ifndef NEWDEPOSITWINDOW_H
 #define NEWDEPOSITWINDOW_H
 
+#include "newoperationwindow.h"
 #include <QWidget>
 
 namespace Ui {

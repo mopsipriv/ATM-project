@@ -1,5 +1,6 @@
 #include "menuwindow.h"
 #include "ui_menuwindow.h"
+#include "newoperationwindow.h"
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
@@ -35,6 +36,10 @@ void menuwindow::on_profileButton_clicked()
 
 void menuwindow::on_operationButton_clicked()
 {
+
+        newOperationWindow *operationWin = new newOperationWindow();
+        operationWin->show();
+        this->hide(); // menu screen
 
 }
 

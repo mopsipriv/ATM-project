@@ -1,6 +1,7 @@
 #ifndef NEWWITHDRAWWINDOW_H
 #define NEWWITHDRAWWINDOW_H
 
+#include "newoperationwindow.h"
 #include <QWidget>
 
 namespace Ui {
