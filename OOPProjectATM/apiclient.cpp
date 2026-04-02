@@ -63,6 +63,11 @@ void ApiClient::transactionHistory(int id_account, int offset){
         }
         else{
             emit transactionHistoryFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}
+
 void ApiClient::registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
 {
     QJsonObject body;
@@ -90,7 +95,6 @@ void ApiClient::registerUser(const QString &firstName, const QString &lastName, 
         reply->deleteLater();
     });
 }
-
 void ApiClient::createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit)
 {
     QJsonObject body;
