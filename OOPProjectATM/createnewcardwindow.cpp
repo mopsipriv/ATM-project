@@ -1,5 +1,6 @@
 #include "createnewcardwindow.h"
 #include "ui_createnewcardwindow.h"
+#include "loginwindow.h"
 
 createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId)
 {
@@ -12,8 +13,9 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
     // what happens when selecting account type from dropdown
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, [this](const QString &text)
     {
-        if(text == "debit")
+        if(text == "Debit")
         {
+            ui->creditLimitEdit->setText("0");
             ui->creditLimitEdit->hide();
         }
         else
@@ -23,20 +25,23 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
         qDebug() << "Selected:" << text;
     });
 
+    // Trigger the logic immediately for the default value
+    emit ui->accountTypeComboBox->currentTextChanged(ui->accountTypeComboBox->currentText());
+
     connect(apiClient, &ApiClient::cardCreationSuccess, this, [this]()
     {
-        //ui->registerWindowLabel->setText("Card creation successful!");
+        ui->createNewCardWindowLabel->setText("Card creation successful!");
         qDebug() << "Card creation successful!";
         
-        /*createNewCardWindow *createNewCardWin = new createNewCardWindow();
-        createNewCardWin->show();
-        this->hide();*/
+        LoginWindow *loginWin = new LoginWindow();
+        loginWin->show();
+        this->hide();
     });
 
     connect(apiClient, &ApiClient::cardCreationFailed, this, [this](const QString &msg)
     {
         qDebug() << "Card creation failed: " << msg;
-        //ui->registerWindowLabel->setText("Card creation failed: " + msg);
+        ui->createNewCardWindowLabel->setText("Card creation failed: " + msg);
     });
 }
 
