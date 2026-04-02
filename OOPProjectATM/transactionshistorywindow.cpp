@@ -2,6 +2,7 @@
 #include "ui_transactionshistorywindow.h"
 #include <QJsonObject>
 #include <QJsonArray>
+#include "menuwindow.h"
 
 transactionsHistoryWindow::transactionsHistoryWindow(QWidget *parent)
     : QWidget(parent)
@@ -38,7 +39,9 @@ void transactionsHistoryWindow::on_btnNextViewTransactionsHistoryWindow_clicked(
 
 void transactionsHistoryWindow::on_btnBackTransactionsHistoryWindow_clicked()
 {
-
+    menuwindow *menuWin= new menuwindow(token);
+    menuWin->show();
+    this->hide();
 }
 
 void transactionsHistoryWindow::loadTransactions(){

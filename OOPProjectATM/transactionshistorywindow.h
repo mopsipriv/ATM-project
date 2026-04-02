@@ -29,7 +29,7 @@ private:
     int id_account;
     ApiClient *apiClient;
     void loadTransactions();
-
+    QString token;
 };
 
 #endif // TRANSACTIONSHISTORYWINDOW_H
