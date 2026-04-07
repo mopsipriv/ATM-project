@@ -117,25 +117,8 @@ void ApiClient::createNewCard(const QString &cardNumber, const QString &accountT
         if (reply->error() == QNetworkReply::NoError)
         {
             int newCardId = json.value("id_card").toInt();
-
-            QJsonObject accountBody;
-            accountBody["account_type"] = accountType;
-            accountBody["balance"] = 0;
-            accountBody["credit_limit"] = creditLimit.toInt();
-            accountBody["id_user"] = userId;
-
             QString endpoint = "/accounts/" + QString::number(newCardId) + "/info";
-            QNetworkReply *accountReply = m_manager->post(makeRequest(endpoint, true), QJsonDocument(accountBody).toJson());
 
-            connect(accountReply, &QNetworkReply::finished, this, [this, accountReply]() {
-                QJsonObject accJson = QJsonDocument::fromJson(accountReply->readAll()).object();
-                if (accountReply->error() == QNetworkReply::NoError)
-                {
-                    emit cardCreationSuccess();
-                }
-                else
-            QString endpoint = "/accounts/" + QString::number(newCardId) + "/info";
-            
             if (accountType == "Debit and Credit") 
             {
                 // First request for Debit
