@@ -25,7 +25,7 @@ private slots:
 
     void on_customerButton_clicked();
 
-    void on_profileButton_clicked();
+    void onProfileButtonClicked();
 
     void on_operationButton_clicked();
 

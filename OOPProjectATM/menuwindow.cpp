@@ -1,5 +1,6 @@
 #include "menuwindow.h"
 #include "ui_menuwindow.h"
+#include "profilewindow.h"
 #include <QMessageBox>
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
@@ -12,6 +13,8 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     // Kytketään signaalit slotteihin
     connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::handleAccountInfoReceived);
     connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::handleAccountInfoFailed);
+
+    connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::onProfileButtonClicked);
 }
 
 menuwindow::~menuwindow()
@@ -37,18 +40,20 @@ void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
         QJsonObject account = val.toObject();
 
         QString type        = account["account_type"].toString();
-        QString balance     = account["balance"].toString();
-        QString creditLimit = account["credit_limit"].toString();
+        // Convert balance to string appropriately whether it was sent as string or number
+        QString balance     = account["balance"].isDouble() ? QString::number(account["balance"].toDouble(), 'f', 2) : account["balance"].toString();
+        QString creditLimit = account["credit_limit"].isDouble() ? QString::number(account["credit_limit"].toDouble(), 'f', 2) : account["credit_limit"].toString();
         int     id_account  = account["id_account"].toInt();
         int     id_card     = account["id_card"].toInt();
 
-        if (type == "debit")
+        // Convert type cleanly to lowercase to compare
+        if (type.toLower() == "debit")
         {
             ui->debitbalancelabel->setText("Debit xxxx: " + balance + " $");
             ui->debitcardlabel->setText("Card ID: " + QString::number(id_card));
             m_id_account = id_account; // tallennetaan myöhempää käyttöä varten
         }
-        else if (type == "credit")
+        else if (type.toLower() == "credit")
         {
             ui->creditbalancelabel->setText("Credit xxxx: " + creditLimit + " $");
             ui->creditcardlabel->setText("Card ID: " + QString::number(id_card));
@@ -79,9 +84,11 @@ void menuwindow::on_customerButton_clicked()
     // TODO
 }
 
-void menuwindow::on_profileButton_clicked()
+void menuwindow::onProfileButtonClicked()
 {
-    // TODO
+    profileWindow *profileWin = new profileWindow();
+    profileWin->show();
+    this->hide();
 }
 
 void menuwindow::on_operationButton_clicked()
