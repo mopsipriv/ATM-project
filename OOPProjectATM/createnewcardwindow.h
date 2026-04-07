@@ -19,7 +19,6 @@ public:
 
 private slots:
     void on_confirmCButton_clicked();
-    void on_aTypeButton_triggered(QAction *arg1);
 
 private:
     Ui::createNewCardWindow *ui;
