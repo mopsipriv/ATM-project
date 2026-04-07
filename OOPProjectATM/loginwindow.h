@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui
 {
@@ -17,12 +19,22 @@ public:
     explicit LoginWindow(QWidget *parent = nullptr);
     ~LoginWindow();
 
+protected:
+        bool eventFilter(QObject *obj, QEvent *event)override;
+
 private slots:
     void onLoginClicked();
+    void handleTimer();
+    void resetTimer();
+
+signals:
+    void sendTimeOut();
 
 private:
     Ui::LoginWindow *ui;
     ApiClient *apiClient;
+    QTimer * pQtimer;
+
 };
 
 #endif

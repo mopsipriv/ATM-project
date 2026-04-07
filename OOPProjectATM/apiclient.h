@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QNetworkAccessManager>
 #include <QJsonArray>
+#include <QJsonObject>
 
 class ApiClient : public QObject
 {

@@ -13,7 +13,7 @@ class transactionsHistoryWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit transactionsHistoryWindow(QWidget *parent = nullptr);
+    explicit transactionsHistoryWindow(const QString &token, int accountId, QWidget *parent = nullptr);
     ~transactionsHistoryWindow();
 
 private slots:
@@ -29,7 +29,7 @@ private:
     int id_account;
     ApiClient *apiClient;
     void loadTransactions();
-    QString token;
+    QString m_token;
 };
 
 #endif // TRANSACTIONSHISTORYWINDOW_H
