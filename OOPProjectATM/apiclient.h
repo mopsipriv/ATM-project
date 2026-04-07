@@ -27,6 +27,9 @@ public:
 
     void transactionHistory(int id_account, int offset);
 
+    // newdepositwindow.cpp käyttää
+    void deposit(int id_account, double amount);
+
 signals:
     // loginwindow.cpp
     void loginSuccess(const QString &token);
@@ -47,6 +50,10 @@ signals:
     // transactionshistorywindow.cpp
     void transactionHistorySuccess(const QJsonArray &items);
     void transactionHistoryFailed(const QString &message);
+
+    //newdepositwindow.cpp
+    void depositSuccess(const QString &message);
+    void depositeFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;
