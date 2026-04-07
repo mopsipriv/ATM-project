@@ -3,38 +3,34 @@
 
 #include <QObject>
 #include <QNetworkAccessManager>
+#include <QJsonObject>
 #include <QJsonArray>
 
 class ApiClient : public QObject
 {
-    Q_OBJECT  // required for signals/slots to work
+    Q_OBJECT
 
 public:
     explicit ApiClient(QObject *parent = nullptr);
 
-    // Provide the token for authenticated requests
     void setToken(const QString &token);
     QString getToken() const;
 
     void login(const QString &cardNumber, const QString &pin);
-    void transactionHistory(int id_account,int offset);
 
     void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
-    void createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit);
+    void getAccountInfo(const QString &id_card);
 
 signals:
-    // UI connects to these to know when results arrive
     void loginSuccess(const QString &token);
     void loginFailed(const QString &message);
-    void transactionHistorySuccess(const QJsonArray &items);
-    void transactionHistoryFailed(const QString &message);
 
-    void registerSuccess(const QJsonObject &responseData);
+    void registerSuccess();
     void registerFailed(const QString &message);
 
-    void cardCreationSuccess();
-    void cardCreationFailed(const QString &message);
+    void accountInfoReceived(const QJsonArray &info);
+    void accountInfoFailed(const QString &error);
 
 private:
     QNetworkAccessManager *m_manager;

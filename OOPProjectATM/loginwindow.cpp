@@ -25,10 +25,15 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     connect(apiClient, &ApiClient::loginSuccess, this, [this](const QString &token)
     {
         ui->labelMessage->setText("Login successful!");
+
+        QString id_card = ui->inputCardNumber->text();
         
         // Pass the token to the menuwindow so it knows who is logged in
         menuwindow *menuWin = new menuwindow(token);
         menuWin->show();
+
+        menuWin->loadAccountInfo(id_card);
+
         this->hide();
     });
 

@@ -2,6 +2,7 @@
 #define MENUWINDOW_H
 
 #include <QDialog>
+#include <QJsonArray>
 #include "apiclient.h"
 
 namespace Ui {
@@ -16,6 +17,8 @@ public:
     explicit menuwindow(const QString &token, QWidget *parent = nullptr);
     ~menuwindow();
 
+    void loadAccountInfo(const QString &id_card);
+
 private slots:
     void on_historyButton_clicked();
 
@@ -29,10 +32,16 @@ private slots:
 
     void on_exitButton_clicked();
 
+    void on_accountInfo_received(const QJsonArray &info);
+
+    void on_accountInfo_failed(const QString &error);
+
 private:
     Ui::menuwindow *ui;
     ApiClient *apiClient;
     QString m_token;
+
+    int m_id_account;
 };
 
 #endif // MENUWINDOW_H
