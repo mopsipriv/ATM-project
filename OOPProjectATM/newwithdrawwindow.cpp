@@ -90,14 +90,16 @@ void newWithdrawWindow::on_clearButton_clicked()
 
 void newWithdrawWindow::on_confirmSumButton_clicked()
 {
-    if(withDrawSum % 10 != 0){
+    withDrawSum = ui->sumEdit->text().toInt();
 
-        withDrawSum = ui->sumEdit->text().toInt();
+    if(withDrawSum % 10 == 0){
+
         ui->sumLabel->setText(QString::number(withDrawSum));
         ui->frame->show();
     }
     else{
         ui->sumLabel->setText("Incorrect amount!");
+
     }
 }
 
