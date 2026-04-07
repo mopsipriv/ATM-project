@@ -20,7 +20,7 @@ public:
     ~LoginWindow();
 
 protected:
-        bool eventFilter(QObject *obj, QEvent *event)override;
+    bool eventFilter(QObject *obj, QEvent *event)override;
 
 private slots:
     void onLoginClicked();

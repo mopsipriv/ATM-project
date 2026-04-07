@@ -2,8 +2,7 @@
 #include "ui_menuwindow.h"
 #include <QMessageBox>
 
-menuwindow::menuwindow(const QString &token, QWidget *parent)
-    : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
+menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
     ui->setupUi(this);
 
@@ -11,10 +10,8 @@ menuwindow::menuwindow(const QString &token, QWidget *parent)
     apiClient->setToken(m_token);
 
     // Kytketään signaalit slotteihin
-    connect(apiClient, &ApiClient::accountInfoReceived,
-            this, &menuwindow::on_accountInfo_received);
-    connect(apiClient, &ApiClient::accountInfoFailed,
-            this, &menuwindow::on_accountInfo_failed);
+    connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::handleAccountInfoReceived);
+    connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::handleAccountInfoFailed);
 }
 
 menuwindow::~menuwindow()
@@ -27,7 +24,7 @@ void menuwindow::loadAccountInfo(const QString &id_card)
     apiClient->getAccountInfo(id_card);
 }
 
-void menuwindow::on_accountInfo_received(const QJsonArray &info)
+void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
 {
     // Nollataan labelit ensin
     ui->debitbalancelabel->setText("Debit: -");
@@ -59,7 +56,7 @@ void menuwindow::on_accountInfo_received(const QJsonArray &info)
     }
 }
 
-void menuwindow::on_accountInfo_failed(const QString &error)
+void menuwindow::handleAccountInfoFailed(const QString &error)
 {
     QMessageBox::critical(this, "Virhe", "Tilin tietojen haku epäonnistui:\n" + error);
     qDebug() << "accountInfoFailed! Error:" << error;

@@ -3,8 +3,9 @@
 
 #include <QWidget>
 
-namespace Ui {
-class customerServiceWindow;
+namespace Ui 
+{
+    class customerServiceWindow;
 }
 
 class customerServiceWindow : public QWidget

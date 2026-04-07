@@ -17,22 +17,14 @@ public:
     void setToken(const QString &token);
     QString getToken() const;
 
-    // loginwindow.cpp käyttää
     void login(const QString &cardNumber, const QString &pin);
 
-    // registerwindow.cpp käyttää
-    void registerUser(const QString &firstName, const QString &lastName,
-                      const QString &email, const QString &address,
-                      const QString &phoneNumber, const QString &password);
+    void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
-    // menuwindow.cpp käyttää
     void getAccountInfo(const QString &id_card);
 
-    // createnewcardwindow.cpp käyttää
-    void createNewCard(const QString &cardNumber, const QString &accountType,
-                       const QString &pin, int userId, const QString &creditLimit);
+    void createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit);
 
-    // transactionshistorywindow.cpp käyttää
     void transactionHistory(int id_account, int offset);
 
 signals:
@@ -40,7 +32,7 @@ signals:
     void loginSuccess(const QString &token);
     void loginFailed(const QString &message);
 
-    // registerwindow.cpp — TÄRKEÄ: QJsonObject parametri mukana
+    // registerwindow.cpp 
     void registerSuccess(const QJsonObject &responseData);
     void registerFailed(const QString &message);
 

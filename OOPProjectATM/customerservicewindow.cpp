@@ -1,9 +1,7 @@
 #include "customerservicewindow.h"
 #include "ui_customerservicewindow.h"
 
-customerServiceWindow::customerServiceWindow(QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::customerServiceWindow)
+customerServiceWindow::customerServiceWindow(QWidget *parent) : QWidget(parent), ui(new Ui::customerServiceWindow)
 {
     ui->setupUi(this);
 }

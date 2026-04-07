@@ -5,8 +5,9 @@
 #include <QJsonArray>
 #include "apiclient.h"
 
-namespace Ui {
-class menuwindow;
+namespace Ui 
+{
+    class menuwindow;
 }
 
 class menuwindow : public QDialog
@@ -32,9 +33,9 @@ private slots:
 
     void on_exitButton_clicked();
 
-    void on_accountInfo_received(const QJsonArray &info);
+    void handleAccountInfoReceived(const QJsonArray &info);
 
-    void on_accountInfo_failed(const QString &error);
+    void handleAccountInfoFailed(const QString &error);
 
 private:
     Ui::menuwindow *ui;
