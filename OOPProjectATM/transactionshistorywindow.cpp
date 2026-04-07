@@ -4,13 +4,16 @@
 #include <QJsonArray>
 #include "menuwindow.h"
 
-transactionsHistoryWindow::transactionsHistoryWindow(QWidget *parent)
+transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int accountId, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::transactionsHistoryWindow)
 {
     ui->setupUi(this);
+    this->m_token = token;
+    this->id_account = accountId;
     apiClient = new ApiClient(this);
-    currentPage=1;
+    apiClient->setToken(m_token);
+    currentPage = 1;
     loadTransactions();
 
 }
@@ -40,7 +43,7 @@ void transactionsHistoryWindow::on_btnNextViewTransactionsHistoryWindow_clicked(
 
 void transactionsHistoryWindow::on_btnBackTransactionsHistoryWindow_clicked()
 {
-    menuwindow *menuWin= new menuwindow(token);
+    menuwindow *menuWin= new menuwindow(m_token);
     menuWin->show();
     this->hide();
 }

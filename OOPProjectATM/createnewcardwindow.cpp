@@ -67,8 +67,3 @@ void createNewCardWindow::on_confirmCButton_clicked()
     apiClient->createNewCard(newCardNumber, selectedAccountType, newPin, m_userId, creditLimit);
 }
 
-void createNewCardWindow::on_aTypeButton_triggered(QAction *arg1)
-{
-
-}
-

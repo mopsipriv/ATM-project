@@ -13,3 +13,8 @@ newDepositWindow::~newDepositWindow()
 {
     delete ui;
 }
+
+/*
+void newDepositWindow::setAccType(QString type) {
+    accType = type;
+}*/
