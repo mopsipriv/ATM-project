@@ -37,7 +37,7 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 {
 
     newWithdrawWindow *withdrawWin = new newWithdrawWindow();
-   // withdrawWin->setAccType(this->accType);
+    //withdrawWin->setAccType(this->accType);
     withdrawWin->show();
     this->hide();
 
@@ -54,3 +54,7 @@ void newOperationWindow::on_DepositBtn_clicked()
 
 }
 
+void newOperationWindow::setAccType(QString type)
+{
+    accType = type;
+}
