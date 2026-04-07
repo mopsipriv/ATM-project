@@ -2,6 +2,7 @@
 #include "ui_menuwindow.h"
 #include "profilewindow.h"
 #include <QMessageBox>
+#include "transactionshistorywindow.h"
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
@@ -15,6 +16,7 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::handleAccountInfoFailed);
 
     connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::onProfileButtonClicked);
+    connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::on_operationButton_clicked);
 }
 
 menuwindow::~menuwindow()
@@ -76,7 +78,9 @@ void menuwindow::on_balanceButton_clicked()
 
 void menuwindow::on_historyButton_clicked()
 {
-    // TODO: avaa transaktiohistoria-ikkuna
+    transactionsHistoryWindow *historyWin = new transactionsHistoryWindow(m_token, m_id_account);
+    historyWin->show();
+    this->hide();
 }
 
 void menuwindow::on_customerButton_clicked()
@@ -93,7 +97,7 @@ void menuwindow::onProfileButtonClicked()
 
 void menuwindow::on_operationButton_clicked()
 {
-    // TODO
+
 }
 
 void menuwindow::on_exitButton_clicked()

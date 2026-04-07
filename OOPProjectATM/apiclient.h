@@ -53,7 +53,7 @@ signals:
 
     //newdepositwindow.cpp
     void depositSuccess(const QString &message);
-    void depositeFailed(const QString &message);
+    void depositFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;
