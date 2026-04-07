@@ -16,6 +16,9 @@ public:
     explicit newWithdrawWindow(QWidget *parent = nullptr);
     ~newWithdrawWindow();
 
+    //void setAccType(QString type);
+    void setWithdrawSum(int sum);
+
 private slots:
     void on_twentyButton_clicked();
 
@@ -31,8 +34,14 @@ private slots:
 
     void on_continueButton_clicked();
 
+    void on_clearButton_clicked();
+
+    void on_confirmSumButton_clicked();
+
 private:
     Ui::newWithdrawWindow *ui;
+
+    int withDrawSum = 0;
 };
 
 #endif // NEWWITHDRAWWINDOW_H

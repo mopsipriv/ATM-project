@@ -111,32 +111,80 @@ void ApiClient::createNewCard(const QString &cardNumber, const QString &accountT
         {
             // 1. Fetch the newly generated card ID from the database response
             int newCardId = json.value("id_card").toInt();
-            
-            // 2. Prepare the second API request to create the account
-            QJsonObject accountBody;
-            accountBody["account_type"] = accountType;
-            accountBody["balance"] = 0;
-            accountBody["credit_limit"] = creditLimit.toInt();
-            accountBody["id_user"] = userId;
-            
             QString endpoint = "/accounts/" + QString::number(newCardId) + "/info";
-            QNetworkReply *accountReply = m_manager->post(makeRequest(endpoint, true), QJsonDocument(accountBody).toJson());
             
-            // 3. Listen for the second API request to finish
-            connect(accountReply, &QNetworkReply::finished, this, [this, accountReply]() 
+            if (accountType == "Debit and Credit") 
             {
-                QJsonObject accJson = QJsonDocument::fromJson(accountReply->readAll()).object();
-                if (accountReply->error() == QNetworkReply::NoError)
+                // First request for Debit
+                QJsonObject debitBody;
+                debitBody["account_type"] = "Debit";
+                debitBody["balance"] = 0;
+                debitBody["credit_limit"] = 0;
+                debitBody["id_user"] = userId;
+                
+                QNetworkReply *debitReply = m_manager->post(makeRequest(endpoint, true), QJsonDocument(debitBody).toJson());
+                
+                connect(debitReply, &QNetworkReply::finished, this, [this, debitReply, endpoint, creditLimit, userId]() 
                 {
-                    // Emit full success only when BOTH card and account are created successfully!
-                    emit cardCreationSuccess();
-                }
-                else
+                    if (debitReply->error() == QNetworkReply::NoError) 
+                    {
+                        // On successful Debit creation, do the second request for Credit
+                        QJsonObject creditBody;
+                        creditBody["account_type"] = "Credit";
+                        creditBody["balance"] = 0;
+                        creditBody["credit_limit"] = creditLimit.toInt();
+                        creditBody["id_user"] = userId;
+                        
+                        QNetworkReply *creditReply = m_manager->post(makeRequest(endpoint, true), QJsonDocument(creditBody).toJson());
+                        
+                        connect(creditReply, &QNetworkReply::finished, this, [this, creditReply]() 
+                        {
+                            if (creditReply->error() == QNetworkReply::NoError) 
+                            {
+                                emit cardCreationSuccess(); // Both succeeded
+                            } 
+                            else 
+                            {
+                                QJsonObject errJson = QJsonDocument::fromJson(creditReply->readAll()).object();
+                                emit cardCreationFailed("Credit account creation failed: " + errJson.value("message").toString());
+                            }
+                            creditReply->deleteLater();
+                        });
+                    } 
+                    else 
+                    {
+                        QJsonObject errJson = QJsonDocument::fromJson(debitReply->readAll()).object();
+                        emit cardCreationFailed("Debit account creation failed: " + errJson.value("message").toString());
+                    }
+                    debitReply->deleteLater();
+                });
+            } 
+            else 
+            {
+                // 2. Prepare the standard single API request (Debit or Credit)
+                QJsonObject accountBody;
+                accountBody["account_type"] = accountType;
+                accountBody["balance"] = 0;
+                accountBody["credit_limit"] = creditLimit.toInt();
+                accountBody["id_user"] = userId;
+                
+                QNetworkReply *accountReply = m_manager->post(makeRequest(endpoint, true), QJsonDocument(accountBody).toJson());
+                
+                // 3. Listen for the API request to finish
+                connect(accountReply, &QNetworkReply::finished, this, [this, accountReply]() 
                 {
-                    emit cardCreationFailed("Account creation failed: " + accJson.value("message").toString());
-                }
-                accountReply->deleteLater();
-            });
+                    QJsonObject accJson = QJsonDocument::fromJson(accountReply->readAll()).object();
+                    if (accountReply->error() == QNetworkReply::NoError)
+                    {
+                        emit cardCreationSuccess();
+                    }
+                    else
+                    {
+                        emit cardCreationFailed("Account creation failed: " + accJson.value("message").toString());
+                    }
+                    accountReply->deleteLater();
+                });
+            }
         }
         else
         {
