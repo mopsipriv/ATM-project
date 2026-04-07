@@ -27,6 +27,9 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     // back button
     connect(ui->btnBackLoginWindow, &QPushButton::clicked, this, [this]()
     {
+
+        pQtimer->stop();
+
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
         this->hide();
@@ -38,6 +41,7 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     // Connect API responses
     connect(apiClient, &ApiClient::loginSuccess, this, [this](const QString &token)
     {
+        pQtimer->stop();
         ui->labelMessage->setText("Login successful!");
 
         QString id_card = ui->inputCardNumber->text();
