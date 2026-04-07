@@ -16,6 +16,8 @@ public:
     explicit newDepositWindow(QWidget *parent = nullptr);
     ~newDepositWindow();
 
+    //void setAccType(QString type);
+
 private:
     Ui::newDepositWindow *ui;
 };
