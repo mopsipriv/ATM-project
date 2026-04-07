@@ -2,26 +2,19 @@
 #include "ui_menuwindow.h"
 #include <QMessageBox>
 
-menuwindow::menuwindow(const QString &token, QWidget *parent) : 
-    QDialog(parent), 
-    ui(new Ui::menuwindow), 
-    m_token(token)
+menuwindow::menuwindow(const QString &token, QWidget *parent)
+    : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
     ui->setupUi(this);
 
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
 
-    connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::on_accountInfo_received);
-
-    connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::on_accountInfo_failed);
-    
-}
-
-
-void menuwindow::loadAccountInfo(const QString &id_card)
-{
-    apiClient->getAccountInfo(id_card);   // ✅ request account info now
+    // Kytketään signaalit slotteihin
+    connect(apiClient, &ApiClient::accountInfoReceived,
+            this, &menuwindow::on_accountInfo_received);
+    connect(apiClient, &ApiClient::accountInfoFailed,
+            this, &menuwindow::on_accountInfo_failed);
 }
 
 menuwindow::~menuwindow()
@@ -29,64 +22,77 @@ menuwindow::~menuwindow()
     delete ui;
 }
 
-void menuwindow::on_historyButton_clicked()
+void menuwindow::loadAccountInfo(const QString &id_card)
 {
-
-    QMessageBox::information(this, "History", "History for account ID: " + QString::number(m_id_account));
+    apiClient->getAccountInfo(id_card);
 }
-
-
-void menuwindow::on_customerButton_clicked()
-{
-
-}
-
-
-void menuwindow::on_profileButton_clicked()
-{
-
-}
-
-
-void menuwindow::on_operationButton_clicked()
-{
-
-}
-
-
-void menuwindow::on_balanceButton_clicked()
-{
-
-}
-
-
-void menuwindow::on_exitButton_clicked()
-{
-
-}
-
 
 void menuwindow::on_accountInfo_received(const QJsonArray &info)
 {
-    if (info.isEmpty())
-        return;
+    // Nollataan labelit ensin
+    ui->debitbalancelabel->setText("Debit: -");
+    ui->creditbalancelabel->setText("Credit: -");
+    ui->debitcardlabel->setText("");
+    ui->creditcardlabel->setText("");
 
-    QJsonObject obj = info[0].toObject();
+    for (const QJsonValue &val : info)
+    {
+        QJsonObject account = val.toObject();
 
-    m_id_account = obj["id_account"].toInt();
+        QString type        = account["account_type"].toString();
+        QString balance     = account["balance"].toString();
+        QString creditLimit = account["credit_limit"].toString();
+        int     id_account  = account["id_account"].toInt();
+        int     id_card     = account["id_card"].toInt();
 
-    if (obj.contains("debit"))
-        ui->debitbalancelabel->setText(QString::number(obj["debit"].toDouble()) + " €");
-
-    if (obj.contains("credit"))
-        ui->creditbalancelabel->setText(QString::number(obj["credit"].toDouble()) + " €");
-
-    if (obj.contains("balance"))
-        ui->balancelabel->setText("BALANCE: " + QString::number(obj["balance"].toDouble()) + " €");
+        if (type == "debit")
+        {
+            ui->debitbalancelabel->setText("Debit xxxx: " + balance + " $");
+            ui->debitcardlabel->setText("Card ID: " + QString::number(id_card));
+            m_id_account = id_account; // tallennetaan myöhempää käyttöä varten
+        }
+        else if (type == "credit")
+        {
+            ui->creditbalancelabel->setText("Credit xxxx: " + creditLimit + " $");
+            ui->creditcardlabel->setText("Card ID: " + QString::number(id_card));
+        }
+    }
 }
-
 
 void menuwindow::on_accountInfo_failed(const QString &error)
 {
-    QMessageBox::warning(this, "Account Info Error", error);
+    QMessageBox::critical(this, "Virhe", "Tilin tietojen haku epäonnistui:\n" + error);
+    qDebug() << "accountInfoFailed! Error:" << error;
+}
+
+// --- Napit ---
+
+void menuwindow::on_balanceButton_clicked()
+{
+    // Voit lisätä tähän refresh-logiikan jos tarvitaan
+}
+
+void menuwindow::on_historyButton_clicked()
+{
+    // TODO: avaa transaktiohistoria-ikkuna
+}
+
+void menuwindow::on_customerButton_clicked()
+{
+    // TODO
+}
+
+void menuwindow::on_profileButton_clicked()
+{
+    // TODO
+}
+
+void menuwindow::on_operationButton_clicked()
+{
+    // TODO
+}
+
+void menuwindow::on_exitButton_clicked()
+{
+    this->close();
 }

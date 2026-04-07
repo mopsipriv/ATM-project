@@ -16,21 +16,44 @@ public:
     void setToken(const QString &token);
     QString getToken() const;
 
+    // loginwindow.cpp käyttää
     void login(const QString &cardNumber, const QString &pin);
 
-    void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
+    // registerwindow.cpp käyttää
+    void registerUser(const QString &firstName, const QString &lastName,
+                      const QString &email, const QString &address,
+                      const QString &phoneNumber, const QString &password);
 
+    // menuwindow.cpp käyttää
     void getAccountInfo(const QString &id_card);
 
+    // createnewcardwindow.cpp käyttää
+    void createNewCard(const QString &cardNumber, const QString &accountType,
+                       const QString &pin, int userId, const QString &creditLimit);
+
+    // transactionshistorywindow.cpp käyttää
+    void transactionHistory(int id_account, int offset);
+
 signals:
+    // loginwindow.cpp
     void loginSuccess(const QString &token);
     void loginFailed(const QString &message);
 
-    void registerSuccess();
+    // registerwindow.cpp — TÄRKEÄ: QJsonObject parametri mukana
+    void registerSuccess(const QJsonObject &responseData);
     void registerFailed(const QString &message);
 
+    // menuwindow.cpp
     void accountInfoReceived(const QJsonArray &info);
     void accountInfoFailed(const QString &error);
+
+    // createnewcardwindow.cpp
+    void cardCreationSuccess();
+    void cardCreationFailed(const QString &message);
+
+    // transactionshistorywindow.cpp
+    void transactionHistorySuccess(const QJsonArray &items);
+    void transactionHistoryFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;
