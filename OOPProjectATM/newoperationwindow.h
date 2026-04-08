@@ -13,7 +13,7 @@ class newOperationWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit newOperationWindow(QWidget *parent = nullptr);
+    explicit newOperationWindow(QString &token, QWidget *parent = nullptr);
     ~newOperationWindow();
 
     void setAccType(QString type);
@@ -30,6 +30,7 @@ private slots:
 private:
     Ui::newOperationWindow *ui;
     QString accType;
+    QString m_token;
 };
 
 #endif // NEWOPERATIONWINDOW_H

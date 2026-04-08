@@ -98,7 +98,7 @@ void menuwindow::onProfileButtonClicked()
 
 void menuwindow::on_operationButton_clicked()
 {
-    newOperationWindow *operationWin = new newOperationWindow();
+    newOperationWindow *operationWin = new newOperationWindow(m_token);
     operationWin->show();
     this->hide();
 }

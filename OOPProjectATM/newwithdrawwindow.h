@@ -14,7 +14,7 @@ class newWithdrawWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit newWithdrawWindow(QWidget *parent = nullptr);
+    explicit newWithdrawWindow(QString &token, QWidget *parent = nullptr);
     ~newWithdrawWindow();
 
     //void setAccType(QString type);
@@ -47,6 +47,7 @@ private:
     Ui::newWithdrawWindow *ui;
     ApiClient *apiClient;
     int withDrawSum = 0;
+    QString m_token;
 };
 
 #endif // NEWWITHDRAWWINDOW_H

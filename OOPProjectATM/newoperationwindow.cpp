@@ -4,9 +4,9 @@
 #include "newdepositwindow.h"
 
 
-newOperationWindow::newOperationWindow(QWidget *parent)
+newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
     : QWidget(parent)
-    , ui(new Ui::newOperationWindow)
+    , ui(new Ui::newOperationWindow), m_token(token)
 {
     ui->setupUi(this);
 
@@ -36,7 +36,7 @@ void newOperationWindow::on_chooseCreditBtn_clicked()
 void newOperationWindow::on_WithdrawBtn_clicked()
 {
 
-    newWithdrawWindow *withdrawWin = new newWithdrawWindow();
+    newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token);
     //withdrawWin->setAccType(this->accType);
     withdrawWin->show();
     this->hide();

@@ -2,10 +2,12 @@
 #include "ui_newwithdrawwindow.h"
 #include "newoperationwindow.h"
 #include "newoperationwindow.h"
+#include "loginwindow.h"
 
-newWithdrawWindow::newWithdrawWindow(QWidget *parent)
+newWithdrawWindow::newWithdrawWindow(QString &token, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::newWithdrawWindow)
+    , m_token(token)
 {
     ui->setupUi(this);
     ui->frame->hide();
@@ -78,7 +80,7 @@ void newWithdrawWindow::on_anotherButton_clicked()
 
 void newWithdrawWindow::on_cancelButton_clicked()
 {
-    newOperationWindow *operWin = new newOperationWindow();
+    newOperationWindow *operWin = new newOperationWindow(m_token);
 
     operWin->show();
     this->close();
@@ -123,10 +125,11 @@ void newWithdrawWindow::on_confirmSumButton_clicked()
 
 void newWithdrawWindow::on_confirmpinButton_clicked()
 {
+    //QString cNumber = cardNumber;
     QString pin = ui->pinEdit->text();
-    QString cardNumber = pin;
-    apiClient->login(cardNumber, pin);
-    qDebug() << "Cardnumber: " << cardNumber << " pin: " << pin;
+    //QString cardNumber = pin;
+    apiClient->login(m_token, pin);
+    qDebug() << "Cardnumber: " << m_token << " pin: " << pin;
 
 
 
