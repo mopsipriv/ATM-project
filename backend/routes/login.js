@@ -31,6 +31,7 @@ router.post('/', function(request, response)
                     else
                     {
                         const id_card = result[0].id_card;
+                        const id_user = result[0].id_user;
 
                         // jos korrti löytyy ja se ei ole lukittu, verrataan pin-koodia tietokannassa olevaan hash-arvoon
                         bcrypt.compare(pin, result[0].pin_hash, function(bcError, bcResult)
@@ -42,7 +43,7 @@ router.post('/', function(request, response)
                             else if(bcResult)
                             {
                                 cards.resetAttempts(id_card, function() {});
-                                const token=generateToken(id_card);
+                                const token=generateToken(id_card, id_user);
                                 return response.status(200).json({"success": "OK", "token": token});
                             }
                             else
@@ -87,9 +88,9 @@ router.post('/', function(request, response)
     }
 });
 
-function generateToken(id_card)
+function generateToken(id_card, id_user)
 {
-    return jwt.sign({id_card}, process.env.MY_SECRET,{'expiresIn':'1800s'});
+    return jwt.sign({id_card, id_user}, process.env.MY_SECRET,{'expiresIn':'1800s'});
 }
  
 module.exports=router;

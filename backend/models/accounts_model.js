@@ -22,8 +22,8 @@ const accounts ={
             "SELECT u.fname, u.lname, a.balance, a.account_type FROM cards c JOIN users u ON c.id_user = u.id_user JOIN accounts a ON u.id_user = a.id_user WHERE c.card_number = ?",
             [un], callback);*/
         return db.query(
-            "select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, ca.id_card from accounts a join card_accounts ca on a.id_account = ca.id_account join cards c on ca.id_card = c.id_card where c.card_number = ?"
-        ,[un], function(err,result){
+            "select a.id_account, a.account_type, a.balance, a.credit_limit, a.id_user, ca.id_card from accounts a join card_accounts ca on a.id_account = ca.id_account join cards c on ca.id_card = c.id_card where c.card_number = ? or c.id_card = ?"
+        ,[un, un], function(err,result){
             if(err){
                 const newError = new Error("400: Bad request");
                 return callback(newError);
