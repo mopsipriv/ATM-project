@@ -31,6 +31,18 @@ const customers = {
             }
         });
     },
+    update(id, updatedUser, callback) {
+        return db.query(
+            "UPDATE users SET fname=?, lname=?, address=?, phone_number=?, email=? WHERE id_user=?",
+            [
+                updatedUser.fname,
+                updatedUser.lname,
+                updatedUser.address,
+                updatedUser.phone_number,
+                updatedUser.email,
+                id
+            ], callback);
+    },
     updatePassword(id, newC, callback) {
         bcrypt.hash(newC.password, saltrounds, function(err, hashedPassword) {
             if (err) {

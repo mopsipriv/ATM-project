@@ -91,7 +91,7 @@ void menuwindow::on_customerButton_clicked()
 
 void menuwindow::onProfileButtonClicked()
 {
-    profileWindow *profileWin = new profileWindow();
+    profileWindow *profileWin = new profileWindow(m_token);
     profileWin->show();
     this->hide();
 }

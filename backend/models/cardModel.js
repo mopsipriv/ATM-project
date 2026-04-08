@@ -51,7 +51,7 @@ const cards = {
     // Login
     check_login: function(card_number, callback) 
     {
-        return db.query("SELECT id_card, pin_hash, locked, attempts FROM cards WHERE card_number = ?", [card_number], callback);
+        return db.query("SELECT id_card, id_user, pin_hash, locked, attempts FROM cards WHERE card_number = ?", [card_number], callback);
     },
 
     // Update attempts/locked

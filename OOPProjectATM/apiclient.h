@@ -25,12 +25,15 @@ public:
     void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
     void getAccountInfo(const QString &id_card);
+    void getUserInfo(const QString &id_user);
 
     void createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit);
 
 
     // newdepositwindow.cpp käyttää
     void deposit(int id_account, double amount);
+
+    void changeUserInfo(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
 signals:
     // loginwindow.cpp
@@ -44,6 +47,8 @@ signals:
     // menuwindow.cpp
     void accountInfoReceived(const QJsonArray &info);
     void accountInfoFailed(const QString &error);
+    void userInfoReceived(const QJsonObject &info);
+    void userInfoFailed(const QString &error);
 
     // createnewcardwindow.cpp
     void cardCreationSuccess();
@@ -56,6 +61,10 @@ signals:
     //newdepositwindow.cpp
     void depositSuccess(const QString &message);
     void depositFailed(const QString &message);
+
+    // profilewindow.cpp
+    void userInfoChangeSuccess(const QString &message);
+    void userInfoChangeFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;

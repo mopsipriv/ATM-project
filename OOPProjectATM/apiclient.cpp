@@ -146,6 +146,93 @@ void ApiClient::getAccountInfo(const QString &id_card)
     });
 }
 
+void ApiClient::getUserInfo(const QString &id_user)
+{
+    QNetworkReply *reply = m_manager->get(makeRequest("/users/" + id_user, true));
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply]()
+    {
+        QByteArray response = reply->readAll();
+
+        QJsonObject jsonObj = QJsonDocument::fromJson(response).object();
+
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            emit userInfoReceived(jsonObj);
+        }
+        else
+        {
+            QJsonObject errObj = QJsonDocument::fromJson(response).object();
+            emit userInfoFailed(errObj.value("message").toString());
+        }
+
+        reply->deleteLater();
+    });
+}
+
+void ApiClient::changeUserInfo(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
+{
+    // Need to extract the user ID from the token again to append to the URL
+    QStringList tokenParts = m_token.split('.');
+    if (tokenParts.length() < 2) return;
+    
+    QByteArray payloadBase64 = tokenParts[1].toUtf8();
+    QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+    QJsonObject payloadJson = QJsonDocument::fromJson(decodedPayload).object();
+    QString id_user = QString::number(payloadJson["id_user"].toInt());
+
+    QJsonObject body;
+    body["fname"] = firstName;
+    body["lname"] = lastName;
+    body["email"] = email;
+    body["address"] = address;
+    body["phone_number"] = phoneNumber;
+
+    QNetworkReply *reply = m_manager->put(makeRequest("/users/" + id_user, true), QJsonDocument(body).toJson());
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply, password, id_user]()
+    {
+        QByteArray response = reply->readAll();
+        QJsonObject jsonObj = QJsonDocument::fromJson(response).object();
+
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            // If the user info updated successfully, we check if the password needs updating too
+            if (!password.isEmpty())
+            {
+                QJsonObject pwBody;
+                pwBody["password"] = password;
+                
+                QNetworkReply *pwReply = m_manager->sendCustomRequest(makeRequest("/users/" + id_user + "/password", true), "PATCH", QJsonDocument(pwBody).toJson());
+                
+                connect(pwReply, &QNetworkReply::finished, this, [this, pwReply]()
+                {
+                    if (pwReply->error() == QNetworkReply::NoError)
+                    {
+                        emit userInfoChangeSuccess("User info and password updated!");
+                    }
+                    else
+                    {
+                        emit userInfoChangeFailed("User info updated, but password change failed.");
+                    }
+                    pwReply->deleteLater();
+                });
+            }
+            else
+            {
+                // No password change requested, just emit success
+                emit userInfoChangeSuccess(jsonObj.value("message").toString());
+            }
+        }
+        else
+        {
+            emit userInfoChangeFailed(jsonObj.value("message").toString());
+        }
+
+        reply->deleteLater();
+    });
+}
+
 void ApiClient::createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit)
 {
     QJsonObject body;
@@ -242,3 +329,5 @@ void ApiClient::createNewCard(const QString &cardNumber, const QString &accountT
         reply->deleteLater();
     });
 }
+
+
