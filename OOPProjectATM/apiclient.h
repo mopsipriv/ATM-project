@@ -3,39 +3,62 @@
 
 #include <QObject>
 #include <QNetworkAccessManager>
+#include <QJsonObject>
 #include <QJsonArray>
+#include <QJsonObject>
 
 class ApiClient : public QObject
 {
-    Q_OBJECT  // required for signals/slots to work
+    Q_OBJECT
 
 public:
     explicit ApiClient(QObject *parent = nullptr);
 
-    // Provide the token for authenticated requests
     void setToken(const QString &token);
     QString getToken() const;
 
     void login(const QString &cardNumber, const QString &pin);
+<<<<<<< HEAD
     void transactionHistory(int id_account,int offset);
     void withdrawTransaction(int id_account, int amount);
+=======
+>>>>>>> ca3b1c73ed41662751a00e41591ade79641a1799
 
     void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
+    void getAccountInfo(const QString &id_card);
+
     void createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit);
 
+    void transactionHistory(int id_account, int offset);
+
+    // newdepositwindow.cpp käyttää
+    void deposit(int id_account, double amount);
+
 signals:
-    // UI connects to these to know when results arrive
+    // loginwindow.cpp
     void loginSuccess(const QString &token);
     void loginFailed(const QString &message);
-    void transactionHistorySuccess(const QJsonArray &items);
-    void transactionHistoryFailed(const QString &message);
 
+    // registerwindow.cpp 
     void registerSuccess(const QJsonObject &responseData);
     void registerFailed(const QString &message);
 
+    // menuwindow.cpp
+    void accountInfoReceived(const QJsonArray &info);
+    void accountInfoFailed(const QString &error);
+
+    // createnewcardwindow.cpp
     void cardCreationSuccess();
     void cardCreationFailed(const QString &message);
+
+    // transactionshistorywindow.cpp
+    void transactionHistorySuccess(const QJsonArray &items);
+    void transactionHistoryFailed(const QString &message);
+
+    //newdepositwindow.cpp
+    void depositSuccess(const QString &message);
+    void depositFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;

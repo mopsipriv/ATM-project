@@ -2,9 +2,11 @@
 #define PROFILEWINDOW_H
 
 #include <QWidget>
+#include "apiclient.h"
 
-namespace Ui {
-class profileWindow;
+namespace Ui 
+{
+    class profileWindow;
 }
 
 class profileWindow : public QWidget
@@ -15,8 +17,12 @@ public:
     explicit profileWindow(QWidget *parent = nullptr);
     ~profileWindow();
 
+private slots:
+    void onSubmitChangeYourInfoClicked();
+
 private:
     Ui::profileWindow *ui;
+    ApiClient *apiClient;
 };
 
 #endif // PROFILEWINDOW_H

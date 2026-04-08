@@ -4,8 +4,9 @@
 #include "newoperationwindow.h"
 #include <QWidget>
 
-namespace Ui {
-class newDepositWindow;
+namespace Ui 
+{
+    class newDepositWindow;
 }
 
 class newDepositWindow : public QWidget

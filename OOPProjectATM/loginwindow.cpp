@@ -2,17 +2,34 @@
 #include "ui_loginwindow.h"
 #include "menuwindow.h"
 #include "mainwindow.h"
+#include <QEvent>
 
 LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWindow)
 {
     ui->setupUi(this);
-    
     // Create the ApiClient object for this window
     apiClient = new ApiClient(this);
+
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(10000);
+    connect(pQtimer, &QTimer::timeout, this, &LoginWindow::handleTimer);
+
+    this->installEventFilter(this);
+    resetTimer();
+
+    connect(ui->inputCardNumber, &QLineEdit::textChanged, this, &LoginWindow::resetTimer);
+    connect(ui->inputPin, &QLineEdit::textChanged, this, &LoginWindow::resetTimer);
+    connect(ui->btnSubmitLogin, &QPushButton::clicked, this, &LoginWindow::resetTimer);
+    connect(ui->btnBackLoginWindow, &QPushButton::clicked, this, &LoginWindow::resetTimer);
 
     // back button
     connect(ui->btnBackLoginWindow, &QPushButton::clicked, this, [this]()
     {
+
+        pQtimer->stop();
+
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
         this->hide();
@@ -24,11 +41,17 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     // Connect API responses
     connect(apiClient, &ApiClient::loginSuccess, this, [this](const QString &token)
     {
+        pQtimer->stop();
         ui->labelMessage->setText("Login successful!");
+
+        QString id_card = ui->inputCardNumber->text();
         
         // Pass the token to the menuwindow so it knows who is logged in
         menuwindow *menuWin = new menuwindow(token);
         menuWin->show();
+
+        menuWin->loadAccountInfo(id_card);
+
         this->hide();
     });
 
@@ -59,6 +82,32 @@ void LoginWindow::onLoginClicked()
     ui->labelMessage->setText("Logging in...");
     apiClient->login(cardNumber, pin);
 
+}
+
+void LoginWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+        pQtimer->start();
+}
+
+void LoginWindow::handleTimer(){
+    emit sendTimeOut();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool LoginWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
 }
 
 LoginWindow::~LoginWindow()
