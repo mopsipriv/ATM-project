@@ -116,6 +116,7 @@ void newWithdrawWindow::on_confirmSumButton_clicked()
     }
     else{
         ui->sumLabel->setText("Incorrect amount!");
+        ui->sumEdit->clear();
     }
 }
 

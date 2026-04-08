@@ -3,6 +3,7 @@
 #include "profilewindow.h"
 #include <QMessageBox>
 #include "transactionshistorywindow.h"
+#include "newoperationwindow.h"
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
@@ -16,7 +17,7 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::handleAccountInfoFailed);
 
     connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::onProfileButtonClicked);
-    connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::on_operationButton_clicked);
+   // connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::on_operationButton_clicked);
 }
 
 menuwindow::~menuwindow()
@@ -97,7 +98,9 @@ void menuwindow::onProfileButtonClicked()
 
 void menuwindow::on_operationButton_clicked()
 {
-
+    newOperationWindow *operationWin = new newOperationWindow();
+    operationWin->show();
+    this->hide();
 }
 
 void menuwindow::on_exitButton_clicked()
