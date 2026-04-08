@@ -68,6 +68,33 @@ void ApiClient::transactionHistory(int id_account, int offset){
     });
 }
 
+void ApiClient::withdrawTransaction(int id_account, int amount){
+
+    QJsonObject body;
+    body["id_account"] = id_account;
+    body["amount"] = amount;
+
+    QNetworkReply *reply = m_manager->post(makeRequest("/transactions/withdraw"), QJsonDocument(body).toJson());
+
+
+    connect(reply, &QNetworkReply::finished, [this,reply]()
+    {
+
+
+        if(reply->error() == QNetworkReply::NoError){
+            QByteArray data = reply->readAll();
+            QJsonObject json = QJsonDocument::fromJson(data).object();
+           // QJsonDocument json = data.object();
+            qDebug() << "Palvelimen vastaus: " << data;
+        }
+        else{
+            qDebug() << "Virhe nostossa:" << reply->errorString();
+        }
+        reply->deleteLater();
+    });
+
+}
+
 void ApiClient::registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
 {
     QJsonObject body;

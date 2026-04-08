@@ -18,6 +18,7 @@ public:
 
     void login(const QString &cardNumber, const QString &pin);
     void transactionHistory(int id_account,int offset);
+    void withdrawTransaction(int id_account, int amount);
 
     void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 

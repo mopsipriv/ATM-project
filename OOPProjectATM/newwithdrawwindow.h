@@ -3,6 +3,7 @@
 
 #include "newoperationwindow.h"
 #include <QWidget>
+#include "apiclient.h"
 
 namespace Ui {
 class newWithdrawWindow;
@@ -38,9 +39,13 @@ private slots:
 
     void on_confirmSumButton_clicked();
 
+    void on_confirmpinButton_clicked();
+
+    void on_cancelpinButton_clicked();
+
 private:
     Ui::newWithdrawWindow *ui;
-
+    ApiClient *apiClient;
     int withDrawSum = 0;
 };
 
