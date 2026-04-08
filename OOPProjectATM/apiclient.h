@@ -18,6 +18,9 @@ public:
     QString getToken() const;
 
     void login(const QString &cardNumber, const QString &pin);
+    void transactionHistory(int id_account,int offset);
+    void withdrawTransaction(int id_account, int amount);
+
 
     void registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
@@ -26,7 +29,6 @@ public:
 
     void createNewCard(const QString &cardNumber, const QString &accountType, const QString &pin, int userId, const QString &creditLimit);
 
-    void transactionHistory(int id_account, int offset);
 
     // newdepositwindow.cpp käyttää
     void deposit(int id_account, double amount);

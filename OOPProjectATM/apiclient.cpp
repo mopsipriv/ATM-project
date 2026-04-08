@@ -53,6 +53,49 @@ void ApiClient::login(const QString &cardNumber, const QString &pin)
     });
 }
 
+void ApiClient::transactionHistory(int id_account, int offset){
+    QNetworkReply *reply=m_manager->get(makeRequest("/logs/"+QString::number(id_account)+"?offset="+QString::number(offset),true));
+
+    connect(reply,&QNetworkReply::finished,this, [this,reply](){
+        QJsonObject json=QJsonDocument::fromJson(reply->readAll()).object();
+        if(reply->error()==QNetworkReply::NoError){
+            QJsonArray items=json["items"].toArray();
+            emit transactionHistorySuccess(items);
+        }
+        else{
+            emit transactionHistoryFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}
+
+void ApiClient::withdrawTransaction(int id_account, int amount){
+
+    QJsonObject body;
+    body["id_account"] = id_account;
+    body["amount"] = amount;
+
+    QNetworkReply *reply = m_manager->post(makeRequest("/transactions/withdraw"), QJsonDocument(body).toJson());
+
+
+    connect(reply, &QNetworkReply::finished, [this,reply]()
+    {
+
+
+        if(reply->error() == QNetworkReply::NoError){
+            QByteArray data = reply->readAll();
+            QJsonObject json = QJsonDocument::fromJson(data).object();
+           // QJsonDocument json = data.object();
+            qDebug() << "Palvelimen vastaus: " << data;
+        }
+        else{
+            qDebug() << "Virhe nostossa:" << reply->errorString();
+        }
+        reply->deleteLater();
+    });
+
+}
+
 void ApiClient::registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
 {
     QJsonObject body;
@@ -305,4 +348,5 @@ void ApiClient::transactionHistory(int id_account, int offset)
         reply->deleteLater();
     });
 }
+
 
