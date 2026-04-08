@@ -32,7 +32,8 @@ router.post('/', function(request, response)
                     {
                         const id_card = result[0].id_card;
                         const id_user = result[0].id_user;
-
+                        const card_number = result[0].card_number;
+                        console.log("DEBUG: Numero menossa tokeniin:", card_number);
                         // jos korrti löytyy ja se ei ole lukittu, verrataan pin-koodia tietokannassa olevaan hash-arvoon
                         bcrypt.compare(pin, result[0].pin_hash, function(bcError, bcResult)
                         {
@@ -43,7 +44,7 @@ router.post('/', function(request, response)
                             else if(bcResult)
                             {
                                 cards.resetAttempts(id_card, function() {});
-                                const token=generateToken(id_card, id_user);
+                                const token=generateToken(id_card, id_user, card_number);
                                 return response.status(200).json({"success": "OK", "token": token});
                             }
                             else
@@ -88,9 +89,9 @@ router.post('/', function(request, response)
     }
 });
 
-function generateToken(id_card, id_user)
+function generateToken(id_card, id_user, card_number)
 {
-    return jwt.sign({id_card, id_user}, process.env.MY_SECRET,{'expiresIn':'1800s'});
+    return jwt.sign({id_card, id_user, card_number}, process.env.MY_SECRET,{'expiresIn':'1800s'});
 }
  
 module.exports=router;

@@ -3,6 +3,7 @@
 
 #include <QWidget>
 #include <string>
+#include "apiclient.h"
 
 namespace Ui {
 class newOperationWindow;
@@ -16,7 +17,6 @@ public:
     explicit newOperationWindow(QString &token, QWidget *parent = nullptr);
     ~newOperationWindow();
 
-    void setAccType(QString type);
 
 private slots:
     void on_chooseDebitBtn_clicked();
@@ -29,8 +29,11 @@ private slots:
 
 private:
     Ui::newOperationWindow *ui;
-    QString accType;
+    ApiClient *apiClient;
+    int accId;
     QString m_token;
+    QString id_card;
+    QJsonArray accountList;
 };
 
 #endif // NEWOPERATIONWINDOW_H

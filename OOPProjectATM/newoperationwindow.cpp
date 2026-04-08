@@ -10,8 +10,53 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
 {
     ui->setupUi(this);
 
+    apiClient = new ApiClient(this);
 
-    ui->stackedWidget->setCurrentIndex(1); // avaa heti debit vai credit
+    QStringList tokenParts = m_token.split('.');
+
+    if (tokenParts.length() >= 2)
+    {
+        // 2. Base64 decode the payload (the second part)
+        QByteArray payloadBase64 = tokenParts[1].toUtf8();
+        // Base64UrlEncoding is needed because JWT uses URL-safe base64 without padding
+        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+
+        // 3. Convert JSON into QJsonObject and extract id_user
+        QJsonDocument jsonDoc = QJsonDocument::fromJson(decodedPayload);
+        QJsonObject jsonObj = jsonDoc.object();
+
+        qDebug() << "TOKENIN PAYLOAD:" << jsonDoc.toJson(QJsonDocument::Compact);
+
+        id_card = QString::number(jsonObj["id_card"].toInt());
+        //idAccount = jsonObj["id_card"].toInt();
+        //qDebug() <<"debug" << idAccount;
+
+
+    }
+
+    apiClient->setToken(m_token);
+
+    connect(apiClient, &ApiClient::accountInfoReceived, this, [this](const QJsonArray result){
+
+        qDebug() << "Tilitiedot vastaanotettu, tilejä:" << result.size();
+        this->accountList = result;
+        if(result.size() != 2){
+            ui->stackedWidget->setCurrentIndex(0);
+            this->accId = result[0].toObject()["id_account"].toInt();
+            qDebug() << "accId: " << accId;
+
+        }
+        else{
+            ui->stackedWidget->setCurrentIndex(1);
+
+        }
+
+    });
+
+    qDebug() << id_card;
+    apiClient->getAccountInfo(id_card);
+
+
 }
 
 newOperationWindow::~newOperationWindow()
@@ -21,14 +66,32 @@ newOperationWindow::~newOperationWindow()
 
 void newOperationWindow::on_chooseDebitBtn_clicked()
 {
-    accType = "debit";
+
+    for (const QJsonValue &value : accountList) {
+        QJsonObject obj = value.toObject();
+
+        if (obj["account_type"].toString().toLower() == "debit") {
+            accId = obj["id_account"].toInt();
+            qDebug() << "Debittili: " << accId;
+            break;
+        }
+    }
     ui->stackedWidget->setCurrentIndex(0); // vaihtaa sivun deposit withdraw ikkunaan
 }
 
 
 void newOperationWindow::on_chooseCreditBtn_clicked()
 {
-    accType = "credit";
+
+    for (const QJsonValue &value : accountList) {
+        QJsonObject obj = value.toObject();
+
+        if (obj["account_type"].toString().toLower() == "credit") {
+            accId = obj["id_account"].toInt();
+            qDebug() << "Credit tili: " << accId;
+            break;
+        }
+    }
     ui->stackedWidget->setCurrentIndex(0); // vaihtaa sivun deposit withdraw ikkunaan
 }
 
@@ -36,7 +99,7 @@ void newOperationWindow::on_chooseCreditBtn_clicked()
 void newOperationWindow::on_WithdrawBtn_clicked()
 {
 
-    newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token);
+    newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token,accId);
     //withdrawWin->setAccType(this->accType);
     withdrawWin->show();
     this->hide();
@@ -54,7 +117,3 @@ void newOperationWindow::on_DepositBtn_clicked()
 
 }
 
-void newOperationWindow::setAccType(QString type)
-{
-    accType = type;
-}

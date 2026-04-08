@@ -4,10 +4,11 @@
 #include "newoperationwindow.h"
 #include "loginwindow.h"
 
-newWithdrawWindow::newWithdrawWindow(QString &token, QWidget *parent)
+newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::newWithdrawWindow)
     , m_token(token)
+    , m_idAccount(idAccount)
 {
     ui->setupUi(this);
     ui->frame->hide();
@@ -15,11 +16,38 @@ newWithdrawWindow::newWithdrawWindow(QString &token, QWidget *parent)
     ui->sumLabel->setText(QString::number(0));
     apiClient = new ApiClient(this);
 
+    apiClient->setToken(m_token);
+
+    // 1. Split the JWT token into its 3 parts: Header, Payload, Signature
+    QStringList tokenParts = m_token.split('.');
+
+    if (tokenParts.length() >= 2)
+    {
+        // 2. Base64 decode the payload (the second part)
+        QByteArray payloadBase64 = tokenParts[1].toUtf8();
+        // Base64UrlEncoding is needed because JWT uses URL-safe base64 without padding
+        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+
+        // 3. Convert JSON into QJsonObject and extract id_user
+        QJsonDocument jsonDoc = QJsonDocument::fromJson(decodedPayload);
+        QJsonObject jsonObj = jsonDoc.object();
+
+        qDebug() << "TOKENIN PAYLOAD:" << jsonDoc.toJson(QJsonDocument::Compact);
+
+        cardNumber = jsonObj["card_number"].toString();
+        //idAccount = jsonObj["id_card"].toInt();
+        //qDebug() <<"debug" << idAccount;
+
+    }
+
+
     connect(apiClient, &ApiClient::loginSuccess, this, [this](const QString result){
 
         if(!result.isEmpty()){
             qDebug() << "login succesfull";
-            apiClient->withdrawTransaction(1, withDrawSum);
+            apiClient->setToken(m_token);
+            //int testi = m_idAccount.toInt();
+            apiClient->withdrawTransaction(m_idAccount, withDrawSum);
         }
 
         else{
@@ -28,6 +56,7 @@ newWithdrawWindow::newWithdrawWindow(QString &token, QWidget *parent)
         }
     });
 }
+
 
 newWithdrawWindow::~newWithdrawWindow()
 {
@@ -125,13 +154,10 @@ void newWithdrawWindow::on_confirmSumButton_clicked()
 
 void newWithdrawWindow::on_confirmpinButton_clicked()
 {
-    //QString cNumber = cardNumber;
+
     QString pin = ui->pinEdit->text();
-    //QString cardNumber = pin;
-    apiClient->login(m_token, pin);
-    qDebug() << "Cardnumber: " << m_token << " pin: " << pin;
-
-
+    apiClient->login(cardNumber, pin);
+    qDebug() << "Cardnumber: " << cardNumber << " pin: " << pin;
 
 
 }
