@@ -1,12 +1,23 @@
 #include "newdepositwindow.h"
 #include "ui_newdepositwindow.h"
 #include "newoperationwindow.h"
+#include <QMessageBox>
 
-newDepositWindow::newDepositWindow(QWidget *parent)
+newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::newDepositWindow)
 {
     ui->setupUi(this);
+    this->m_token= token;
+    this->id_account=accountId;
+    apiClient = new ApiClient(this);
+    apiClient->setToken(m_token);
+    connect(apiClient, &ApiClient::depositSuccess,this,[this](const QString &message){
+        QMessageBox::information(this, "Success", message);
+    });
+    connect(apiClient, &ApiClient::depositFailed, this, [this](const QString &message){
+        QMessageBox::warning(this, "Failed", message);
+    });
 }
 
 newDepositWindow::~newDepositWindow()
@@ -18,3 +29,22 @@ newDepositWindow::~newDepositWindow()
 void newDepositWindow::setAccType(QString type) {
     accType = type;
 }*/
+
+void newDepositWindow::on_backButton_clicked()
+{
+    newOperationWindow *operationWin= new newOperationWindow(m_token);
+    operationWin->show();
+    this->hide();
+}
+
+
+void newDepositWindow::on_btnConfirmDeposit_clicked()
+{
+    QString amount=ui->inputDepositAmount->text();
+    if(amount.isEmpty()){
+        QMessageBox::warning(this,"Empty","Please enter amount");
+        return;
+    }
+    apiClient->deposit(id_account,amount);
+}
+

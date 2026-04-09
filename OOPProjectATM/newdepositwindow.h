@@ -3,6 +3,7 @@
 
 #include "newoperationwindow.h"
 #include <QWidget>
+#include "apiclient.h"
 
 namespace Ui 
 {
@@ -14,13 +15,24 @@ class newDepositWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit newDepositWindow(QWidget *parent = nullptr);
+    explicit newDepositWindow(const QString &token, int accountId, QWidget *parent = nullptr);
     ~newDepositWindow();
 
     //void setAccType(QString type);
 
+private slots:
+
+    void on_backButton_clicked();
+
+    void on_btnConfirmDeposit_clicked();
+
 private:
     Ui::newDepositWindow *ui;
+    ApiClient *apiClient;
+    QString m_token;
+    int id_account;
+
+
 };
 
 #endif // NEWDEPOSITWINDOW_H
