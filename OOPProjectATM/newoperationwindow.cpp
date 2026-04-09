@@ -2,6 +2,8 @@
 #include "ui_newoperationwindow.h"
 #include "newwithdrawwindow.h"
 #include "newdepositwindow.h"
+#include "menuwindow.h"
+
 
 
 newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
@@ -100,7 +102,6 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 {
 
     newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token,accId);
-    //withdrawWin->setAccType(this->accType);
     withdrawWin->show();
     this->hide();
 
@@ -111,9 +112,24 @@ void newOperationWindow::on_DepositBtn_clicked()
 {
 
     newDepositWindow *depositWin = new newDepositWindow();
-    //depositWin->setAccType(this->accType);
     depositWin->show();
     this->hide();
 
+}
+
+
+void newOperationWindow::on_backBtn1_clicked()
+{
+    menuwindow *menuWin = new menuwindow(m_token);
+    menuWin->show();
+    this->close();
+}
+
+
+void newOperationWindow::on_backBtn_clicked()
+{
+    menuwindow *menuWin = new menuwindow(m_token);
+    menuWin->show();
+    this->close();
 }
 
