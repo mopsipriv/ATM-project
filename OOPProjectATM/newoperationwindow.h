@@ -29,6 +29,8 @@ private slots:
 
     void on_backBtn_clicked();
 
+    void on_backBtn1_clicked();
+
 private:
     Ui::newOperationWindow *ui;
     ApiClient *apiClient;
