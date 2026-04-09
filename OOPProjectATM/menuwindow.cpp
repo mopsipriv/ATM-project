@@ -100,7 +100,7 @@ void menuwindow::on_operationButton_clicked()
 {
     newOperationWindow *operationWin = new newOperationWindow(m_token);
     operationWin->show();
-    this->hide();
+    this->close();
 }
 
 void menuwindow::on_exitButton_clicked()
