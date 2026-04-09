@@ -2,6 +2,7 @@
 #include "ui_newdepositwindow.h"
 #include "newoperationwindow.h"
 #include <QMessageBox>
+#include "operationconfirmationwindow.h"
 
 newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *parent)
     : QWidget(parent)
@@ -11,9 +12,13 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
     this->m_token= token;
     this->id_account=accountId;
     apiClient = new ApiClient(this);
+
     apiClient->setToken(m_token);
+
     connect(apiClient, &ApiClient::depositSuccess,this,[this](const QString &message){
-        QMessageBox::information(this, "Success", message);
+        operationConfirmationWindow *confirmWin = new operationConfirmationWindow();
+        confirmWin->show();
+        this->hide();
     });
     connect(apiClient, &ApiClient::depositFailed, this, [this](const QString &message){
         QMessageBox::warning(this, "Failed", message);
