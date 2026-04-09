@@ -111,12 +111,8 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 void newOperationWindow::on_DepositBtn_clicked()
 {
 
-<<<<<<< HEAD
-    newDepositWindow *depositWin = new newDepositWindow();
-=======
     newDepositWindow *depositWin = new newDepositWindow(m_token,accId);
-    //depositWin->setAccType(this->accType);
->>>>>>> 3eef4aa7c109249ddad7a09009efd6977d2575f6
+
     depositWin->show();
     this->hide();
 }
