@@ -2,6 +2,8 @@
 #include "ui_newoperationwindow.h"
 #include "newwithdrawwindow.h"
 #include "newdepositwindow.h"
+#include "menuwindow.h"
+
 
 
 newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
@@ -100,7 +102,6 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 {
 
     newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token,accId);
-    //withdrawWin->setAccType(this->accType);
     withdrawWin->show();
     this->hide();
 
@@ -110,10 +111,32 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 void newOperationWindow::on_DepositBtn_clicked()
 {
 
-    newDepositWindow *depositWin = new newDepositWindow();
-    //depositWin->setAccType(this->accType);
+    newDepositWindow *depositWin = new newDepositWindow(m_token,accId);
     depositWin->show();
     this->hide();
+}
 
+void newOperationWindow::on_backBtn_clicked()
+{
+    menuwindow *menuWin = new menuwindow(m_token);
+    QStringList tokenParts = m_token.split('.');
+    if (tokenParts.length() >= 2)
+    {
+        // 2. Decode the payload
+        QByteArray payloadBase64 = tokenParts[1].toUtf8();
+        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+
+        // 3. Convert JSON to extract id_card
+        QJsonDocument jsonDoc = QJsonDocument::fromJson(decodedPayload);
+        QJsonObject jsonObj = jsonDoc.object();
+
+        // Note: Since this is id_card, we convert it to string as expected by loadAccountInfo
+        QString id_card_str = QString::number(jsonObj["id_card"].toInt());
+
+        // 4. Load the data using id_card
+        menuWin->loadAccountInfo(id_card_str);
+    }
+    menuWin->show();
+    this->close();
 }
 

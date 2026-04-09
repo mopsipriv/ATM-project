@@ -19,6 +19,19 @@ QString ApiClient::getToken() const
     return m_token;
 }
 
+void ApiClient::decodeJwtToken(const QString &token, QJsonObject &payloadObj)
+{
+    QStringList tokenParts = token.split('.');
+
+    if (tokenParts.length() >= 2)
+    {
+        QByteArray payloadBase64 = tokenParts[1].toUtf8();
+        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+        QJsonDocument jsonDoc = QJsonDocument::fromJson(decodedPayload);
+        payloadObj = jsonDoc.object();
+    }
+}
+
 QNetworkRequest ApiClient::makeRequest(const QString &path, bool withAuth)
 {
     QNetworkRequest req(QUrl(m_baseUrl + path));
@@ -329,4 +342,22 @@ void ApiClient::createNewCard(const QString &cardNumber, const QString &accountT
     });
 }
 
+void ApiClient::deposit(int id_account,const QString &amount)
+{
+    QJsonObject body;
+    body["id_account"]=id_account;
+    body["amount"]=amount.toDouble();
+    QNetworkReply *reply=m_manager->post(makeRequest("/transactions/deposit",true),QJsonDocument(body).toJson());
 
+    connect(reply, &QNetworkReply::finished,this,[this,reply](){
+        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        if(reply->error()==QNetworkReply::NoError){
+            emit depositSuccess(json["message"].toString());
+        }
+        else
+        {
+            emit depositFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}

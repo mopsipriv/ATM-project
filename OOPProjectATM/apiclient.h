@@ -17,6 +17,8 @@ public:
     void setToken(const QString &token);
     QString getToken() const;
 
+    void decodeJwtToken(const QString &token, QJsonObject &payloadObj);
+
     void login(const QString &cardNumber, const QString &pin);
     void transactionHistory(int id_account,int offset);
     void withdrawTransaction(int id_account, int amount);
@@ -31,7 +33,7 @@ public:
 
 
     // newdepositwindow.cpp käyttää
-    void deposit(int id_account, double amount);
+    void deposit(int id_account, const QString &amount);
 
     void changeUserInfo(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 

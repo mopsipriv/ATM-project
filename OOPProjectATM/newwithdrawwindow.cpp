@@ -3,6 +3,8 @@
 #include "newoperationwindow.h"
 #include "newoperationwindow.h"
 #include "loginwindow.h"
+#include "operationconfirmationwindow.h"
+
 
 newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *parent)
     : QWidget(parent)
@@ -48,6 +50,10 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
             apiClient->setToken(m_token);
             //int testi = m_idAccount.toInt();
             apiClient->withdrawTransaction(m_idAccount, withDrawSum);
+
+            operationConfirmationWindow *confirmWin = new operationConfirmationWindow();
+            confirmWin->show();
+            this->hide();
         }
 
         else{
