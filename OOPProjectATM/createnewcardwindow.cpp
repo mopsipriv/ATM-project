@@ -17,10 +17,12 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
         {
             ui->creditLimitEdit->setText("0");
             ui->creditLimitEdit->hide();
+            ui->creditLimitLabel->hide();
         }
         else
         {
             ui->creditLimitEdit->show();
+            ui->creditLimitLabel->show();
         }
         qDebug() << "Selected:" << text;
     });
