@@ -9,23 +9,14 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
 
-    // 1. Split the JWT token into its 3 parts: Header, Payload, Signature
-    QStringList tokenParts = m_token.split('.');
-
-    if (tokenParts.length() >= 2)
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+    
+    if (!payloadObj.isEmpty())
     {
-        // 2. Base64 decode the payload (the second part)
-        QByteArray payloadBase64 = tokenParts[1].toUtf8();
-        // Base64UrlEncoding is needed because JWT uses URL-safe base64 without padding 
-        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+        int id_user = payloadObj["id_user"].toInt();
         
-        // 3. Convert JSON into QJsonObject and extract id_user
-        QJsonDocument jsonDoc = QJsonDocument::fromJson(decodedPayload);
-        QJsonObject jsonObj = jsonDoc.object();
-        
-        int id_user = jsonObj["id_user"].toInt();
-        
-        // 4. Send the actual ID to backend
+        // Send the actual ID to backend
         apiClient->getUserInfo(QString::number(id_user));
     }
     
@@ -42,23 +33,17 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
     connect(ui->phoneNumberLabel, &QLineEdit::textChanged, this, &profileWindow::checkAnyFieldModified);
     connect(ui->passwordLabel, &QLineEdit::textChanged, this, &profileWindow::checkAnyFieldModified);
 
-    connect(ui->profileWindowBackButton, &QPushButton::clicked, this, [this]() {
+    connect(ui->profileWindowBackButton, &QPushButton::clicked, this, [this]() 
+    {
         menuwindow *menuWin = new menuwindow(m_token);
         
-        // 1. Split the JWT token
-        QStringList tokenParts = m_token.split('.');
-        if (tokenParts.length() >= 2)
+        QJsonObject payloadObj;
+        apiClient->decodeJwtToken(m_token, payloadObj);
+        
+        if (!payloadObj.isEmpty())
         {
-            // 2. Decode the payload
-            QByteArray payloadBase64 = tokenParts[1].toUtf8();
-            QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
-            
-            // 3. Convert JSON to extract id_card
-            QJsonDocument jsonDoc = QJsonDocument::fromJson(decodedPayload);
-            QJsonObject jsonObj = jsonDoc.object();
-            
             // Note: Since this is id_card, we convert it to string as expected by loadAccountInfo
-            QString id_card_str = QString::number(jsonObj["id_card"].toInt());
+            QString id_card_str = QString::number(payloadObj["id_card"].toInt());
             
             // 4. Load the data using id_card
             menuWin->loadAccountInfo(id_card_str);

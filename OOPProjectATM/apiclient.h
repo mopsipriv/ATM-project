@@ -17,6 +17,8 @@ public:
     void setToken(const QString &token);
     QString getToken() const;
 
+    void decodeJwtToken(const QString &token, QJsonObject &payloadObj);
+
     void login(const QString &cardNumber, const QString &pin);
     void transactionHistory(int id_account,int offset);
     void withdrawTransaction(int id_account, int amount);

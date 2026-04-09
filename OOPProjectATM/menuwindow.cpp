@@ -32,9 +32,21 @@ void menuwindow::loadAccountInfo(const QString &id_card)
 
 void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
 {
+    // Purkataan kortin numero JWT-tokenista
+    QString cardNumber = "";
+    QStringList tokenParts = m_token.split('.');
+    if(tokenParts.size() >= 2)
+    {
+        QByteArray payloadBase64 = tokenParts[1].toUtf8();
+        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+        QJsonObject payloadJson = QJsonDocument::fromJson(decodedPayload).object();
+        cardNumber = payloadJson["card_number"].toString();
+    }
+
     // Nollataan labelit ensin
     ui->debitbalancelabel->setText("Debit: -");
     ui->creditbalancelabel->setText("Credit: -");
+    ui->creditlimitlabel->setText("Credit limit: -");
     ui->debitcardlabel->setText("");
     ui->creditcardlabel->setText("");
 
@@ -52,14 +64,15 @@ void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
         // Convert type cleanly to lowercase to compare
         if (type.toLower() == "debit")
         {
-            ui->debitbalancelabel->setText("Debit xxxx: " + balance + " $");
-            ui->debitcardlabel->setText("Card ID: " + QString::number(id_card));
+            ui->debitbalancelabel->setText("Debit: " + balance + " $");
+            ui->debitcardlabel->setText("Card: " + cardNumber);
             m_id_account = id_account; // tallennetaan myöhempää käyttöä varten
         }
         else if (type.toLower() == "credit")
         {
-            ui->creditbalancelabel->setText("Credit xxxx: " + creditLimit + " $");
-            ui->creditcardlabel->setText("Card ID: " + QString::number(id_card));
+            ui->creditlimitlabel->setText("Credit limit: " + creditLimit + " $");
+            ui->creditbalancelabel->setText("Credit: " + balance + " $");
+            ui->creditcardlabel->setText("Card: " + cardNumber);
         }
     }
 }
@@ -69,8 +82,6 @@ void menuwindow::handleAccountInfoFailed(const QString &error)
     QMessageBox::critical(this, "Virhe", "Tilin tietojen haku epäonnistui:\n" + error);
     qDebug() << "accountInfoFailed! Error:" << error;
 }
-
-// --- Napit ---
 
 void menuwindow::on_balanceButton_clicked()
 {
