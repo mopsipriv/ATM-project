@@ -27,8 +27,6 @@ private slots:
 
     void on_DepositBtn_clicked();
 
-    void on_backBtn1_clicked();
-
     void on_backBtn_clicked();
 
 private:
