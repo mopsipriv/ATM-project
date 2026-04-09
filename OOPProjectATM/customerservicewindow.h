@@ -2,6 +2,7 @@
 #define CUSTOMERSERVICEWINDOW_H
 
 #include <QWidget>
+#include "apiclient.h"
 
 namespace Ui 
 {
@@ -13,7 +14,7 @@ class customerServiceWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit customerServiceWindow(QWidget *parent = nullptr);
+    explicit customerServiceWindow(const QString &token, QWidget *parent = nullptr);
     ~customerServiceWindow();
 
 private slots:
@@ -21,6 +22,8 @@ private slots:
 
 private:
     Ui::customerServiceWindow *ui;
+    QString m_token;
+    ApiClient *apiClient;
 };
 
 #endif // CUSTOMERSERVICEWINDOW_H

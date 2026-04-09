@@ -4,6 +4,8 @@
 #include <QMessageBox>
 #include "transactionshistorywindow.h"
 #include "newoperationwindow.h"
+#include "customerservicewindow.h"
+
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
@@ -97,7 +99,9 @@ void menuwindow::on_historyButton_clicked()
 
 void menuwindow::on_customerButton_clicked()
 {
-    // TODO
+    customerServiceWindow *helpWin = new customerServiceWindow(m_token);
+    helpWin->show();
+    this->hide();
 }
 
 void menuwindow::onProfileButtonClicked()
