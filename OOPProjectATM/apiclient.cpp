@@ -329,4 +329,22 @@ void ApiClient::createNewCard(const QString &cardNumber, const QString &accountT
     });
 }
 
+void ApiClient::deposit(int id_account,const QString &amount)
+{
+    QJsonObject body;
+    body["id_account"]=id_account;
+    body["amount"]=amount.toDouble();
+    QNetworkReply *reply=m_manager->post(makeRequest("/transactions/deposit",true),QJsonDocument(body).toJson());
 
+    connect(reply, &QNetworkReply::finished,this,[this,reply](){
+        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        if(reply->error()==QNetworkReply::NoError){
+            emit depositSuccess(json["message"].toString());
+        }
+        else
+        {
+            emit depositFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}

@@ -31,7 +31,7 @@ public:
 
 
     // newdepositwindow.cpp käyttää
-    void deposit(int id_account, double amount);
+    void deposit(int id_account, const QString &amount);
 
     void changeUserInfo(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
