@@ -44,7 +44,7 @@
     </rect>
    </property>
    <property name="text">
-    <string>Returning to menu in 10 seconds...</string>
+    <string>Returning to menu in 5 seconds...</string>
    </property>
   </widget>
   <widget class="QLabel" name="infoLabel">
