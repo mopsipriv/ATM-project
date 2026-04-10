@@ -16,7 +16,7 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
     apiClient->setToken(m_token);
 
     connect(apiClient, &ApiClient::depositSuccess,this,[this](const QString &message){
-        operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token);
+        operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Deposit", m_amount);
         confirmWin->show();
         this->hide();
     });
@@ -50,6 +50,7 @@ void newDepositWindow::on_btnConfirmDeposit_clicked()
         QMessageBox::warning(this,"Empty","Please enter amount");
         return;
     }
+    m_amount = amount;
     apiClient->deposit(id_account,amount);
 }
 

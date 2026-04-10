@@ -5,12 +5,16 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-operationConfirmationWindow::operationConfirmationWindow(const QString &token, QWidget *parent)
+operationConfirmationWindow::operationConfirmationWindow(const QString &token,const QString &operationType, const QString &amount, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::operationConfirmationWindow)
 {
     ui->setupUi(this);
     m_token = token;
+    m_operationType = operationType;
+    m_amount=amount;
+    ui->infoLabel->setText(operationType + ": " + amount + " €");
+
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
     pQtimer->setInterval(5000);

@@ -13,13 +13,15 @@ class operationConfirmationWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit operationConfirmationWindow(const QString &token, QWidget *parent = nullptr);
+    explicit operationConfirmationWindow(const QString &token, const QString &operationType, const QString &amount, QWidget *parent = nullptr);
     ~operationConfirmationWindow();
 
 private:
     Ui::operationConfirmationWindow *ui;
     QTimer *pQtimer;
     QString m_token;
+    QString m_operationType;
+    QString m_amount;
 
 private slots:
     void handleTimer();

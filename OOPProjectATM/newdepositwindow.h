@@ -31,6 +31,7 @@ private:
     ApiClient *apiClient;
     QString m_token;
     int id_account;
+    QString m_amount;
 
 
 };
