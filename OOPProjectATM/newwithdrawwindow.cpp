@@ -51,7 +51,7 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
             //int testi = m_idAccount.toInt();
             apiClient->withdrawTransaction(m_idAccount, withDrawSum);
 
-            operationConfirmationWindow *confirmWin = new operationConfirmationWindow();
+            operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token);
             confirmWin->show();
             this->hide();
         }

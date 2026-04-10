@@ -13,19 +13,6 @@
   <property name="windowTitle">
    <string>Form</string>
   </property>
-  <widget class="QPushButton" name="receiptBtn">
-   <property name="geometry">
-    <rect>
-     <x>280</x>
-     <y>240</y>
-     <width>291</width>
-     <height>101</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Print receipt</string>
-   </property>
-  </widget>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
@@ -41,10 +28,23 @@
     </font>
    </property>
    <property name="text">
-    <string>Tähän esim your operation was succesful</string>
+    <string>Your operation was successful</string>
    </property>
    <property name="alignment">
     <set>Qt::AlignmentFlag::AlignCenter</set>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>140</y>
+     <width>281</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Returning to menu in 10 seconds...</string>
    </property>
   </widget>
  </widget>

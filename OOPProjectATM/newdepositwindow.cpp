@@ -16,7 +16,7 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
     apiClient->setToken(m_token);
 
     connect(apiClient, &ApiClient::depositSuccess,this,[this](const QString &message){
-        operationConfirmationWindow *confirmWin = new operationConfirmationWindow();
+        operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token);
         confirmWin->show();
         this->hide();
     });
