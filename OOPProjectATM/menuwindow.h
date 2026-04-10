@@ -43,6 +43,7 @@ private:
     QString m_token;
 
     int m_id_account;
+    int m_credit_id_account;
 };
 
 #endif // MENUWINDOW_H

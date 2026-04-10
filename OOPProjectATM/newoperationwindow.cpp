@@ -84,10 +84,8 @@ void newOperationWindow::on_chooseDebitBtn_clicked()
 
 void newOperationWindow::on_chooseCreditBtn_clicked()
 {
-
     for (const QJsonValue &value : accountList) {
         QJsonObject obj = value.toObject();
-
         if (obj["account_type"].toString().toLower() == "credit") {
             accId = obj["id_account"].toInt();
             qDebug() << "Credit tili: " << accId;

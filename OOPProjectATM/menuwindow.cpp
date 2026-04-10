@@ -75,6 +75,7 @@ void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
             ui->creditlimitlabel->setText("Credit limit: " + creditLimit + " $");
             ui->creditbalancelabel->setText("Credit: " + balance + " $");
             ui->creditcardlabel->setText("Card: " + cardNumber);
+            m_credit_id_account = id_account;
         }
     }
 }
@@ -92,7 +93,7 @@ void menuwindow::on_balanceButton_clicked()
 
 void menuwindow::on_historyButton_clicked()
 {
-    transactionsHistoryWindow *historyWin = new transactionsHistoryWindow(m_token, m_id_account);
+    transactionsHistoryWindow *historyWin = new transactionsHistoryWindow(m_token, m_id_account, m_credit_id_account);
     historyWin->show();
     this->hide();
 }
