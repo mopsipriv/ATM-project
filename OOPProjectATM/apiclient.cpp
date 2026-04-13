@@ -93,20 +93,23 @@ void ApiClient::withdrawTransaction(int id_account, int amount){
 
     connect(reply, &QNetworkReply::finished, [this,reply]()
     {
+        QByteArray data = reply->readAll();
+        QJsonObject json = QJsonDocument::fromJson(data).object();
+
         if(reply->error() == QNetworkReply::NoError){
-            QByteArray data = reply->readAll();
-            QJsonObject json = QJsonDocument::fromJson(data).object();
+            QJsonDocument doc(json);
+            QString jsonString = doc.toJson(QJsonDocument::Compact);
             // QJsonDocument json = data.object();
             qDebug() << "Palvelimen vastaus: " << data;
+            emit withdrawSuccesful(jsonString);
         }
         else{
             qDebug() << "Virhe nostossa:" << reply->errorString();
+            emit withdrawFailed(json["message"].toString());
         }
         reply->deleteLater();
     });
 }
-
-
 
 void ApiClient::registerUser(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password)
 {
@@ -129,6 +132,25 @@ void ApiClient::registerUser(const QString &firstName, const QString &lastName, 
         else
         {
             emit registerFailed(json["message"].toString());
+        }
+        reply->deleteLater();
+    });
+}
+
+void ApiClient::deleteUser(const QString &id_user)
+{
+    QNetworkReply *reply = m_manager->deleteResource(makeRequest("/users/" + id_user, true));
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply]()
+    {
+        QJsonObject json = QJsonDocument::fromJson(reply->readAll()).object();
+        if (reply->error() == QNetworkReply::NoError)
+        {
+            emit deleteUserSuccess(json["message"].toString());
+        }
+        else
+        {
+            emit deleteUserFailed(json["message"].toString());
         }
         reply->deleteLater();
     });

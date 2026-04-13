@@ -37,6 +37,8 @@ public:
 
     void changeUserInfo(const QString &firstName, const QString &lastName, const QString &email, const QString &address, const QString &phoneNumber, const QString &password);
 
+    void deleteUser(const QString &id_user);
+
 signals:
     // loginwindow.cpp
     void loginSuccess(const QString &token);
@@ -67,6 +69,12 @@ signals:
     // profilewindow.cpp
     void userInfoChangeSuccess(const QString &message);
     void userInfoChangeFailed(const QString &message);
+
+    void deleteUserSuccess(const QString &message);
+    void deleteUserFailed(const QString &message);
+    //newwithdrawwindow.cpp
+    void withdrawSuccesful(const QString &message);
+    void withdrawFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;

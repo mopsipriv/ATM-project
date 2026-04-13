@@ -1,3 +1,5 @@
+// CREATE NEW CARD WINDOW WHEN COMING FROM REGISTER WINDOW
+
 #include "createnewcardwindow.h"
 #include "ui_createnewcardwindow.h"
 #include "loginwindow.h"
@@ -26,6 +28,7 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
     connect(ui->creditLimitEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
 
     connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::on_confirmCButton_clicked);
+    connect(ui->createNewCardCancelCardCreationButton, &QPushButton::clicked, this, &createNewCardWindow::handleTimer);
 
     // what happens when selecting account type from dropdown
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, [this](const QString &text)
@@ -91,10 +94,14 @@ void createNewCardWindow::resetTimer(){
 }
 
 void createNewCardWindow::handleTimer(){
+    pQtimer->stop();
     emit sendTimeOut();
+
+    apiClient->deleteUser(QString::number(m_userId));
+
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->close();
 }
 
 bool createNewCardWindow::eventFilter(QObject *obj, QEvent *event){
