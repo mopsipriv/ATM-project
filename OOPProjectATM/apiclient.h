@@ -72,6 +72,9 @@ signals:
 
     void deleteUserSuccess(const QString &message);
     void deleteUserFailed(const QString &message);
+    //newwithdrawwindow.cpp
+    void withdrawSuccesful(const QString &message);
+    void withdrawFailed(const QString &message);
 
 private:
     QNetworkAccessManager *m_manager;
