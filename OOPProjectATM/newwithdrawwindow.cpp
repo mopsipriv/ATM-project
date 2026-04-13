@@ -116,7 +116,6 @@ void newWithdrawWindow::on_anotherButton_clicked()
 void newWithdrawWindow::on_cancelButton_clicked()
 {
     newOperationWindow *operWin = new newOperationWindow(m_token);
-
     operWin->show();
     this->close();
 }
@@ -125,6 +124,15 @@ void newWithdrawWindow::on_cancelButton_clicked()
 void newWithdrawWindow::on_continueButton_clicked()
 {
     ui->frame->show();
+    ui->sumEdit->setEnabled(false);
+    ui->clearButton->setEnabled(false);
+    ui->anotherButton->setEnabled(false);
+    ui->twentyButton->setEnabled(false);
+    ui->fortyButton->setEnabled(false);
+    ui->fiftyButton->setEnabled(false);
+    ui->hundredButton->setEnabled(false);
+    ui->cancelOtrBtn->setEnabled(false);
+
 }
 /*
 void newWithdrawWindow::setAccType(QString type) {
@@ -173,6 +181,24 @@ void newWithdrawWindow::on_cancelpinButton_clicked()
 {
     ui->pinEdit->clear();
     ui->frame->hide();
+    ui->sumEdit->setEnabled(true);
+    ui->clearButton->setEnabled(true);
+    ui->anotherButton->setEnabled(true);
+    ui->twentyButton->setEnabled(true);
+    ui->fortyButton->setEnabled(true);
+    ui->fiftyButton->setEnabled(true);
+    ui->hundredButton->setEnabled(true);
+    ui->cancelOtrBtn->setEnabled(true);
+
+
+}
+
+
+void newWithdrawWindow::on_cancelOtrBtn_clicked()
+{
+    ui->frame_2->hide();
+    withDrawSum = 0;
+    ui->sumLabel->setText(QString::number(withDrawSum));
 
 }
 
