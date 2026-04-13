@@ -277,9 +277,9 @@
   <widget class="QLabel" name="creditLimitLabel">
    <property name="geometry">
     <rect>
-     <x>310</x>
+     <x>320</x>
      <y>350</y>
-     <width>261</width>
+     <width>251</width>
      <height>31</height>
     </rect>
    </property>
@@ -294,24 +294,6 @@
    </property>
    <property name="alignment">
     <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
-  </widget>
-  <widget class="QPushButton" name="createNewCardCancelCardCreationButton">
-   <property name="geometry">
-    <rect>
-     <x>590</x>
-     <y>10</y>
-     <width>271</width>
-     <height>42</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>15</pointsize>
-    </font>
-   </property>
-   <property name="text">
-    <string>Cancel Card Creation</string>
    </property>
   </widget>
  </widget>
