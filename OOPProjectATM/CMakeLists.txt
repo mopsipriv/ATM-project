@@ -22,7 +22,6 @@ qt_add_executable(OOPProjectATM
     newwithdrawwindow.h newwithdrawwindow.cpp newwithdrawwindow.ui
     newdepositwindow.h newdepositwindow.cpp newdepositwindow.ui
     operationconfirmationwindow.h operationconfirmationwindow.cpp operationconfirmationwindow.ui
-    createnewcardwindow2.h createnewcardwindow2.cpp createnewcardwindow2.ui
 
 
 )

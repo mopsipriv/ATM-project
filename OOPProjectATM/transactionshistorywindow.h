@@ -2,8 +2,6 @@
 #define TRANSACTIONSHISTORYWINDOW_H
 
 #include <QWidget>
-#include <QTimer>
-#include <QEvent>
 #include "apiclient.h"
 
 namespace Ui {
@@ -18,18 +16,12 @@ public:
     explicit transactionsHistoryWindow(const QString &token, int accountId, int creditAccountId, QWidget *parent = nullptr);
     ~transactionsHistoryWindow();
 
-protected:
-    bool eventFilter(QObject *obj, QEvent *event) override;
-
-signals:
-    void sendTimeOut();
-
 private slots:
     void on_btnBackViewTransactionsHistory_clicked();
+
     void on_btnNextViewTransactionsHistoryWindow_clicked();
+
     void on_btnBackTransactionsHistoryWindow_clicked();
-    void handleTimer();
-    void resetTimer();
 
 private:
     QJsonArray m_allItems;
@@ -41,7 +33,6 @@ private:
     void loadTransactions();
     QString m_token;
     int id_credit_account;
-    QTimer *pQtimer;
 };
 
 #endif // TRANSACTIONSHISTORYWINDOW_H
