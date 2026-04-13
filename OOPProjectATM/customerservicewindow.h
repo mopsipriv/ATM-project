@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui 
 {
@@ -15,7 +17,7 @@ class customerServiceWindow : public QWidget
 
 public:
     explicit customerServiceWindow(const QString &token, QWidget *parent = nullptr);
-    ~customerServiceWindow();
+    ~customerServiceWindow();    
 
 private slots:
     void on_backserviceButton_clicked();
