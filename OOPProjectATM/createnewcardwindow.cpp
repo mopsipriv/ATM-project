@@ -1,12 +1,29 @@
 #include "createnewcardwindow.h"
 #include "ui_createnewcardwindow.h"
 #include "loginwindow.h"
+#include "mainwindow.h"
+#include <QEvent>
 
 createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId)
 {
     ui->setupUi(this);
 
     apiClient = new ApiClient(this);
+
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(30000);
+    connect(pQtimer, &QTimer::timeout, this, &createNewCardWindow::handleTimer);
+
+    this->installEventFilter(this);
+    resetTimer();
+
+    connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::resetTimer);
+    connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, &createNewCardWindow::resetTimer);
+    connect(ui->scanCardEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
+    connect(ui->newPinEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
+    connect(ui->creditLimitEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
 
     connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::on_confirmCButton_clicked);
 
@@ -47,17 +64,13 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
     });
 }
 
-createNewCardWindow::~createNewCardWindow()
-{
-    delete ui;
-}
-
 void createNewCardWindow::on_confirmCButton_clicked()
 {
     QString newCardNumber = ui->scanCardEdit->text();
     QString selectedAccountType = ui->accountTypeComboBox->currentText();
     QString newPin = ui->newPinEdit->text();
     QString creditLimit = ui->creditLimitEdit->text();
+    pQtimer->stop();
 
     if (newCardNumber.isEmpty() || selectedAccountType.isEmpty() || newPin.isEmpty())
     {
@@ -68,4 +81,37 @@ void createNewCardWindow::on_confirmCButton_clicked()
     ui->createNewCardWindowLabel->setText("Registering in...");
     apiClient->createNewCard(newCardNumber, selectedAccountType, newPin, m_userId, creditLimit);
 }
+
+void createNewCardWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void createNewCardWindow::handleTimer(){
+    emit sendTimeOut();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool createNewCardWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
+}
+
+createNewCardWindow::~createNewCardWindow()
+{
+    delete ui;
+}
+
+
 
