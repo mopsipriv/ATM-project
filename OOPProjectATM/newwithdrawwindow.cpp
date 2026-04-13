@@ -50,10 +50,10 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
             apiClient->setToken(m_token);
             //int testi = m_idAccount.toInt();
             apiClient->withdrawTransaction(m_idAccount, withDrawSum);
+            //QNetworkReply *reply;
 
-            operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Withdrawal", QString::number(withDrawSum));
-            confirmWin->show();
-            this->hide();
+           // if(reply->error() == QNetworkReply::NoError(){
+
         }
 
         else{
@@ -61,7 +61,25 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
             ui->sumLabel->setText("WRONG PIN!");
         }
     });
+
+    connect(apiClient, &ApiClient::withdrawSuccesful, this, [this](const QString result){
+
+
+            qDebug() << "withdraw succesfull";
+
+            // if(reply->error() == QNetworkReply::NoError(){
+            operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Withdrawal", QString::number(withDrawSum));
+            confirmWin->show();
+            this->hide();
+
+    });
+
+    connect(apiClient, &ApiClient::withdrawFailed, this, [this](const QString errorMsg){
+        qDebug() << "withdraw failed";
+        ui->sumLabel->setText("Withdraw failed");
+    });
 }
+
 
 
 newWithdrawWindow::~newWithdrawWindow()

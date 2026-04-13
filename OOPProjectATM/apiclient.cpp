@@ -93,14 +93,19 @@ void ApiClient::withdrawTransaction(int id_account, int amount){
 
     connect(reply, &QNetworkReply::finished, [this,reply]()
     {
+        QByteArray data = reply->readAll();
+        QJsonObject json = QJsonDocument::fromJson(data).object();
+
         if(reply->error() == QNetworkReply::NoError){
-            QByteArray data = reply->readAll();
-            QJsonObject json = QJsonDocument::fromJson(data).object();
+            QJsonDocument doc(json);
+            QString jsonString = doc.toJson(QJsonDocument::Compact);
             // QJsonDocument json = data.object();
             qDebug() << "Palvelimen vastaus: " << data;
+            emit withdrawSuccesful(jsonString);
         }
         else{
             qDebug() << "Virhe nostossa:" << reply->errorString();
+            emit withdrawFailed(json["message"].toString());
         }
         reply->deleteLater();
     });

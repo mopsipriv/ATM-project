@@ -444,12 +444,15 @@
     <rect>
      <x>230</x>
      <y>150</y>
-     <width>63</width>
+     <width>311</width>
      <height>20</height>
     </rect>
    </property>
    <property name="text">
     <string>Sum</string>
+   </property>
+   <property name="wordWrap">
+    <bool>true</bool>
    </property>
   </widget>
   <widget class="QFrame" name="frame_2">

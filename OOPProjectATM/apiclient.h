@@ -68,6 +68,10 @@ signals:
     void userInfoChangeSuccess(const QString &message);
     void userInfoChangeFailed(const QString &message);
 
+    //newwithdrawwindow.cpp
+    void withdrawSuccesful(const QString &message);
+    void withdrawFailed(const QString &message);
+
 private:
     QNetworkAccessManager *m_manager;
     QString m_token;
