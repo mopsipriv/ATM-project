@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui {
 class transactionsHistoryWindow;
@@ -23,6 +25,15 @@ private slots:
 
     void on_btnBackTransactionsHistoryWindow_clicked();
 
+    void handleTimer();
+    void resetTimer();
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
+signals:
+    void sendTimeOut();
+
 private:
     QJsonArray m_allItems;
     int m_pendingRequests;
@@ -33,6 +44,7 @@ private:
     void loadTransactions();
     QString m_token;
     int id_credit_account;
+    QTimer * pQtimer;
 };
 
 #endif // TRANSACTIONSHISTORYWINDOW_H

@@ -32,7 +32,7 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
 
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
-        this->hide();
+        this->deleteLater();
     });
 
     // Connect button click to our slot
@@ -52,7 +52,7 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
 
         menuWin->loadAccountInfo(id_card);
 
-        this->hide();
+        this->deleteLater();
     });
 
     connect(apiClient, &ApiClient::loginFailed, this, [this](const QString &msg)
@@ -93,10 +93,11 @@ void LoginWindow::resetTimer(){
 }
 
 void LoginWindow::handleTimer(){
+    pQtimer->stop();
     emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 bool LoginWindow::eventFilter(QObject *obj, QEvent *event){

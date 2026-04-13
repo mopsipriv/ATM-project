@@ -17,15 +17,24 @@ class customerServiceWindow : public QWidget
 
 public:
     explicit customerServiceWindow(const QString &token, QWidget *parent = nullptr);
-    ~customerServiceWindow();    
+    ~customerServiceWindow();
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
 
 private slots:
     void on_backserviceButton_clicked();
+    void handleTimer();
+    void resetTimer();
+
+signals:
+    void sendTimeOut();
 
 private:
     Ui::customerServiceWindow *ui;
     QString m_token;
     ApiClient *apiClient;
+    QTimer * pQtimer;
 };
 
 #endif // CUSTOMERSERVICEWINDOW_H
