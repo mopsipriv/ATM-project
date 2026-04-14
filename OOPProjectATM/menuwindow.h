@@ -44,6 +44,9 @@ private:
 
     int m_id_account;
     int m_credit_id_account;
+    int m_id_card;
+    QString m_cardNumber;
+    
 };
 
 #endif // MENUWINDOW_H
