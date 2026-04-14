@@ -53,7 +53,7 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
 
         ui->registerWindowLabel->setText("Registration successful!");
         
-        createNewCardWindow *createNewCardWin = new createNewCardWindow(newUserId);
+        createNewCardWindow *createNewCardWin = new createNewCardWindow(newUserId, true);
         createNewCardWin->show();
         this->hide();
     });
