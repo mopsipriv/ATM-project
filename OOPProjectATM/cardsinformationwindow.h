@@ -20,6 +20,7 @@ public:
 private slots:
     void handleAccountInfoReceived(const QJsonArray &info);
     void handleAccountInfoFailed(const QString &error);
+    void BackCardsInfoWindowButton();
 
 private:
     Ui::cardsInformationWindow *ui;
