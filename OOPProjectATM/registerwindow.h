@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui {
     class registerWindow;
@@ -19,9 +21,16 @@ public:
 private slots:
     void onSubmitRegisterClicked();
 
+    void handleTimer();
+    void resetTimer();
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
 private:
     Ui::registerWindow *ui;
     ApiClient *apiClient;
+    QTimer * pQtimer;
 };
 
 #endif // REGISTERWINDOW_H

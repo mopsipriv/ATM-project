@@ -4,6 +4,8 @@
 #include "newoperationwindow.h"
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui 
 {
@@ -26,13 +28,19 @@ private slots:
 
     void on_btnConfirmDeposit_clicked();
 
+    void handleTimer();
+    void resetTimer();
+
+protected:
+    bool eventFilter(QObject *obj,QEvent *event)override;
+
 private:
     Ui::newDepositWindow *ui;
     ApiClient *apiClient;
     QString m_token;
     int id_account;
     QString m_amount;
-
+    QTimer * pQtimer;
 
 };
 

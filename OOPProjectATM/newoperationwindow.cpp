@@ -3,6 +3,8 @@
 #include "newwithdrawwindow.h"
 #include "newdepositwindow.h"
 #include "menuwindow.h"
+#include "mainwindow.h"
+#include <QEvent>
 
 
 
@@ -15,6 +17,16 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
     apiClient = new ApiClient(this);
 
     QStringList tokenParts = m_token.split('.');
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &newOperationWindow::handleTimer);
+
+    connect(ui->WithdrawBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
+    connect(ui->DepositBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
+    connect(ui->chooseDebitBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
+    connect(ui->chooseCreditBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
 
     if (tokenParts.length() >= 2)
     {
@@ -116,6 +128,7 @@ void newOperationWindow::on_DepositBtn_clicked()
 
 void newOperationWindow::on_backBtn_clicked()
 {
+    pQtimer->stop();
     menuwindow *menuWin = new menuwindow(m_token);
     QJsonObject payloadObj;
     apiClient->decodeJwtToken(m_token, payloadObj);
@@ -136,6 +149,7 @@ void newOperationWindow::on_backBtn_clicked()
 
 void newOperationWindow::on_backBtn1_clicked()
 {
+    pQtimer->stop();
     menuwindow *menuWin = new menuwindow(m_token);
     QJsonObject payloadObj;
     apiClient->decodeJwtToken(m_token, payloadObj);
@@ -153,3 +167,28 @@ void newOperationWindow::on_backBtn1_clicked()
     this->close();
 }
 
+void newOperationWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void newOperationWindow::handleTimer(){
+    pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool newOperationWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
+}

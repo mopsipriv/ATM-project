@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui 
 {
@@ -17,6 +19,9 @@ public:
     explicit profileWindow(const QString &token, QWidget *parent = nullptr);
     ~profileWindow();
 
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
 private slots:
     void onSubmitChangeYourInfoClicked();
 
@@ -25,10 +30,14 @@ private slots:
 
     void checkAnyFieldModified();
 
+    void handleTimer();
+    void resetTimer();
+
 private:
     Ui::profileWindow *ui;
     ApiClient *apiClient;
     QString m_token;
+    QTimer * pQtimer;
 };
 
 #endif // PROFILEWINDOW_H

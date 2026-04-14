@@ -27,9 +27,6 @@ private slots:
     void handleTimer();
     void resetTimer();
 
-signals:
-    void sendTimeOut();
-
 private:
     Ui::customerServiceWindow *ui;
     QString m_token;

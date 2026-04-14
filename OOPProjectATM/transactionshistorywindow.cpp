@@ -6,6 +6,8 @@
 #include "mainwindow.h"
 #include <QDebug>
 #include <QDateTime>
+#include <QEvent>
+
 
 transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int accountId, int creditAccountId, QWidget *parent)
     : QWidget(parent)
@@ -120,7 +122,6 @@ void transactionsHistoryWindow::resetTimer(){
 
 void transactionsHistoryWindow::handleTimer(){
     pQtimer->stop();
-    emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
     this->hide();

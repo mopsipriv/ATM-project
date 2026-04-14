@@ -4,6 +4,8 @@
 #include <QWidget>
 #include <string>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui {
 class newOperationWindow;
@@ -31,6 +33,12 @@ private slots:
 
     void on_backBtn1_clicked();
 
+    void handleTimer();
+    void resetTimer();
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
 private:
     Ui::newOperationWindow *ui;
     ApiClient *apiClient;
@@ -38,6 +46,7 @@ private:
     QString m_token;
     QString id_card;
     QJsonArray accountList;
+    QTimer * pQtimer;
 };
 
 #endif // NEWOPERATIONWINDOW_H

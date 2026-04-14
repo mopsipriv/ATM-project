@@ -1,6 +1,8 @@
 #include "profilewindow.h"
 #include "ui_profilewindow.h"
 #include "menuwindow.h"
+#include "mainwindow.h"
+#include <QEvent>
 
 profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(parent), ui(new Ui::profileWindow), m_token(token)
 {
@@ -8,6 +10,21 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
 
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
+
+    apiClient = new ApiClient(this);
+
+    pQtimer = new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &profileWindow::handleTimer);
+    connect(ui->changeYourInfoButton, &QPushButton::clicked, this, &profileWindow::resetTimer);
+    connect(ui->fNameLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);
+    connect(ui->lNameLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);
+    connect(ui->eMailLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);
+    connect(ui->addressLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);
+    connect(ui->phoneNumberLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);
+    connect(ui->passwordLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);
+
 
     QJsonObject payloadObj;
     apiClient->decodeJwtToken(m_token, payloadObj);
@@ -35,6 +52,8 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
 
     connect(ui->profileWindowBackButton, &QPushButton::clicked, this, [this]() 
     {
+        pQtimer->stop();
+
         menuwindow *menuWin = new menuwindow(m_token);
         
         QJsonObject payloadObj;
@@ -109,6 +128,33 @@ void profileWindow::onSubmitChangeYourInfoClicked()
     //ui->passwordLabel->setModified(false);
     ui->changeYourInfoButton->setEnabled(false);
 }
+
+void profileWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void profileWindow::handleTimer(){
+    pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool profileWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
+}
+
 
 profileWindow::~profileWindow()
 {

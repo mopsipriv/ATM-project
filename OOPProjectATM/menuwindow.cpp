@@ -5,6 +5,7 @@
 #include "transactionshistorywindow.h"
 #include "newoperationwindow.h"
 #include "customerservicewindow.h"
+#include "cardsinformationwindow.h"
 #include "mainwindow.h"
 #include <QEvent>
 
@@ -63,6 +64,7 @@ void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
         QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
         QJsonObject payloadJson = QJsonDocument::fromJson(decodedPayload).object();
         cardNumber = payloadJson["card_number"].toString();
+        m_cardNumber = cardNumber;
     }
 
     // Nollataan labelit ensin
@@ -108,7 +110,10 @@ void menuwindow::handleAccountInfoFailed(const QString &error)
 
 void menuwindow::on_balanceButton_clicked()
 {
-    // Voit lisätä tähän refresh-logiikan jos tarvitaan
+    pQtimer->stop();
+    cardsInformationWindow *balanceWin = new cardsInformationWindow(m_token, m_cardNumber);
+    balanceWin->show();
+    this->deleteLater();
 }
 
 void menuwindow::on_historyButton_clicked()
@@ -159,7 +164,6 @@ void menuwindow::resetTimer(){
 
 void menuwindow::handleTimer(){
     pQtimer->stop();
-    emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
     this->close();

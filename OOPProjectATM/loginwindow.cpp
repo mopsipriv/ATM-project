@@ -112,7 +112,6 @@ void LoginWindow::resetTimer(){
 
 void LoginWindow::handleTimer(){
     pQtimer->stop();
-    emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
     this->deleteLater();

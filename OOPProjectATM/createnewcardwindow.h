@@ -28,9 +28,6 @@ private slots:
     void handleTimer();
     void resetTimer();
 
-signals:
-    void sendTimeOut();
-
 private:
     Ui::createNewCardWindow *ui;
     ApiClient *apiClient;
