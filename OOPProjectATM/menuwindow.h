@@ -4,6 +4,8 @@
 #include <QDialog>
 #include <QJsonArray>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui 
 {
@@ -19,6 +21,9 @@ public:
     ~menuwindow();
 
     void loadAccountInfo(const QString &id_card);
+
+protected:
+    bool eventFilter(QObject *ogj, QEvent *event)override;
 
 private slots:
     void on_historyButton_clicked();
@@ -37,16 +42,25 @@ private slots:
 
     void handleAccountInfoFailed(const QString &error);
 
+    void handleTimer();
+
+    void resetTimer();
+
+signals:
+    void sendTimeOut();
+
 private:
     Ui::menuwindow *ui;
     ApiClient *apiClient;
     QString m_token;
+    QTimer * pQtimer;
 
     int m_id_account;
     int m_credit_id_account;
     int m_id_card;
     QString m_cardNumber;
     
+
 };
 
 #endif // MENUWINDOW_H

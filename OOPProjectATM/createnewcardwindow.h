@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui 
 {
@@ -17,13 +19,22 @@ public:
     explicit createNewCardWindow(int userId, QWidget *parent = nullptr);
     ~createNewCardWindow();
 
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
 private slots:
     void on_confirmCButton_clicked();
+    void handleTimer();
+    void resetTimer();
+
+signals:
+    void sendTimeOut();
 
 private:
     Ui::createNewCardWindow *ui;
     ApiClient *apiClient;
     int m_userId;
+    QTimer * pQtimer;
 };
 
 #endif // CREATENEWCARDWINDOW_H

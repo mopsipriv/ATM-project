@@ -6,6 +6,9 @@
 #include "newoperationwindow.h"
 #include "customerservicewindow.h"
 #include "cardsinformationwindow.h"
+#include "mainwindow.h"
+#include <QEvent>
+
 
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
@@ -14,6 +17,23 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
 
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
+
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &menuwindow::handleTimer);
+
+    this->installEventFilter(this);
+    resetTimer();
+
+    connect(ui->historyButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
+    connect(ui->customerButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
+    connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
+    connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
+    connect(ui->balanceButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
+    connect(ui->exitButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
+
 
     // Kytketään signaalit slotteihin
     connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::handleAccountInfoReceived);
@@ -97,27 +117,31 @@ void menuwindow::on_balanceButton_clicked()
 
 void menuwindow::on_historyButton_clicked()
 {
+    pQtimer->stop();
     transactionsHistoryWindow *historyWin = new transactionsHistoryWindow(m_token, m_id_account, m_credit_id_account);
     historyWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 void menuwindow::on_customerButton_clicked()
 {
+    pQtimer->stop();
     customerServiceWindow *helpWin = new customerServiceWindow(m_token);
     helpWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 void menuwindow::onProfileButtonClicked()
 {
+    pQtimer->stop();
     profileWindow *profileWin = new profileWindow(m_token);
     profileWin->show();
-    this->hide();
+    this->close();
 }
 
 void menuwindow::on_operationButton_clicked()
 {
+    pQtimer->stop();
     newOperationWindow *operationWin = new newOperationWindow(m_token);
     operationWin->show();
     this->close();
@@ -125,5 +149,33 @@ void menuwindow::on_operationButton_clicked()
 
 void menuwindow::on_exitButton_clicked()
 {
+    pQtimer->stop();
     this->close();
+}
+
+void menuwindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void menuwindow::handleTimer(){
+    pQtimer->stop();
+    emit sendTimeOut();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->close();
+}
+
+bool menuwindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
 }

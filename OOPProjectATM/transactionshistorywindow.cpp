@@ -3,6 +3,7 @@
 #include <QJsonObject>
 #include <QJsonArray>
 #include "menuwindow.h"
+#include "mainwindow.h"
 #include <QDebug>
 #include <QDateTime>
 
@@ -18,6 +19,19 @@ transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int a
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
     currentPage = 1;
+
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &transactionsHistoryWindow::handleTimer);
+
+    connect(ui->btnNextViewTransactionsHistoryWindow, &QPushButton::clicked, this, &transactionsHistoryWindow::resetTimer);
+    connect(ui->btnBackViewTransactionsHistory, &QPushButton::clicked, this, &transactionsHistoryWindow::resetTimer);
+
+    this->installEventFilter(this);
+    resetTimer();
+
     connect(apiClient, &ApiClient::transactionHistorySuccess, this, [this](const QJsonArray &items){
         for(const QJsonValue &val : items){
             m_allItems.append(val);
@@ -68,6 +82,8 @@ void transactionsHistoryWindow::on_btnNextViewTransactionsHistoryWindow_clicked(
 
 void transactionsHistoryWindow::on_btnBackTransactionsHistoryWindow_clicked()
 {
+    pQtimer->stop();
+
     menuwindow *menuWin = new menuwindow(m_token);
 
     QJsonObject payloadObj;
@@ -82,7 +98,7 @@ void transactionsHistoryWindow::on_btnBackTransactionsHistoryWindow_clicked()
         menuWin->loadAccountInfo(id_card_str);
     }
     menuWin->show();
-    this->hide();
+    this->close();
 }
 
 void transactionsHistoryWindow::loadTransactions(){
@@ -93,3 +109,32 @@ void transactionsHistoryWindow::loadTransactions(){
     apiClient->transactionHistory(id_credit_account, offset);
 
 }
+
+void transactionsHistoryWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void transactionsHistoryWindow::handleTimer(){
+    pQtimer->stop();
+    emit sendTimeOut();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool transactionsHistoryWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
+}
+
+

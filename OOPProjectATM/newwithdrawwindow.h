@@ -43,6 +43,8 @@ private slots:
 
     void on_cancelpinButton_clicked();
 
+    void on_cancelOtrBtn_clicked();
+
 private:
     Ui::newWithdrawWindow *ui;
     ApiClient *apiClient;
