@@ -105,14 +105,13 @@ void createNewCardWindow::resetTimer(){
 
 void createNewCardWindow::handleTimer(){
     pQtimer->stop();
-    emit sendTimeOut();
     apiClient->deleteUser(QString::number(m_userId));
 
     m_rfidReader->close();
 
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->deleteLater();
+    this->close();
 }
 
 bool createNewCardWindow::eventFilter(QObject *obj, QEvent *event){
