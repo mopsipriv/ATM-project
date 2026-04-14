@@ -8,21 +8,27 @@
 #include "cardsinformationwindow.h"
 #include "mainwindow.h"
 #include <QEvent>
+#include <QTimer>
+#include <QDateTime>
 
 
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
-    ui->setupUi(this);
-
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
+    ui->setupUi(this);
 
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
     pQtimer->setInterval(5000);
     connect(pQtimer, &QTimer::timeout, this, &menuwindow::handleTimer);
+
+    clockTimer = new QTimer(this);
+    connect(clockTimer, &QTimer::timeout, this, &menuwindow::updateDateTime);
+    clockTimer->start(1000);
+    updateDateTime();
 
     this->installEventFilter(this);
     resetTimer();
@@ -33,7 +39,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
     connect(ui->balanceButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
     connect(ui->exitButton, &QPushButton::clicked, this, &menuwindow::resetTimer);
-
 
     // Kytketään signaalit slotteihin
     connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::handleAccountInfoReceived);
@@ -178,4 +183,14 @@ bool menuwindow::eventFilter(QObject *obj, QEvent *event){
         resetTimer();
     }
     return QWidget::eventFilter(obj,event);
+}
+
+void menuwindow::updateDateTime() {
+    // Получаем текущее время
+    QDateTime now = QDateTime::currentDateTime();
+    // Форматируем его в строку (день.месяц.год часы:минуты:секунды)
+    QString text = now.toString("dd.MM.yyyy  hh:mm:ss");
+
+    // Выводим в ваш элемент (замените label_time на имя вашего элемента из UI)
+    ui->label_datetime->setText(text);
 }

@@ -6,6 +6,7 @@
 #include "apiclient.h"
 #include <QTimer>
 #include <QEvent>
+#include <QDateTime>
 
 namespace Ui 
 {
@@ -46,6 +47,9 @@ private slots:
 
     void resetTimer();
 
+    void showTime();
+
+
 private:
     Ui::menuwindow *ui;
     ApiClient *apiClient;
@@ -56,8 +60,9 @@ private:
     int m_credit_id_account;
     int m_id_card;
     QString m_cardNumber;
+    QTimer *clockTimer; // Таймер для часов
+    void updateDateTime(); // Метод для обновления текста
     
-
 };
 
 #endif // MENUWINDOW_H
