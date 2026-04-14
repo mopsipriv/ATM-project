@@ -91,11 +91,11 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
 
 
             qDebug() << "withdraw succesfull";
-
+        pQtimer->stop();
             // if(reply->error() == QNetworkReply::NoError(){
             operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Withdrawal", QString::number(withDrawSum));
             confirmWin->show();
-            this->hide();
+            this->deleteLater();
 
     });
 
@@ -167,6 +167,7 @@ void newWithdrawWindow::on_cancelButton_clicked()
 
 void newWithdrawWindow::on_continueButton_clicked()
 {
+    pQtimer->stop();
     ui->frame->show();
     ui->sumEdit->setEnabled(false);
     ui->clearButton->setEnabled(false);
@@ -212,7 +213,7 @@ void newWithdrawWindow::on_confirmSumButton_clicked()
 
 void newWithdrawWindow::on_confirmpinButton_clicked()
 {
-
+    pQtimer->stop();
     QString pin = ui->pinEdit->text();
     apiClient->login(cardNumber, pin);
     qDebug() << "Cardnumber: " << cardNumber << " pin: " << pin;
@@ -258,7 +259,7 @@ void newWithdrawWindow::handleTimer(){
     pQtimer->stop();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 bool newWithdrawWindow::eventFilter(QObject *obj, QEvent *event){
