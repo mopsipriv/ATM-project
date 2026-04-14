@@ -17,7 +17,7 @@ class createNewCardWindow : public QWidget
     Q_OBJECT
 
 public:
-    explicit createNewCardWindow(int userId, QWidget *parent = nullptr);
+    explicit createNewCardWindow(int userId, bool isFromRegister = false, const QString &token = "", QWidget *parent = nullptr);
     ~createNewCardWindow();
 
 protected:
@@ -32,7 +32,9 @@ private:
     Ui::createNewCardWindow *ui;
     ApiClient *apiClient;
     int m_userId;
+    bool m_isFromRegister;
     QTimer * pQtimer;
+    QString m_token;
     RfidReader *m_rfidReader;
 };
 

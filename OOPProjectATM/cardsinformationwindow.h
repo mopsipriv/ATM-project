@@ -27,6 +27,8 @@ private slots:
     void handleTimer();
     void resetTimer();
 
+    void onCreateNewCardButtonClicked();
+
 protected:
     bool eventFilter(QObject *obj, QEvent *event)override;
 

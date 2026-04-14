@@ -2,6 +2,7 @@
 #include "menuwindow.h"
 #include "ui_cardsinformationwindow.h"
 #include "mainwindow.h"
+#include "createnewcardwindow.h"
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QDebug>
@@ -21,7 +22,7 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
     pQtimer->setInterval(5000);
     connect(pQtimer, &QTimer::timeout, this, &cardsInformationWindow::handleTimer);
 
-    connect(ui->createNewCardButton, &QPushButton::clicked, this, &cardsInformationWindow::resetTimer);
+    connect(ui->createNewCardButton, &QPushButton::clicked, this, &cardsInformationWindow::onCreateNewCardButtonClicked);
 
 
     connect(apiClient, &ApiClient::accountInfoReceived,
@@ -121,6 +122,18 @@ void cardsInformationWindow::resetTimer(){
         pQtimer->stop();
     }
     pQtimer->start();
+}
+
+void cardsInformationWindow::onCreateNewCardButtonClicked()
+{
+    pQtimer->stop();
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+    int userId = payloadObj["id_user"].toInt();
+
+    createNewCardWindow *createNewCardWin = new createNewCardWindow(userId, false, m_token);
+    createNewCardWin->show();
+    this->close();
 }
 
 void cardsInformationWindow::handleTimer(){

@@ -11,8 +11,6 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
 
-    apiClient = new ApiClient(this);
-
     pQtimer = new QTimer(this);
     pQtimer->setSingleShot(true);
     pQtimer->setInterval(5000);

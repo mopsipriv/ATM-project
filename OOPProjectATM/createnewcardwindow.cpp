@@ -2,13 +2,16 @@
 #include "ui_createnewcardwindow.h"
 #include "loginwindow.h"
 #include "mainwindow.h"
+#include "menuwindow.h"
 #include <QEvent>
+#include <QDebug>
 
-createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId)
+createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const QString &token, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId), m_isFromRegister(isFromRegister), m_token(token)
 {
     ui->setupUi(this);
 
     apiClient = new ApiClient(this);
+    apiClient->setToken(m_token);
 
     m_rfidReader = new RfidReader(this);
 
@@ -105,12 +108,29 @@ void createNewCardWindow::resetTimer(){
 
 void createNewCardWindow::handleTimer(){
     pQtimer->stop();
-    apiClient->deleteUser(QString::number(m_userId));
+    if (m_isFromRegister) {
+        apiClient->deleteUser(QString::number(m_userId));
+        m_rfidReader->close();
+        MainWindow *mainWin = new MainWindow();
+        mainWin->show();
+        this->close();
+        return;
+    }
 
     m_rfidReader->close();
 
-    MainWindow *mainWin = new MainWindow();
-    mainWin->show();
+    menuwindow *menuWin = new menuwindow(m_token);
+
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+
+    if (!payloadObj.isEmpty())
+    {
+        QString id_card_str = QString::number(payloadObj["id_card"].toInt());
+        menuWin->loadAccountInfo(id_card_str);
+    }
+    
+    menuWin->show();
     this->close();
 }
 
