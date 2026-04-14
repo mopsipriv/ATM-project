@@ -18,7 +18,7 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(30000);
+    pQtimer->setInterval(5000);
     connect(pQtimer, &QTimer::timeout, this, &createNewCardWindow::handleTimer);
 
     this->installEventFilter(this);
@@ -46,6 +46,7 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
     // what happens when selecting account type from dropdown
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, [this](const QString &text)
     {
+        pQtimer->stop();
         if(text == "Debit")
         {
             ui->creditLimitEdit->setText("0");
@@ -65,12 +66,13 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
 
     connect(apiClient, &ApiClient::cardCreationSuccess, this, [this]()
     {
+        pQtimer->stop();
         ui->createNewCardWindowLabel->setText("Card creation successful!");
         qDebug() << "Card creation successful!";
         
         LoginWindow *loginWin = new LoginWindow();
         loginWin->show();
-        this->close();
+        this->deleteLater();
     });
 
     connect(apiClient, &ApiClient::cardCreationFailed, this, [this](const QString &msg)
@@ -82,6 +84,7 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
 
 void createNewCardWindow::on_confirmCButton_clicked()
 {
+    pQtimer->stop();
     QString newCardNumber = ui->scanCardEdit->text();
     QString selectedAccountType = ui->accountTypeComboBox->currentText();
     QString newPin = ui->newPinEdit->text();
@@ -129,7 +132,7 @@ void createNewCardWindow::handleTimer(){
         QString id_card_str = QString::number(payloadObj["id_card"].toInt());
         menuWin->loadAccountInfo(id_card_str);
     }
-    
+
     menuWin->show();
     this->close();
 }

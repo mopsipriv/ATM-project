@@ -23,6 +23,9 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
     pQtimer->setInterval(5000);
     connect(pQtimer, &QTimer::timeout, this, &newOperationWindow::handleTimer);
 
+    this->installEventFilter(this);
+    resetTimer();
+
     connect(ui->WithdrawBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
     connect(ui->DepositBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
     connect(ui->chooseDebitBtn, &QPushButton::clicked, this, &newOperationWindow::resetTimer);
@@ -80,7 +83,7 @@ newOperationWindow::~newOperationWindow()
 
 void newOperationWindow::on_chooseDebitBtn_clicked()
 {
-
+    pQtimer->stop();
     for (const QJsonValue &value : accountList) {
         QJsonObject obj = value.toObject();
 
@@ -96,6 +99,7 @@ void newOperationWindow::on_chooseDebitBtn_clicked()
 
 void newOperationWindow::on_chooseCreditBtn_clicked()
 {
+    pQtimer->stop();
     for (const QJsonValue &value : accountList) {
         QJsonObject obj = value.toObject();
         if (obj["account_type"].toString().toLower() == "credit") {
@@ -113,7 +117,7 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 
     newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token,accId);
     withdrawWin->show();
-    this->hide();
+    this->deleteLater();
 
 }
 
@@ -123,7 +127,7 @@ void newOperationWindow::on_DepositBtn_clicked()
 
     newDepositWindow *depositWin = new newDepositWindow(m_token,accId);
     depositWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 void newOperationWindow::on_backBtn_clicked()
@@ -179,7 +183,7 @@ void newOperationWindow::handleTimer(){
     pQtimer->stop();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 bool newOperationWindow::eventFilter(QObject *obj, QEvent *event){
