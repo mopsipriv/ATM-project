@@ -110,9 +110,10 @@ void menuwindow::handleAccountInfoFailed(const QString &error)
 
 void menuwindow::on_balanceButton_clicked()
 {
+    pQtimer->stop();
     cardsInformationWindow *balanceWin = new cardsInformationWindow(m_token, m_cardNumber);
     balanceWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 void menuwindow::on_historyButton_clicked()

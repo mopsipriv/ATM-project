@@ -1,9 +1,11 @@
 #include "cardsinformationwindow.h"
 #include "menuwindow.h"
 #include "ui_cardsinformationwindow.h"
+#include "mainwindow.h"
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QDebug>
+#include <QEvent>
 
 cardsInformationWindow::cardsInformationWindow(const QString &token, const QString &cardId, QWidget *parent)
     : QWidget(parent), ui(new Ui::cardsInformationWindow), m_token(token), m_cardId(cardId)
@@ -12,6 +14,15 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
 
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
+
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &cardsInformationWindow::handleTimer);
+
+    connect(ui->createNewCardButton, &QPushButton::clicked, this, &cardsInformationWindow::resetTimer);
+
 
     connect(apiClient, &ApiClient::accountInfoReceived,
             this, &cardsInformationWindow::handleAccountInfoReceived);
@@ -88,6 +99,7 @@ void cardsInformationWindow::handleAccountInfoFailed(const QString &error)
 
 void cardsInformationWindow::BackCardsInfoWindowButton()
 {
+    pQtimer->stop();
     menuwindow *menuWin= new menuwindow(m_token);
 
     QJsonObject payloadObj;
@@ -101,4 +113,30 @@ void cardsInformationWindow::BackCardsInfoWindowButton()
 
     menuWin->show();
     this->hide();
+}
+
+void cardsInformationWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void cardsInformationWindow::handleTimer(){
+    pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool cardsInformationWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
 }

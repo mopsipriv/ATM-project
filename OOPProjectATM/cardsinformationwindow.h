@@ -4,6 +4,8 @@
 #include <QWidget>
 #include <QJsonArray>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui {
 class cardsInformationWindow;
@@ -22,12 +24,19 @@ private slots:
     void handleAccountInfoFailed(const QString &error);
     void BackCardsInfoWindowButton();
 
+    void handleTimer();
+    void resetTimer();
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
 private:
     Ui::cardsInformationWindow *ui;
     ApiClient *apiClient;
 
     QString m_token;
     QString m_cardId;
+    QTimer * pQtimer;
 };
 
 #endif
