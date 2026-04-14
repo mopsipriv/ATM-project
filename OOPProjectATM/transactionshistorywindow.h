@@ -3,6 +3,8 @@
 
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui {
 class transactionsHistoryWindow;
@@ -28,9 +30,6 @@ private slots:
 
 protected:
     bool eventFilter(QObject *obj, QEvent *event)override;
-
-signals:
-    void sendTimeOut();
 
 private:
     QJsonArray m_allItems;

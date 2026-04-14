@@ -1,14 +1,12 @@
 #include "cardsinformationwindow.h"
+#include "menuwindow.h"
 #include "ui_cardsinformationwindow.h"
 #include <QVBoxLayout>
 #include <QLabel>
 #include <QDebug>
 
 cardsInformationWindow::cardsInformationWindow(const QString &token, const QString &cardId, QWidget *parent)
-    : QWidget(parent),
-      ui(new Ui::cardsInformationWindow),
-      m_token(token),
-      m_cardId(cardId)
+    : QWidget(parent), ui(new Ui::cardsInformationWindow), m_token(token), m_cardId(cardId)
 {
     ui->setupUi(this);
 
@@ -17,9 +15,10 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
 
     connect(apiClient, &ApiClient::accountInfoReceived,
             this, &cardsInformationWindow::handleAccountInfoReceived);
-
     connect(apiClient, &ApiClient::accountInfoFailed,
             this, &cardsInformationWindow::handleAccountInfoFailed);
+    connect(ui->BackCardsInfoWindowButton, &QPushButton::clicked,
+            this, &cardsInformationWindow::BackCardsInfoWindowButton);
 
     apiClient->getAccountInfo(m_cardId);
 }
@@ -31,36 +30,53 @@ cardsInformationWindow::~cardsInformationWindow()
 
 void cardsInformationWindow::handleAccountInfoReceived(const QJsonArray &info)
 {
-    // Reset
+    // Purkataan kortin numero JWT-tokenista
+    QString cardNumber = "";
+    QStringList tokenParts = m_token.split('.');
+    if(tokenParts.size() >= 2)
+    {
+        QByteArray payloadBase64 = tokenParts[1].toUtf8();
+        QByteArray decodedPayload = QByteArray::fromBase64(payloadBase64, QByteArray::Base64UrlEncoding);
+        QJsonObject payloadJson = QJsonDocument::fromJson(decodedPayload).object();
+        cardNumber = payloadJson["card_number"].toString();
+    }
+
+    // Nollataan labelit ensin
     ui->accountTypeLabel1->setText("-");
+    ui->cardIdLabel1->setText("-");
     ui->currencyAmountLabel1->setText("0");
 
     ui->accountTypeLabel2->setText("-");
+    ui->cardIdLabel2->setText("-");
     ui->currencyAMountLabel2->setText("0");
+
+    ui->creditLimitLabel->setText("-");
+    ui->cardIdLabel3->setText("-");
+    ui->currencyAmountLabel3->setText("0");
 
     for (const QJsonValue &val : info)
     {
         QJsonObject account = val.toObject();
 
-        QString type = account["account_type"].toString();
-
-        QString balance = account["balance"].isDouble()
-            ? QString::number(account["balance"].toDouble(), 'f', 2)
-            : account["balance"].toString();
-
-        QString creditLimit = account["credit_limit"].isDouble()
-            ? QString::number(account["credit_limit"].toDouble(), 'f', 2)
-            : account["credit_limit"].toString();
+        QString type        = account["account_type"].toString();
+        QString balance     = account["balance"].isDouble() ? QString::number(account["balance"].toDouble(), 'f', 2) : account["balance"].toString();
+        QString creditLimit = account["credit_limit"].isDouble() ? QString::number(account["credit_limit"].toDouble(), 'f', 2) : account["credit_limit"].toString();
 
         if (type.toLower() == "debit")
         {
             ui->accountTypeLabel1->setText("Debit");
-            ui->currencyAmountLabel1->setText(balance + " €");
+            ui->cardIdLabel1->setText("Card: " + cardNumber);
+            ui->currencyAmountLabel1->setText(balance + " $");
         }
         else if (type.toLower() == "credit")
         {
             ui->accountTypeLabel2->setText("Credit");
-            ui->currencyAMountLabel2->setText(creditLimit + " €");
+            ui->cardIdLabel2->setText("Card: " + cardNumber);
+            ui->currencyAMountLabel2->setText(balance + " $");
+
+            ui->creditLimitLabel->setText("Credit limit");
+            ui->cardIdLabel3->setText("Card: " + cardNumber);
+            ui->currencyAmountLabel3->setText(creditLimit + " $");
         }
     }
 }
@@ -68,4 +84,21 @@ void cardsInformationWindow::handleAccountInfoReceived(const QJsonArray &info)
 void cardsInformationWindow::handleAccountInfoFailed(const QString &error)
 {
     qDebug() << "Virhe:" << error;
+}
+
+void cardsInformationWindow::BackCardsInfoWindowButton()
+{
+    menuwindow *menuWin= new menuwindow(m_token);
+
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+
+    if (!payloadObj.isEmpty())
+    {
+        QString id_card_str = QString::number(payloadObj["id_card"].toInt());
+        menuWin->loadAccountInfo(id_card_str);
+    }
+
+    menuWin->show();
+    this->hide();
 }

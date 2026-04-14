@@ -5,6 +5,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QDebug>
+#include <QEvent>
 
 registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::registerWindow)
 {
@@ -12,10 +13,26 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
 
     apiClient = new ApiClient(this);
 
+    //timer
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &registerWindow::handleTimer);
+
+    connect(ui->btnSubmitRegister, &QPushButton::clicked, this, &registerWindow::resetTimer);
+    connect(ui->inputFirstName, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
+    connect(ui->inputLastName, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
+    connect(ui->inputEmail, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
+    connect(ui->inputAddress, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
+    connect(ui->inputPhoneNumber, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
+    connect(ui->inputPassword, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
+
+
     connect(ui->btnSubmitRegister, &QPushButton::clicked, this, &registerWindow::onSubmitRegisterClicked);
 
     connect(ui->btnBackRegisterWindow, &QPushButton::clicked, this, [this]()
     {
+        pQtimer->stop();
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
         this->hide();
@@ -62,6 +79,32 @@ void registerWindow::onSubmitRegisterClicked()
 
     ui->registerWindowLabel->setText("Registering in...");
     apiClient->registerUser(firstName, lastName, email, address, phoneNumber, password);
+}
+
+void registerWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void registerWindow::handleTimer(){
+    pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool registerWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
 }
 
 registerWindow::~registerWindow()
