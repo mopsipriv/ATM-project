@@ -29,9 +29,10 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
     resetTimer();
 
     connect(apiClient, &ApiClient::depositSuccess,this,[this](const QString &message){
+        pQtimer->stop();
         operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Deposit", m_amount);
         confirmWin->show();
-        this->hide();
+        this->deleteLater();
     });
     connect(apiClient, &ApiClient::depositFailed, this, [this](const QString &message){
         QMessageBox::warning(this, "Failed", message);
@@ -59,6 +60,8 @@ void newDepositWindow::on_backButton_clicked()
 
 void newDepositWindow::on_btnConfirmDeposit_clicked()
 {
+    pQtimer->stop();
+
     QString amount=ui->inputDepositAmount->text();
     if(amount.isEmpty()){
         QMessageBox::warning(this,"Empty","Please enter amount");
@@ -80,7 +83,7 @@ void newDepositWindow::handleTimer(){
     pQtimer->stop();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 bool newDepositWindow::eventFilter(QObject *obj, QEvent *event){
