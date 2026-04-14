@@ -186,11 +186,7 @@ bool menuwindow::eventFilter(QObject *obj, QEvent *event){
 }
 
 void menuwindow::updateDateTime() {
-    // Получаем текущее время
     QDateTime now = QDateTime::currentDateTime();
-    // Форматируем его в строку (день.месяц.год часы:минуты:секунды)
     QString text = now.toString("dd.MM.yyyy  hh:mm:ss");
-
-    // Выводим в ваш элемент (замените label_time на имя вашего элемента из UI)
     ui->label_datetime->setText(text);
 }

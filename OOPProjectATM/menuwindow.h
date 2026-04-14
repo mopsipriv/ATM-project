@@ -47,8 +47,6 @@ private slots:
 
     void resetTimer();
 
-    void showTime();
-
 
 private:
     Ui::menuwindow *ui;
@@ -60,8 +58,8 @@ private:
     int m_credit_id_account;
     int m_id_card;
     QString m_cardNumber;
-    QTimer *clockTimer; // Таймер для часов
-    void updateDateTime(); // Метод для обновления текста
+    QTimer *clockTimer;
+    void updateDateTime();
     
 };
 
