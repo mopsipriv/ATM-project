@@ -5,6 +5,7 @@
 #include "apiclient.h"
 #include <QTimer>
 #include <QEvent>
+#include "rfidreader.h"
 
 namespace Ui 
 {
@@ -35,6 +36,7 @@ private:
     ApiClient *apiClient;
     int m_userId;
     QTimer * pQtimer;
+    RfidReader *m_rfidReader;
 };
 
 #endif // CREATENEWCARDWINDOW_H

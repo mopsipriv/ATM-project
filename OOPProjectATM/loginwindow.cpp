@@ -3,12 +3,30 @@
 #include "menuwindow.h"
 #include "mainwindow.h"
 #include <QEvent>
+#include <QDebug>
 
 LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWindow)
 {
     ui->setupUi(this);
     // Create the ApiClient object for this window
     apiClient = new ApiClient(this);
+
+    // RFID Reader Setup
+    m_rfidReader = new RfidReader(this);
+
+    connect(m_rfidReader, &RfidReader::tagScanned, this, [this](const QString &tagId)
+    {
+        qDebug() << "Scanned RFID tag:" << tagId;
+        ui->inputCardNumber->setText(tagId);
+    });
+
+    // Open the COM port (Change "COM3" to the correct port if necessary)
+    bool isOpen = m_rfidReader->open("COM3");
+    if(isOpen) {
+        qDebug() << "RFID reader successfully opened on COM3";
+    } else {
+        qDebug() << "Failed to open RFID reader on COM3";
+    }
 
     //timer
     pQtimer=new QTimer(this);

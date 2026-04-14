@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.19)
 project(OOPProjectATM LANGUAGES CXX)
 
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets SerialPort)
 
 qt_standard_project_setup()
 
@@ -22,6 +23,7 @@ qt_add_executable(OOPProjectATM
     newwithdrawwindow.h newwithdrawwindow.cpp newwithdrawwindow.ui
     newdepositwindow.h newdepositwindow.cpp newdepositwindow.ui
     operationconfirmationwindow.h operationconfirmationwindow.cpp operationconfirmationwindow.ui
+    rfidreader.h rfidreader.cpp
 
 
 )
@@ -31,6 +33,9 @@ target_link_libraries(OOPProjectATM
         Qt::Core
         Qt::Widgets
         Qt::Network
+        Qt6::Gui
+        Qt6::SerialPort
+
 )
 
 install(TARGETS OOPProjectATM

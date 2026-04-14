@@ -10,6 +10,8 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
 
     apiClient = new ApiClient(this);
 
+    m_rfidReader = new RfidReader(this);
+
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
@@ -26,6 +28,17 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
     connect(ui->creditLimitEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
 
     connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::on_confirmCButton_clicked);
+    connect(ui->createNewCardCancelCardCreationButton, &QPushButton::clicked, this, &createNewCardWindow::handleTimer);
+
+    // Card scanning rfid reader
+    connect(m_rfidReader, &RfidReader::tagScanned, this, [this](const QString &tagId)
+    {
+        qDebug() << "Scanned RFID tag:" << tagId;
+        ui->scanCardEdit->setText(tagId);
+    });
+
+    // Open the COM port
+    bool isOpen = m_rfidReader->open("COM3");
 
     // what happens when selecting account type from dropdown
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, [this](const QString &text)
@@ -54,7 +67,7 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
         
         LoginWindow *loginWin = new LoginWindow();
         loginWin->show();
-        this->hide();
+        this->close();
     });
 
     connect(apiClient, &ApiClient::cardCreationFailed, this, [this](const QString &msg)
@@ -91,10 +104,15 @@ void createNewCardWindow::resetTimer(){
 }
 
 void createNewCardWindow::handleTimer(){
+    pQtimer->stop();
     emit sendTimeOut();
+    apiClient->deleteUser(QString::number(m_userId));
+
+    m_rfidReader->close();
+
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 bool createNewCardWindow::eventFilter(QObject *obj, QEvent *event){

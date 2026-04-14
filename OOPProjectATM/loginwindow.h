@@ -5,6 +5,7 @@
 #include "apiclient.h"
 #include <QTimer>
 #include <QEvent>
+#include "rfidreader.h"
 
 namespace Ui
 {
@@ -34,6 +35,7 @@ private:
     Ui::LoginWindow *ui;
     ApiClient *apiClient;
     QTimer * pQtimer;
+    RfidReader *m_rfidReader;
 
 };
 
