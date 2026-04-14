@@ -158,7 +158,7 @@
   <widget class="QPushButton" name="createNewCardButton">
    <property name="geometry">
     <rect>
-     <x>20</x>
+     <x>690</x>
      <y>510</y>
      <width>161</width>
      <height>51</height>
@@ -176,8 +176,8 @@
   <widget class="QPushButton" name="BackCardsInfoWindowButton">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>20</y>
+     <x>10</x>
+     <y>530</y>
      <width>91</width>
      <height>41</height>
     </rect>
