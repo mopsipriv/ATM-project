@@ -10,7 +10,6 @@
 registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::registerWindow)
 {
     ui->setupUi(this);
-
     apiClient = new ApiClient(this);
 
     //timer
@@ -18,6 +17,9 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
     pQtimer->setSingleShot(true);
     pQtimer->setInterval(5000);
     connect(pQtimer, &QTimer::timeout, this, &registerWindow::handleTimer);
+
+    this->installEventFilter(this);
+    resetTimer();
 
     connect(ui->btnSubmitRegister, &QPushButton::clicked, this, &registerWindow::resetTimer);
     connect(ui->inputFirstName, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
