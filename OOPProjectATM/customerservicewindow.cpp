@@ -57,7 +57,6 @@ void customerServiceWindow::resetTimer(){
 
 void customerServiceWindow::handleTimer(){
     pQtimer->stop();
-    emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
     this->hide();

@@ -4,6 +4,8 @@
 #include "newoperationwindow.h"
 #include <QWidget>
 #include "apiclient.h"
+#include <QTimer>
+#include <QEvent>
 
 namespace Ui {
 class newWithdrawWindow;
@@ -45,6 +47,12 @@ private slots:
 
     void on_cancelOtrBtn_clicked();
 
+    void handleTimer();
+    void resetTimer();
+
+protected:
+    bool eventFilter(QObject *obj, QEvent *event)override;
+
 private:
     Ui::newWithdrawWindow *ui;
     ApiClient *apiClient;
@@ -53,6 +61,7 @@ private:
     QString cardNumber;
     int m_idAccount;
     QString id_card;
+    QTimer * pQtimer;
 };
 
 #endif // NEWWITHDRAWWINDOW_H

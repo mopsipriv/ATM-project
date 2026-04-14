@@ -91,7 +91,6 @@ void createNewCardWindow::resetTimer(){
 }
 
 void createNewCardWindow::handleTimer(){
-    emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
     this->hide();

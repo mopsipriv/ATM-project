@@ -159,7 +159,6 @@ void menuwindow::resetTimer(){
 
 void menuwindow::handleTimer(){
     pQtimer->stop();
-    emit sendTimeOut();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
     this->close();

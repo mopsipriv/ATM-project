@@ -46,9 +46,6 @@ private slots:
 
     void resetTimer();
 
-signals:
-    void sendTimeOut();
-
 private:
     Ui::menuwindow *ui;
     ApiClient *apiClient;

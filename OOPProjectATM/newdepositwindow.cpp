@@ -3,6 +3,8 @@
 #include "newoperationwindow.h"
 #include <QMessageBox>
 #include "operationconfirmationwindow.h"
+#include <QEvent>
+#include "mainwindow.h"
 
 newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *parent)
     : QWidget(parent)
@@ -14,6 +16,17 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
     apiClient = new ApiClient(this);
 
     apiClient->setToken(m_token);
+
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &newDepositWindow::handleTimer);
+
+        connect(ui->btnConfirmDeposit, &QPushButton::clicked, this, &newDepositWindow::resetTimer);
+        connect(ui->inputDepositAmount, &QLineEdit::textChanged, this, &newDepositWindow::resetTimer);
+
+    this->installEventFilter(this);
+    resetTimer();
 
     connect(apiClient, &ApiClient::depositSuccess,this,[this](const QString &message){
         operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Deposit", m_amount);
@@ -37,6 +50,7 @@ void newDepositWindow::setAccType(QString type) {
 
 void newDepositWindow::on_backButton_clicked()
 {
+    pQtimer->stop();
     newOperationWindow *operationWin= new newOperationWindow(m_token);
     operationWin->show();
     this->hide();
@@ -53,4 +67,31 @@ void newDepositWindow::on_btnConfirmDeposit_clicked()
     m_amount = amount;
     apiClient->deposit(id_account,amount);
 }
+
+void newDepositWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void newDepositWindow::handleTimer(){
+    pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool newDepositWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
+}
+
 

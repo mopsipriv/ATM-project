@@ -4,6 +4,8 @@
 #include "newoperationwindow.h"
 #include "loginwindow.h"
 #include "operationconfirmationwindow.h"
+#include "mainwindow.h"
+#include <QDebug>
 
 
 newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *parent)
@@ -22,6 +24,29 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
 
     // 1. Split the JWT token into its 3 parts: Header, Payload, Signature
     QStringList tokenParts = m_token.split('.');
+
+    pQtimer=new QTimer(this);
+    pQtimer->setSingleShot(true);
+    pQtimer->setInterval(5000);
+    connect(pQtimer, &QTimer::timeout, this, &newWithdrawWindow::handleTimer);
+
+    connect(ui->continueButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->confirmSumButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->cancelOtrBtn, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->cancelpinButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->confirmpinButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->twentyButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->fortyButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->fiftyButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->hundredButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->anotherButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->clearButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);
+    connect(ui->sumEdit, &QLineEdit::textChanged, this, &newWithdrawWindow::resetTimer);
+    connect(ui->pinEdit, &QLineEdit::textChanged, this, &newWithdrawWindow::resetTimer);
+
+
+    this->installEventFilter(this);
+    resetTimer();
 
     if (tokenParts.length() >= 2)
     {
@@ -133,6 +158,7 @@ void newWithdrawWindow::on_anotherButton_clicked()
 
 void newWithdrawWindow::on_cancelButton_clicked()
 {
+    pQtimer->stop();
     newOperationWindow *operWin = new newOperationWindow(m_token);
     operWin->show();
     this->close();
@@ -219,4 +245,31 @@ void newWithdrawWindow::on_cancelOtrBtn_clicked()
     ui->sumLabel->setText(QString::number(withDrawSum));
 
 }
+
+void newWithdrawWindow::resetTimer(){
+
+    if(pQtimer->isActive()){
+        pQtimer->stop();
+    }
+    pQtimer->start();
+}
+
+void newWithdrawWindow::handleTimer(){
+    pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->hide();
+}
+
+bool newWithdrawWindow::eventFilter(QObject *obj, QEvent *event){
+    if(event->type()==QEvent::MouseButtonPress ||
+        event->type()==QEvent::KeyPress ||
+        event->type()==QEvent::TouchBegin ||
+        event->type()==QEvent::Wheel)
+    {
+        resetTimer();
+    }
+    return QWidget::eventFilter(obj,event);
+}
+
 
