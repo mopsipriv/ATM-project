@@ -113,7 +113,7 @@ void newOperationWindow::on_WithdrawBtn_clicked()
 
     newWithdrawWindow *withdrawWin = new newWithdrawWindow(m_token,accId);
     withdrawWin->show();
-    this->close();
+    this->hide();
 
 }
 
@@ -123,7 +123,7 @@ void newOperationWindow::on_DepositBtn_clicked()
 
     newDepositWindow *depositWin = new newDepositWindow(m_token,accId);
     depositWin->show();
-    this->close();
+    this->hide();
 }
 
 void newOperationWindow::on_backBtn_clicked()
