@@ -2,26 +2,28 @@
 #include "ui_createnewcardwindow.h"
 #include "loginwindow.h"
 #include "mainwindow.h"
+#include "menuwindow.h"
 #include <QEvent>
+#include <QDebug>
 
-createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId)
+createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const QString &token, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId), m_isFromRegister(isFromRegister), m_token(token)
 {
     ui->setupUi(this);
 
     apiClient = new ApiClient(this);
+    apiClient->setToken(m_token);
 
     m_rfidReader = new RfidReader(this);
 
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(30000);
+    pQtimer->setInterval(5000);
     connect(pQtimer, &QTimer::timeout, this, &createNewCardWindow::handleTimer);
 
     this->installEventFilter(this);
     resetTimer();
 
-    connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::resetTimer);
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, &createNewCardWindow::resetTimer);
     connect(ui->scanCardEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
     connect(ui->newPinEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
@@ -43,6 +45,7 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
     // what happens when selecting account type from dropdown
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, [this](const QString &text)
     {
+        pQtimer->stop();
         if(text == "Debit")
         {
             ui->creditLimitEdit->setText("0");
@@ -62,12 +65,13 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
 
     connect(apiClient, &ApiClient::cardCreationSuccess, this, [this]()
     {
+        pQtimer->stop();
         ui->createNewCardWindowLabel->setText("Card creation successful!");
         qDebug() << "Card creation successful!";
         
         LoginWindow *loginWin = new LoginWindow();
         loginWin->show();
-        this->close();
+        this->deleteLater();
     });
 
     connect(apiClient, &ApiClient::cardCreationFailed, this, [this](const QString &msg)
@@ -79,6 +83,7 @@ createNewCardWindow::createNewCardWindow(int userId, QWidget *parent) : QWidget(
 
 void createNewCardWindow::on_confirmCButton_clicked()
 {
+    pQtimer->stop();
     QString newCardNumber = ui->scanCardEdit->text();
     QString selectedAccountType = ui->accountTypeComboBox->currentText();
     QString newPin = ui->newPinEdit->text();
@@ -105,12 +110,29 @@ void createNewCardWindow::resetTimer(){
 
 void createNewCardWindow::handleTimer(){
     pQtimer->stop();
-    apiClient->deleteUser(QString::number(m_userId));
+    if (m_isFromRegister) {
+        apiClient->deleteUser(QString::number(m_userId));
+        m_rfidReader->close();
+        MainWindow *mainWin = new MainWindow();
+        mainWin->show();
+        this->close();
+        return;
+    }
 
     m_rfidReader->close();
 
-    MainWindow *mainWin = new MainWindow();
-    mainWin->show();
+    menuwindow *menuWin = new menuwindow(m_token);
+
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+
+    if (!payloadObj.isEmpty())
+    {
+        QString id_card_str = QString::number(payloadObj["id_card"].toInt());
+        menuWin->loadAccountInfo(id_card_str);
+    }
+
+    menuWin->show();
     this->close();
 }
 

@@ -142,7 +142,7 @@ void menuwindow::onProfileButtonClicked()
     pQtimer->stop();
     profileWindow *profileWin = new profileWindow(m_token);
     profileWin->show();
-    this->close();
+    this->deleteLater();
 }
 
 void menuwindow::on_operationButton_clicked()
@@ -150,13 +150,13 @@ void menuwindow::on_operationButton_clicked()
     pQtimer->stop();
     newOperationWindow *operationWin = new newOperationWindow(m_token);
     operationWin->show();
-    this->close();
+    this->deleteLater();
 }
 
 void menuwindow::on_exitButton_clicked()
 {
     pQtimer->stop();
-    this->close();
+    this->deleteLater();
 }
 
 void menuwindow::resetTimer(){
