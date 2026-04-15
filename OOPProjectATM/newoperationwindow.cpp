@@ -20,7 +20,7 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &newOperationWindow::handleTimer);
 
     this->installEventFilter(this);

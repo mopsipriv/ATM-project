@@ -15,7 +15,7 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &registerWindow::handleTimer);
 
     this->installEventFilter(this);
