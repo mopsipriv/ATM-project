@@ -24,7 +24,6 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
     this->installEventFilter(this);
     resetTimer();
 
-    connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::resetTimer);
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, &createNewCardWindow::resetTimer);
     connect(ui->scanCardEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
     connect(ui->newPinEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
