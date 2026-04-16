@@ -15,9 +15,68 @@
 
 menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent), ui(new Ui::menuwindow), m_token(token)
 {
+
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
     ui->setupUi(this);
+
+    this->setStyleSheet(R"(
+    QDialog {
+        background-color: #0f172a;
+    }
+
+    QLabel {
+        color: #f1f5f9;
+        background: transparent;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* KAIKKI SINISET PAINIKKEET (Toiminnot) */
+    QPushButton#historyButton,
+    QPushButton#operationButton,
+    QPushButton#balanceButton,
+    QPushButton#customerButton,
+    QPushButton#profileButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    /* HOVER-EFEKTI SINISILLE */
+    QPushButton#historyButton:hover,
+    QPushButton#operationButton:hover,
+    QPushButton#balanceButton:hover,
+    QPushButton#customerButton:hover,
+    QPushButton#profileButton:hover {
+        background-color: #2563eb;
+    }
+
+    /* EXIT-PAINIKE (Punainen) */
+    QPushButton#exitButton {
+        background-color: #450a0a;
+        color: #f87171;
+        border: 1px solid #7f1d1d;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    QPushButton#exitButton:hover {
+        background-color: #7f1d1d;
+        color: white;
+    }
+
+    /* Viivat */
+    QFrame[frameShape="4"], QFrame[frameShape="5"] {
+        color: #1e293b;
+        background-color: #1e293b;
+    }
+)");
+
+
 
     //timer
     pQtimer=new QTimer(this);
@@ -46,6 +105,9 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
 
     connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::onProfileButtonClicked);
    // connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::on_operationButton_clicked);
+
+
+
 }
 
 menuwindow::~menuwindow()

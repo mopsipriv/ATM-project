@@ -264,10 +264,10 @@
    </property>
    <property name="geometry">
     <rect>
-     <x>610</x>
-     <y>10</y>
-     <width>251</width>
-     <height>51</height>
+     <x>10</x>
+     <y>530</y>
+     <width>90</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="font">
