@@ -100,11 +100,14 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::handleAccountInfoReceived);
     connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::handleAccountInfoFailed);
 
+    connect(apiClient, &ApiClient::userInfoReceived, this, &menuwindow::handleUserInfoReceived);
+    
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+    QString id_user = QString::number(payloadObj["id_user"].toInt());
+    apiClient->getUserInfo(id_user);
+
     connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::onProfileButtonClicked);
-   // connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::on_operationButton_clicked);
-
-
-
 }
 
 menuwindow::~menuwindow()
@@ -170,6 +173,15 @@ void menuwindow::handleAccountInfoFailed(const QString &error)
 {
     QMessageBox::critical(this, "Virhe", "Tilin tietojen haku epäonnistui:\n" + error);
     qDebug() << "accountInfoFailed! Error:" << error;
+}
+
+void menuwindow::handleUserInfoReceived(const QJsonObject &user)
+{
+    if (!user.isEmpty())
+    {
+        QString firstName = user["fname"].toString();
+        ui->welcomelabel->setText("Welcome, " + firstName + "!");
+    }
 }
 
 void menuwindow::on_balanceButton_clicked()

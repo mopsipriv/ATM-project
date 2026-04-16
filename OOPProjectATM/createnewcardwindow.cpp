@@ -2,8 +2,10 @@
 #include "ui_createnewcardwindow.h"
 #include "loginwindow.h"
 #include "mainwindow.h"
+#include "cardsinformationwindow.h"
 #include <QEvent>
 #include <QDebug>
+#include <QJsonObject>
 
 createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const QString &token, QWidget *parent) : QWidget(parent), ui(new Ui::createNewCardWindow), m_userId(userId), m_isFromRegister(isFromRegister), m_token(token)
 {
@@ -30,7 +32,7 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
     connect(ui->creditLimitEdit, &QLineEdit::textChanged, this, &createNewCardWindow::resetTimer);
 
     connect(ui->confirmCardButton, &QPushButton::clicked, this, &createNewCardWindow::on_confirmCButton_clicked);
-    connect(ui->createNewCardCancelCardCreationButton, &QPushButton::clicked, this, &createNewCardWindow::handleTimer);
+    connect(ui->createNewCardCancelCardCreationButton, &QPushButton::clicked, this, &createNewCardWindow::cancelCardCreationButtonClicked);
 
     // Card scanning rfid reader
     connect(m_rfidReader, &RfidReader::tagScanned, this, [this](const QString &tagId)
@@ -109,16 +111,40 @@ void createNewCardWindow::resetTimer(){
 }
 
 void createNewCardWindow::handleTimer(){
-        pQtimer->stop();
-        m_rfidReader->close();
+    pQtimer->stop();
+    m_rfidReader->close();
 
-        if (m_isFromRegister) {
-            apiClient->deleteUser(QString::number(m_userId));
-        }
+    if (m_isFromRegister) 
+    {
+        apiClient->deleteUser(QString::number(m_userId));
+    }
 
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
+    this->close();
+}
+
+void createNewCardWindow::cancelCardCreationButtonClicked()
+{
+    pQtimer->stop();
+    m_rfidReader->close();
+    if(!m_isFromRegister)
+    {
+        QJsonObject payloadObj;
+        apiClient->decodeJwtToken(m_token, payloadObj);
+        QString cardNumber = payloadObj["card_number"].toString();
+        
+        cardsInformationWindow *cardInfoWin = new cardsInformationWindow(m_token, cardNumber);
+        cardInfoWin->show();
+        this->close();
+    }
+    else
+    {
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
         this->close();
+    }
+
 }
 
 bool createNewCardWindow::eventFilter(QObject *obj, QEvent *event){

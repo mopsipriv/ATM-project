@@ -393,9 +393,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="welcomelabel">
    <property name="geometry">
     <rect>
-     <x>410</x>
-     <y>200</y>
-     <width>81</width>
+     <x>380</x>
+     <y>220</y>
+     <width>251</width>
      <height>41</height>
     </rect>
    </property>
