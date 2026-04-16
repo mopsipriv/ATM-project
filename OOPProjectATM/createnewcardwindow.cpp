@@ -42,7 +42,7 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
     });
 
     // Open the COM port
-    bool isOpen = m_rfidReader->open("COM3");
+    bool isOpen = m_rfidReader->open("COM3") || m_rfidReader->open("COM5");
 
     // what happens when selecting account type from dropdown
     connect(ui->accountTypeComboBox, &QComboBox::currentTextChanged, this, [this](const QString &text)

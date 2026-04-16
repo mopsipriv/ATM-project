@@ -71,7 +71,7 @@
      <x>440</x>
      <y>130</y>
      <width>191</width>
-     <height>31</height>
+     <height>41</height>
     </rect>
    </property>
   </widget>
@@ -81,7 +81,7 @@
      <x>440</x>
      <y>210</y>
      <width>191</width>
-     <height>31</height>
+     <height>41</height>
     </rect>
    </property>
   </widget>
@@ -91,7 +91,7 @@
      <x>190</x>
      <y>290</y>
      <width>191</width>
-     <height>31</height>
+     <height>41</height>
     </rect>
    </property>
   </widget>
@@ -101,7 +101,7 @@
      <x>440</x>
      <y>290</y>
      <width>191</width>
-     <height>31</height>
+     <height>41</height>
     </rect>
    </property>
   </widget>
@@ -201,7 +201,7 @@
      <x>440</x>
      <y>260</y>
      <width>191</width>
-     <height>21</height>
+     <height>31</height>
     </rect>
    </property>
    <property name="font">
@@ -219,7 +219,7 @@
      <x>190</x>
      <y>130</y>
      <width>191</width>
-     <height>31</height>
+     <height>41</height>
     </rect>
    </property>
   </widget>
@@ -229,7 +229,7 @@
      <x>190</x>
      <y>210</y>
      <width>191</width>
-     <height>31</height>
+     <height>41</height>
     </rect>
    </property>
   </widget>
@@ -249,6 +249,22 @@
    </property>
    <property name="text">
     <string>Phone number</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="infoChangeSuccessLabel">
+   <property name="enabled">
+    <bool>true</bool>
+   </property>
+   <property name="geometry">
+    <rect>
+     <x>290</x>
+     <y>390</y>
+     <width>281</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>User information changed succesfully!</string>
    </property>
   </widget>
  </widget>

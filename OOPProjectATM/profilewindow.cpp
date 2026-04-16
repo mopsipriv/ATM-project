@@ -7,6 +7,7 @@
 profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(parent), ui(new Ui::profileWindow), m_token(token)
 {
     ui->setupUi(this);
+    ui->infoChangeSuccessLabel->hide();
 
     this->setStyleSheet(R"(
     QDialog#profileWindow, QWidget#profileWindow {
@@ -47,6 +48,11 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
 
     QPushButton#changeYourInfoButton:hover {
         background-color: #2563eb;
+    }
+
+    QPushButton#changeYourInfoButton:disabled {
+        background-color: #475569;
+        color: #94a3b8;
     }
 
     QPushButton#profileWindowBackButton {
@@ -181,6 +187,7 @@ void profileWindow::onSubmitChangeYourInfoClicked()
     ui->passwordLabel->clear();
     //ui->passwordLabel->setModified(false);
     ui->changeYourInfoButton->setEnabled(false);
+    ui->infoChangeSuccessLabel->show();
 }
 
 void profileWindow::resetTimer(){
