@@ -31,7 +31,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         font-family: 'Segoe UI', sans-serif;
     }
 
-    /* KAIKKI SINISET PAINIKKEET (Toiminnot) */
     QPushButton#historyButton,
     QPushButton#operationButton,
     QPushButton#balanceButton,
@@ -46,7 +45,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         font-weight: bold;
     }
 
-    /* HOVER-EFEKTI SINISILLE */
     QPushButton#historyButton:hover,
     QPushButton#operationButton:hover,
     QPushButton#balanceButton:hover,
@@ -55,7 +53,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         background-color: #2563eb;
     }
 
-    /* EXIT-PAINIKE (Punainen) */
     QPushButton#exitButton {
         background-color: #450a0a;
         color: #f87171;

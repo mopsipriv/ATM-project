@@ -8,6 +8,62 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(R"(
+    QDialog#profileWindow, QWidget#profileWindow {
+        background-color: #0f172a;
+    }
+
+    #profileWindow {
+        background-color: #0f172a;
+    }
+
+    QLabel {
+        color: #94a3b8;
+        background: transparent;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    QLineEdit {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        padding: 8px;
+        selection-background-color: #3b82f6;
+    }
+
+    QLineEdit:focus {
+        border: 1px solid #3b82f6;
+    }
+
+    QPushButton#changeYourInfoButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: bold;
+    }
+
+    QPushButton#changeYourInfoButton:hover {
+        background-color: #2563eb;
+    }
+
+    QPushButton#profileWindowBackButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    QPushButton#profileWindowBackButton:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+        background-color: #1e293b;
+    }
+)");
+
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
 
