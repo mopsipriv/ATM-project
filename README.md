@@ -160,7 +160,7 @@ Full interactive documentation: **`http://localhost:3000/api-docs`**
 
 Five tables: `users`, `cards`, `accounts`, `card_accounts`, `transactions`.
 
-![ER-kaavio](https://raw.githubusercontent.com/tvt25spo-bank/group_1/frontend/documents/ER-kaavio.png)
+![ER-kaavio](https://github.com/tvt25spo-bank/group_1/blob/frontend/documents/ER-kaavio.png?raw=true)
 
 ---
 
