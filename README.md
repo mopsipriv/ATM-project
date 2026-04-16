@@ -14,7 +14,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 
 ## Poster
 
-![POSTER](https://raw.githubusercontent.com/tvt25spo-bank/group_1/frontend/documents/poster.png)
+![POSTER](https://github.com/tvt25spo-bank/group_1/blob/frontend/documents/poster.png?raw=true)
 
 ---
 
