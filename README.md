@@ -31,7 +31,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 - **Transaction history** — paginated list, 10 transactions per page, forward/back navigation
 - **Balance view** — separate display for debit balance, credit balance and credit limit
 - **Profile** — view and edit personal information and password
-- **RFID card scanning** — physical card reader support via serial port (COM3)
+- **RFID card scanning** — physical card reader support via serial port (COM3 and COM5)
 - **Full CRUD** — all database tables have complete Create/Read/Update/Delete API endpoints
 - **Swagger docs** — interactive API documentation at `/api-docs`
 
@@ -55,7 +55,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 - **Qt** 6.19.0.0 with Qt Network and Qt SerialPort modules
 - **Node.js** v18+
 - **Docker** with Docker Compose
-- **RFID reader** (MOD-RFID125) connected on COM3
+- **RFID reader** (MOD-RFID125) connected on COM3 and COM5
 
 ---
 
