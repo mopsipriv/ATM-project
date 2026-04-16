@@ -23,14 +23,14 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>ATM</string>
   </property>
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>230</x>
+     <x>160</x>
      <y>20</y>
-     <width>391</width>
+     <width>541</width>
      <height>51</height>
     </rect>
    </property>
@@ -106,7 +106,7 @@
    <property name="geometry">
     <rect>
      <x>470</x>
-     <y>440</y>
+     <y>460</y>
      <width>90</width>
      <height>29</height>
     </rect>
@@ -119,7 +119,7 @@
    <property name="geometry">
     <rect>
      <x>330</x>
-     <y>440</y>
+     <y>460</y>
      <width>90</width>
      <height>29</height>
     </rect>
@@ -134,10 +134,10 @@
    </property>
    <property name="geometry">
     <rect>
-     <x>10</x>
+     <x>0</x>
      <y>80</y>
-     <width>841</width>
-     <height>341</height>
+     <width>871</width>
+     <height>361</height>
     </rect>
    </property>
    <property name="autoScroll">

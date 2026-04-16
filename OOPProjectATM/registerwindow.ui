@@ -23,7 +23,7 @@
    </size>
   </property>
   <property name="windowTitle">
-   <string>Form</string>
+   <string>ATM</string>
   </property>
   <widget class="QLabel" name="label">
    <property name="geometry">
@@ -264,10 +264,10 @@
    </property>
    <property name="geometry">
     <rect>
-     <x>610</x>
-     <y>10</y>
-     <width>251</width>
-     <height>51</height>
+     <x>0</x>
+     <y>540</y>
+     <width>131</width>
+     <height>41</height>
     </rect>
    </property>
    <property name="font">
