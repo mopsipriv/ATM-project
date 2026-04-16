@@ -12,6 +12,12 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 
 ---
 
+## Poster
+
+![POSTER](https://raw.githubusercontent.com/tvt25spo-bank/group_1/frontend/documents/poster.png)
+
+---
+
 ## Features
 
 - **Login** — card number + PIN authentication, JWT token issued on success
@@ -155,12 +161,6 @@ Full interactive documentation: **`http://localhost:3000/api-docs`**
 Five tables: `users`, `cards`, `accounts`, `card_accounts`, `transactions`.
 
 ![ER-kaavio](https://raw.githubusercontent.com/tvt25spo-bank/group_1/frontend/documents/ER-kaavio.png)
-
----
-
-## UML Diagram
-
-![UML]()
 
 ---
 
