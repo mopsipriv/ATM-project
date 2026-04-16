@@ -27,7 +27,7 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
 
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &newWithdrawWindow::handleTimer);
 
     connect(ui->continueButton, &QPushButton::clicked, this, &newWithdrawWindow::resetTimer);

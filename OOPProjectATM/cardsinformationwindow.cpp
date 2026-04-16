@@ -19,7 +19,7 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &cardsInformationWindow::handleTimer);
 
     connect(ui->createNewCardButton, &QPushButton::clicked, this, &cardsInformationWindow::onCreateNewCardButtonClicked);

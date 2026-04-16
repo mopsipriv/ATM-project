@@ -19,7 +19,7 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
 
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &newDepositWindow::handleTimer);
 
         connect(ui->btnConfirmDeposit, &QPushButton::clicked, this, &newDepositWindow::resetTimer);
