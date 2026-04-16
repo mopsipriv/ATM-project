@@ -21,6 +21,7 @@ public:
 
     //void setAccType(QString type);
     void setWithdrawSum(int sum);
+    int state = 1;
 
 private slots:
     void on_twentyButton_clicked();

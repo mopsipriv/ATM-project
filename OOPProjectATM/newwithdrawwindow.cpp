@@ -15,6 +15,116 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
     , m_idAccount(idAccount)
 {
     ui->setupUi(this);
+
+    this->setStyleSheet(R"(
+    QWidget#newWithdrawWindow {
+        background-color: #0f172a;
+    }
+
+    #newWithdrawWindow {
+        background-color: #0f172a;
+    }
+
+    QFrame {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 12px;
+    }
+
+    QLabel {
+        color: #f1f5f9;
+        background-color: transparent;
+        border: none;
+        padding: 8px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    QLabel#label_2 {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    QLineEdit#sumEdit {
+        background-color: #0f172a;
+        color: #3b82f6;
+        border: 1px solid #3b82f6;
+        border-radius: 6px;
+        padding: 5px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    QLineEdit#pinEdit {
+        background-color: #0f172a;
+        color: #3b82f6;
+        border: 1px solid #3b82f6;
+        border-radius: 6px;
+        padding: 5px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    QPushButton#twentyButton,
+    QPushButton#fortyButton,
+    QPushButton#fiftyButton,
+    QPushButton#hundredButton,
+    QPushButton#anotherButton {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: bold;
+    }
+
+    QPushButton#twentyButton:hover,
+    QPushButton#fortyButton:hover,
+    QPushButton#fiftyButton:hover,
+    QPushButton#hundredButton:hover,
+    QPushButton#anotherButton:hover {
+        background-color: #334155;
+        border-color: #3b82f6;
+    }
+
+    QPushButton#continueButton,
+    QPushButton#confirmpinButton,
+    QPushButton#confirmSumButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: bold;
+    }
+
+    QPushButton#continueButton:hover,
+    QPushButton#confirmpinButton:hover,
+    QPushButton#confirmSumButton:hover {
+        background-color: #2563eb;
+    }
+
+    QPushButton#cancelButton,
+    QPushButton#cancelpinButton,
+    QPushButton#cancelOtrBtn,
+    QPushButton#clearButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    QPushButton#cancelButton:hover,
+    QPushButton#clearButton:hover,
+    QPushButton#cancelpinButton:hover,
+    QPushButton#cancelOtrBtn:hover {
+        background-color: #450a0a;
+        color: #f87171;
+        border-color: #7f1d1d;
+    }
+)");
     ui->frame->hide();
     ui->frame_2->hide();
     ui->sumLabel->setText(QString::number(0));
@@ -153,6 +263,7 @@ void newWithdrawWindow::on_hundredButton_clicked()
 void newWithdrawWindow::on_anotherButton_clicked()
 {
     ui->frame_2->show();
+    state = 2;
 }
 
 
@@ -167,6 +278,7 @@ void newWithdrawWindow::on_cancelButton_clicked()
 
 void newWithdrawWindow::on_continueButton_clicked()
 {
+    if(state == 1){
     pQtimer->stop();
     ui->frame->show();
     ui->sumEdit->setEnabled(false);
@@ -177,6 +289,7 @@ void newWithdrawWindow::on_continueButton_clicked()
     ui->fiftyButton->setEnabled(false);
     ui->hundredButton->setEnabled(false);
     ui->cancelOtrBtn->setEnabled(false);
+    }
 
 }
 /*
@@ -187,6 +300,7 @@ void newWithdrawWindow::setAccType(QString type) {
 
 void newWithdrawWindow::on_clearButton_clicked()
 {
+    state = 1;
     withDrawSum = 0;
     ui->frame->hide();
     ui->sumLabel->setText(QString::number(withDrawSum));
@@ -198,7 +312,7 @@ void newWithdrawWindow::on_clearButton_clicked()
 void newWithdrawWindow::on_confirmSumButton_clicked()
 {
     withDrawSum = ui->sumEdit->text().toInt();
-
+    state = 1;
     if(withDrawSum % 10 == 0){
 
         ui->sumLabel->setText(QString::number(withDrawSum));
@@ -244,6 +358,7 @@ void newWithdrawWindow::on_cancelOtrBtn_clicked()
     ui->frame_2->hide();
     withDrawSum = 0;
     ui->sumLabel->setText(QString::number(withDrawSum));
+    state = 1;
 
 }
 

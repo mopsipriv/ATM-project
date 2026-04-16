@@ -24,7 +24,6 @@ customerServiceWindow::customerServiceWindow(const QString &token, QWidget *pare
         font-family: 'Segoe UI', sans-serif;
     }
 
-    /* Takaisin-painike */
     QPushButton#backserviceButton {
         background-color: transparent;
         color: #94a3b8;
@@ -39,7 +38,6 @@ customerServiceWindow::customerServiceWindow(const QString &token, QWidget *pare
         background-color: #1e293b;
     }
 
-    /* Jos ikkunassa on tekstikenttiä tai muita painikkeita, ne perivät nämä yleiset tyylit */
     QPushButton {
         background-color: #3b82f6;
         color: white;
