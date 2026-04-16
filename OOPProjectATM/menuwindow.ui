@@ -489,9 +489,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="debitcardlabel">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>10</x>
      <y>140</y>
-     <width>63</width>
+     <width>161</width>
      <height>20</height>
     </rect>
    </property>
@@ -505,9 +505,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="creditbalancelabel">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>50</x>
      <y>220</y>
-     <width>111</width>
+     <width>121</width>
      <height>20</height>
     </rect>
    </property>
@@ -521,9 +521,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="creditcardlabel">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>10</x>
      <y>200</y>
-     <width>63</width>
+     <width>161</width>
      <height>20</height>
     </rect>
    </property>
@@ -537,9 +537,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="debitbalancelabel">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>50</x>
      <y>160</y>
-     <width>111</width>
+     <width>121</width>
      <height>20</height>
     </rect>
    </property>
@@ -566,9 +566,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="creditlimitlabel">
    <property name="geometry">
     <rect>
-     <x>60</x>
+     <x>50</x>
      <y>240</y>
-     <width>111</width>
+     <width>121</width>
      <height>16</height>
     </rect>
    </property>
