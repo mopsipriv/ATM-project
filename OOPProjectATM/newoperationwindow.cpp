@@ -14,6 +14,59 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(R"(
+    Qnewoperationwindow {
+        background-color: #0f172a;
+    }
+    QWidget {
+        background-color: #0f172a;
+    }
+    QLabel {
+        color: #f1f5f9;
+    }
+    QPushButton#WithdrawBtn {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+    QPushButton#backBtn1:hover {
+        background-color: #2563eb;
+    }
+    QPushButton#DepositBtn {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+ QPushButton#chooseCreditBtn {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+ QPushButton#chooseDebitBtn {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    QPushButton#backBtn:hover {
+        background-color: #2563eb;
+    }
+)");
+
     apiClient = new ApiClient(this);
 
     QStringList tokenParts = m_token.split('.');

@@ -112,7 +112,7 @@
     </rect>
    </property>
    <property name="text">
-    <string>-&gt;</string>
+    <string>&gt;</string>
    </property>
   </widget>
   <widget class="QPushButton" name="btnBackViewTransactionsHistory">
@@ -125,7 +125,7 @@
     </rect>
    </property>
    <property name="text">
-    <string>&lt;-</string>
+    <string>&lt;</string>
    </property>
   </widget>
   <widget class="QTableWidget" name="tableTransactions">

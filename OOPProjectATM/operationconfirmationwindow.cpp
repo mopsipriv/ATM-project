@@ -10,6 +10,18 @@ operationConfirmationWindow::operationConfirmationWindow(const QString &token,co
     , ui(new Ui::operationConfirmationWindow)
 {
     ui->setupUi(this);
+
+    this->setStyleSheet(R"(
+    Qnewoperationwindow {
+        background-color: #0f172a;
+    }
+    QWidget {
+        background-color: #0f172a;
+    }
+    QLabel {
+        color: #f1f5f9;
+)");
+
     m_token = token;
     m_operationType = operationType;
     m_amount=amount;

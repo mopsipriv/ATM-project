@@ -43,6 +43,8 @@ private slots:
 
     void handleAccountInfoFailed(const QString &error);
 
+    void handleUserInfoReceived(const QJsonObject &user);
+
     void handleTimer();
 
     void resetTimer();

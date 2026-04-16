@@ -17,6 +17,68 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
 
     apiClient->setToken(m_token);
 
+    //Style
+    this->setStyleSheet(R"(
+    QWidget {
+        background-color: #0f172a;
+    }
+    QLabel {
+        color: #f1f5f9;
+        font-size: 36px;
+        font-weight: 500;
+    }
+    QLabel#label_2{
+        color: #f1f5f9;
+        font-size: 28px;
+        font-weight: 500;
+    }
+    QTableWidget {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        gridline-color: #334155;
+        font-size: 13px;
+    }
+    QTableWidget::item {
+        padding: 8px;
+    }
+    QTableWidget::item:selected {
+        background-color: #3b82f6;
+        color: white;
+    }
+    QHeaderView::section {
+        background-color: #1e293b;
+        color: #94a3b8;
+        border: none;
+        border-bottom: 1px solid #334155;
+        padding: 8px;
+        font-size: 13px;
+    }
+    QPushButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+    QPushButton:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+    }
+    QPushButton#btnBackTransactionsHistoryWindow {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+)");
+
+
+    //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
     pQtimer->setInterval(30000);

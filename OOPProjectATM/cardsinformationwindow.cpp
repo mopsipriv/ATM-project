@@ -13,6 +13,33 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(R"(
+    Qcardsinformationwindow {
+        background-color: #0f172a;
+    }
+    QWidget {
+        background-color: #0f172a;
+    }
+    QLabel {
+        color: #f1f5f9;
+    }
+    QPushButton#createNewCardButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+    QPushButton#createNewCardButton:hover {
+        background-color: #2563eb;
+    }
+    QPushButton#BackCardsInfoWindowButton:hover {
+        background-color: #2563eb;
+    }
+
+)");
+
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);
 
