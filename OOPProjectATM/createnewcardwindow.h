@@ -25,6 +25,7 @@ protected:
 
 private slots:
     void on_confirmCButton_clicked();
+    void cancelCardCreationButtonClicked();
     void handleTimer();
     void resetTimer();
 
@@ -35,6 +36,7 @@ private:
     bool m_isFromRegister;
     QTimer * pQtimer;
     QString m_token;
+    QString m_cardNumber;
     RfidReader *m_rfidReader;
 };
 

@@ -31,7 +31,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         font-family: 'Segoe UI', sans-serif;
     }
 
-    /* KAIKKI SINISET PAINIKKEET (Toiminnot) */
     QPushButton#historyButton,
     QPushButton#operationButton,
     QPushButton#balanceButton,
@@ -46,7 +45,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         font-weight: bold;
     }
 
-    /* HOVER-EFEKTI SINISILLE */
     QPushButton#historyButton:hover,
     QPushButton#operationButton:hover,
     QPushButton#balanceButton:hover,
@@ -55,7 +53,6 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         background-color: #2563eb;
     }
 
-    /* EXIT-PAINIKE (Punainen) */
     QPushButton#exitButton {
         background-color: #450a0a;
         color: #f87171;
@@ -103,11 +100,14 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     connect(apiClient, &ApiClient::accountInfoReceived, this, &menuwindow::handleAccountInfoReceived);
     connect(apiClient, &ApiClient::accountInfoFailed, this, &menuwindow::handleAccountInfoFailed);
 
+    connect(apiClient, &ApiClient::userInfoReceived, this, &menuwindow::handleUserInfoReceived);
+    
+    QJsonObject payloadObj;
+    apiClient->decodeJwtToken(m_token, payloadObj);
+    QString id_user = QString::number(payloadObj["id_user"].toInt());
+    apiClient->getUserInfo(id_user);
+
     connect(ui->profileButton, &QPushButton::clicked, this, &menuwindow::onProfileButtonClicked);
-   // connect(ui->operationButton, &QPushButton::clicked, this, &menuwindow::on_operationButton_clicked);
-
-
-
 }
 
 menuwindow::~menuwindow()
@@ -173,6 +173,15 @@ void menuwindow::handleAccountInfoFailed(const QString &error)
 {
     QMessageBox::critical(this, "Virhe", "Tilin tietojen haku epäonnistui:\n" + error);
     qDebug() << "accountInfoFailed! Error:" << error;
+}
+
+void menuwindow::handleUserInfoReceived(const QJsonObject &user)
+{
+    if (!user.isEmpty())
+    {
+        QString firstName = user["fname"].toString();
+        ui->welcomelabel->setText("Welcome, " + firstName + "!");
+    }
 }
 
 void menuwindow::on_balanceButton_clicked()

@@ -81,9 +81,9 @@
       <colorrole role="Button">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
@@ -126,18 +126,18 @@
       <colorrole role="Base">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
       <colorrole role="Window">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
@@ -182,9 +182,9 @@
       <colorrole role="Button">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
@@ -227,18 +227,18 @@
       <colorrole role="Base">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
       <colorrole role="Window">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
@@ -283,9 +283,9 @@
       <colorrole role="Button">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
@@ -328,18 +328,18 @@
       <colorrole role="Base">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
       <colorrole role="Window">
        <brush brushstyle="SolidPattern">
         <color alpha="255">
-         <red>208</red>
-         <green>208</green>
-         <blue>208</blue>
+         <red>37</red>
+         <green>99</green>
+         <blue>235</blue>
         </color>
        </brush>
       </colorrole>
@@ -374,8 +374,7 @@
     </palette>
    </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgb(208, 208, 208);
-color: rgb(0, 0, 0);</string>
+    <string notr="true">background-color: rgb(37, 99, 235);</string>
    </property>
    <property name="text">
     <string>+358123456789</string>
@@ -391,8 +390,7 @@ color: rgb(0, 0, 0);</string>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">color: rgb(0, 0, 0);
-background-color: rgb(208, 208, 208);</string>
+    <string notr="true">background-color: rgb(37, 99, 235);</string>
    </property>
    <property name="text">
     <string>atmhelp@gmail.com</string>
@@ -408,7 +406,7 @@ background-color: rgb(208, 208, 208);</string>
     </rect>
    </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgb(168, 111, 200);</string>
+    <string notr="true">background-color: rgb(37, 99, 235);</string>
    </property>
    <property name="text">
     <string>Chat 24/7                                                                                                                   Online</string>
