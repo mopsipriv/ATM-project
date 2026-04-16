@@ -31,6 +31,9 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
         padding: 14px;
         font-size: 15px;
     }
+    QPushButton#createNewCardButton:hover {
+        background-color: #2563eb;
+    }
     QPushButton#BackCardsInfoWindowButton:hover {
         background-color: #2563eb;
     }
