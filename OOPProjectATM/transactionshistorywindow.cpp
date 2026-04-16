@@ -180,10 +180,21 @@ void transactionsHistoryWindow::on_btnBackTransactionsHistoryWindow_clicked()
 void transactionsHistoryWindow::loadTransactions(){
     int offset = (currentPage - 1) * 10;
     m_allItems = QJsonArray();
-    m_pendingRequests = 2;
-    apiClient->transactionHistory(id_account, offset);
-    apiClient->transactionHistory(id_credit_account, offset);
+    m_pendingRequests = 0;
 
+    if (id_account > 0) {
+        m_pendingRequests++;
+    }
+    if (id_credit_account > 0) {
+        m_pendingRequests++;
+    }
+
+    if (id_account > 0) {
+        apiClient->transactionHistory(id_account, offset);
+    }
+    if (id_credit_account > 0) {
+        apiClient->transactionHistory(id_credit_account, offset);
+    }
 }
 
 void transactionsHistoryWindow::resetTimer(){

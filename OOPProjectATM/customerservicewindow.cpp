@@ -8,6 +8,51 @@ customerServiceWindow::customerServiceWindow(const QString &token, QWidget *pare
 {
     ui->setupUi(this);
 
+    this->setStyleSheet(R"(
+    QWidget#customerServiceWindow {
+        background-color: #0f172a;
+    }
+
+    #customerServiceWindow {
+        background-color: #0f172a;
+    }
+
+    QLabel {
+        color: #f1f5f9;
+        background: transparent;
+        border-radius: 10px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Takaisin-painike */
+    QPushButton#backserviceButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+    QPushButton#backserviceButton:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+        background-color: #1e293b;
+    }
+
+    /* Jos ikkunassa on tekstikenttiä tai muita painikkeita, ne perivät nämä yleiset tyylit */
+    QPushButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: bold;
+    }
+
+    QPushButton:hover {
+        background-color: #2563eb;
+    }
+)");
     apiClient = new ApiClient(this);
 
     //timer
