@@ -72,6 +72,8 @@ transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int a
 
                 row++;
             }
+            ui->btnNextViewTransactionsHistoryWindow->setEnabled(end < sortedItems.size());
+            ui->btnBackViewTransactionsHistory->setEnabled(currentPage > 1);
             ui->tableTransactions->setEditTriggers(QAbstractItemView::NoEditTriggers);
         }
     });
