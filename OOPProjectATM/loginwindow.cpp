@@ -75,7 +75,7 @@ LoginWindow::LoginWindow(QWidget *parent): QWidget(parent), ui(new Ui::LoginWind
     });
 
     // Open the COM port (Change "COM3" to the correct port if necessary)
-    bool isOpen = m_rfidReader->open("COM3");
+    bool isOpen = m_rfidReader->open("COM3") || m_rfidReader->open("COM5");
     if(isOpen) {
         qDebug() << "RFID reader successfully opened on COM3";
     } else {
