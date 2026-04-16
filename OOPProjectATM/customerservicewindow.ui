@@ -456,10 +456,10 @@ background-color: rgb(208, 208, 208);</string>
   <widget class="QPushButton" name="backserviceButton">
    <property name="geometry">
     <rect>
-     <x>20</x>
-     <y>540</y>
+     <x>10</x>
+     <y>530</y>
      <width>90</width>
-     <height>29</height>
+     <height>40</height>
     </rect>
    </property>
    <property name="styleSheet">

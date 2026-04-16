@@ -141,6 +141,10 @@
      <y>540</y>
      <width>131</width>
      <height>41</height>
+     <x>10</x>
+     <y>530</y>
+     <width>90</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="font">

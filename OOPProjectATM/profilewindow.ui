@@ -50,8 +50,8 @@
   <widget class="QPushButton" name="changeYourInfoButton">
    <property name="geometry">
     <rect>
-     <x>20</x>
-     <y>510</y>
+     <x>600</x>
+     <y>520</y>
      <width>261</width>
      <height>51</height>
     </rect>
@@ -108,10 +108,10 @@
   <widget class="QPushButton" name="profileWindowBackButton">
    <property name="geometry">
     <rect>
-     <x>780</x>
-     <y>20</y>
-     <width>71</width>
-     <height>41</height>
+     <x>10</x>
+     <y>530</y>
+     <width>90</width>
+     <height>40</height>
     </rect>
    </property>
    <property name="font">
