@@ -81,7 +81,7 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &menuwindow::handleTimer);
 
     clockTimer = new QTimer(this);

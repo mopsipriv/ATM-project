@@ -13,13 +13,14 @@ const logs = {
 
   getLogs: function(id_account, offset, callback) {
     const sql = `
-      SELECT id_transaction, id_account, operation_type, amount, transaction_time
-      FROM transactions
-      WHERE id_account = ?
-      ORDER BY transaction_time DESC
-      LIMIT 10 OFFSET ?
-    `;
-    return db.query(sql, [id_account,offset], callback);
+      SELECT t.id_transaction, t.id_account, t.operation_type, t.amount, 
+      t.transaction_time, a.account_type
+      FROM transactions t
+      JOIN accounts a ON t.id_account = a.id_account
+      WHERE t.id_account = ?
+      ORDER BY t.transaction_time DESC
+      `;
+    return db.query(sql, [id_account], callback);
   }
 };
  

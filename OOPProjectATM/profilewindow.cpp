@@ -13,7 +13,7 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
 
     pQtimer = new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &profileWindow::handleTimer);
     connect(ui->changeYourInfoButton, &QPushButton::clicked, this, &profileWindow::resetTimer);
     connect(ui->fNameLabel, &QLineEdit::textChanged, this, &profileWindow::resetTimer);

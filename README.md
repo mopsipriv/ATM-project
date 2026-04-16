@@ -1,70 +1,169 @@
-# Pankkiautomaatti sovellusprojekti :bank:
+# ATM Software Project
 
-Ryhmä: SPO-01  
-Tekijät, Andrei Tsiptsou, Paulus Määttä, Christopher Mikhaltsevitch, Topi Kuha
+**Group:** SPO-01  
+**Contributors:** Andrei Tsiptsou, Paulus Määttä, Christopher Mikhaltsevitch, Topi Kuha  
+**Course:** TVT25 / OAMK 2026
 
-## Yleiskatsaus 
+---
 
-Tämä projekti on pankkiautomaatti järjestelmä joka on tehty TVT25/OAMK sovellusprojektina osana opintoja ensimmäisellä vuodella.
+## Overview
 
-## Sisältöluettelo :pencil: 
+A fully functional ATM prototype. The Qt C++ desktop application communicates with a Node.js/Express REST API, which handles all database operations via MySQL. The system supports user registration, physical RFID card scanning, PIN authentication, debit/credit account management, deposits, withdrawals, and transaction history.
 
-- [Yleiskatsaus](#yleiskatsaus)
-- [Käyttöönotto](#käyttöönotto)
-- [Backend](#backend)
-- [Endpointit](#endpointit)
-- [ER-kaavio](#er-kaavio)
+---
 
-## Käyttöönotto
+## Features
 
-asenna kaikki tarvittava jne (-work in progress-)
+- **Login** — card number + PIN authentication, JWT token issued on success
+- **PIN timeout** — 10 second timer on login screen, returns to start if no input
+- **Inactivity timeout** — 30 second timer on all other screens, auto-logout to main screen
+- **Card locking** — card is locked after 3 failed PIN attempts, lock saved to database
+- **Registration** — create a user account and link a physical RFID card
+- **Dual card support** — one card linked to both a Debit and Credit account
+- **Deposit** — add funds to debit or credit account
+- **Withdrawal** — 20, 40, 50, 100€ or custom amount (20€ and 50€ bills only), confirmed with PIN
+- **Transaction history** — paginated list, 10 transactions per page, forward/back navigation
+- **Balance view** — separate display for debit balance, credit balance and credit limit
+- **Profile** — view and edit personal information and password
+- **RFID card scanning** — physical card reader support via serial port (COM3)
+- **Full CRUD** — all database tables have complete Create/Read/Update/Delete API endpoints
+- **Swagger docs** — interactive API documentation at `/api-docs`
 
-## Backend  
+---
 
-API:ssa on käytössä seuraavat sovellukset, Docker, Swagger, Mysql, node.js ja express.js
+## Tech Stack
 
-Sovelluksen käynnistyttyä, käyttäjä kirjautuu sisään ja hänelle luodaan istunnon ajaksi token. Sisäänkirjautuneena käyttäjä voi nostaa ja tallettaa rahaa, sekä katsoa hänen lokeja kaikesta mitä hän on tehnyt istunnollaan. Uloskurjauduttua käyttäjän tokenin tiedot poistetaan ja uudelleenkirjauduttua käyttäjälle luodaan uusi token. Vain tilin käyttäjä voi katsoa hänen lokejaan.
+| Layer | Technology |
+|---|---|
+| Frontend | Qt , C++, QSerialPort |
+| Backend | Node.js, Express.js |
+| Auth | JWT (jsonwebtoken), bcryptjs |
+| Database | MySQL 8.0 |
+| Container | Docker, Docker Compose |
+| API Docs | Swagger (OpenAPI 3.0) |
+
+---
+
+## Requirements
+
+- **Qt** 6.19.0.0 with Qt Network and Qt SerialPort modules
+- **Node.js** v18+
+- **Docker** with Docker Compose
+- **RFID reader** (MOD-RFID125) connected on COM3
+
+---
+
+## Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/tvt25spo-bank/group_1.git
+cd group_1
+```
+
+### 2. Start the database
+
+Run Docker with administrator permissions:
+
+```bash
+docker-compose up -d
+```
+
+This starts MySQL 8.0 and automatically initializes the schema from `database/init.sql`.
+
+### 3. Configure environment
+
+Create a `.env` file in the `backend/` folder:
 
 ```
-├───backend
-│app.js
-│db.js
-│package-lock.json
-│package.json
-│
-│───docs
-│   │openapi.js
-│
-│───middleware
-│   │auth.js
-│
-│───models
-│    │accounts_model.js
-│    │cardModel.js
-│    │logsModel.js
-│    │transaction_model.js
-│
-├───public
-│    │index.html
-│
-└───stylesheets
-│    │style.css
-│
-└───routes
-     │ accounts.js
-     │ cards.js
-     │ index.js
-     │ login.js
-     │ logs.js
-     │ transactions.js
-     │ users.js
+MY_SECRET= example_toke
+DB_HOST=localhost
+DB_USER=user
+DB_PASSWORD=user123
+DB_NAME=bank_project
 ```
 
-## Endpointit
+### 4. Start the backend
 
+```bash
+cd backend
+npm install
+npm start
+```
 
+- API: `http://localhost:3000`
+- Swagger docs: `http://localhost:3000/api-docs`
 
-## ER-kaavio :chart_with_upwards_trend:  
+### 5. Open the frontend in Qt Creator
 
-![ER-kaavio](https://github.com/user-attachments/assets/2b12d48b-b686-455b-bf08-4cd2f6005b87)
+Open Qt Creator → **Open Project** → select the `OOPProjectATM` folder → build and run.
 
+> The backend must be running before launching the frontend.
+
+---
+
+## Project Structure
+
+```
+group_1/
+├── OOPProjectATM/                    # Qt C++ frontend
+│   ├── apiclient.cpp/h               # HTTP communication with REST API
+│   ├── rfidreader.cpp/h              # RFID card reader via serial port
+│   ├── mainwindow                    # Start screen (Login / Register buttons)
+│   ├── loginwindow                   # Card number + PIN login
+│   ├── registerwindow                # New user registration form
+│   ├── createnewcardwindow           # Card creation (Debit / Credit / Both)
+│   ├── menuwindow                    # Main menu after login
+│   ├── cardsinformationwindow        # Card and balance details
+│   ├── newoperationwindow            # Choose account type for operation
+│   ├── newdepositwindow              # Deposit funds
+│   ├── newwithdrawwindow             # Withdraw funds with PIN confirmation
+│   ├── transactionshistorywindow     # Paginated transaction history
+│   ├── operationconfirmationwindow   # Success screen after transaction
+│   ├── profilewindow                 # View and edit user info
+│   └── customerservicewindow         # Customer service info screen
+│
+├── backend/                                                                                                  
+│   ├── app.js                        # Express app, route registration
+│   ├── db.js                         # MySQL connection pool
+│   ├── routes/
+│   │   ├── login.js                  # POST /login
+│   │   ├── users.js                  # CRUD /users
+│   │   ├── cards.js                  # CRUD /cards
+│   │   ├── accounts.js               # CRUD /accounts
+│   │   ├── transactions.js           # Deposit / Withdraw
+│   │   └── logs.js                   # Transaction history
+│   ├── models/                       # Database query logic
+│   ├── middleware/auth.js            # JWT verification middleware
+│   └── docs/openapi.js               # Swagger API definition
+│ 
+│── database/
+     └── init.sql             # Database schema
+```
+
+---
+
+## API Endpoints
+
+Full interactive documentation: **`http://localhost:3000/api-docs`**
+
+---
+
+## Database Schema
+
+Five tables: `users`, `cards`, `accounts`, `card_accounts`, `transactions`.
+
+![ER-kaavio](https://raw.githubusercontent.com/tvt25spo-bank/group_1/frontend/documents/ER-kaavio.png)
+
+---
+
+## UML Diagram
+
+![UML]()
+
+---
+
+## License
+
+Created for educational purposes as part of OAMK TVT25 studies, 2026.

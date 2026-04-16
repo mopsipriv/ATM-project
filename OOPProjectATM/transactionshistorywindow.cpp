@@ -7,6 +7,8 @@
 #include <QDebug>
 #include <QDateTime>
 #include <QEvent>
+#include <vector>
+#include <algorithm>
 
 
 transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int accountId, int creditAccountId, QWidget *parent)
@@ -25,7 +27,7 @@ transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int a
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &transactionsHistoryWindow::handleTimer);
 
     connect(ui->btnNextViewTransactionsHistoryWindow, &QPushButton::clicked, this, &transactionsHistoryWindow::resetTimer);
@@ -39,21 +41,40 @@ transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int a
             m_allItems.append(val);
         }
         m_pendingRequests--;
+
         if(m_pendingRequests == 0){
-            ui->tableTransactions->setRowCount(0);
-            int row = 0;
+            std::vector<QJsonObject> sortedItems;
             for(const QJsonValue &val : m_allItems){
-                QJsonObject obj = val.toObject();
+                sortedItems.push_back(val.toObject());
+            }
+            std::sort(sortedItems.begin(), sortedItems.end(), [](const QJsonObject &a, const QJsonObject &b) {
+                return QDateTime::fromString(a["transaction_time"].toString(), Qt::ISODate) >
+                       QDateTime::fromString(b["transaction_time"].toString(), Qt::ISODate);
+            });
+
+            ui->tableTransactions->setRowCount(0);
+
+            int start = (currentPage - 1) * 10;
+            int end = start + 10;
+            int row = 0;
+            for(int i = start; i < end && i < sortedItems.size(); ++i) {
+                const QJsonObject &obj = sortedItems[i];
                 ui->tableTransactions->insertRow(row);
                 QDateTime utcTime = QDateTime::fromString(obj["transaction_time"].toString(), Qt::ISODate);
                 utcTime.setTimeSpec(Qt::UTC);
                 QString localTime = utcTime.addSecs(6 * 3600).toString("yyyy-MM-dd hh:mm:ss");
+
                 ui->tableTransactions->setItem(row, 0, new QTableWidgetItem(localTime));
                 ui->tableTransactions->setItem(row, 1, new QTableWidgetItem(QString::number(obj["id_transaction"].toInt())));
                 ui->tableTransactions->setItem(row, 2, new QTableWidgetItem(obj["operation_type"].toString()));
                 ui->tableTransactions->setItem(row, 3, new QTableWidgetItem(QString::number(obj["amount"].toString().toDouble(), 'f', 2) + " €"));
+                ui->tableTransactions->setItem(row, 4, new QTableWidgetItem(obj["account_type"].toString()));
+
                 row++;
             }
+            ui->btnNextViewTransactionsHistoryWindow->setEnabled(end < sortedItems.size());
+            ui->btnBackViewTransactionsHistory->setEnabled(currentPage > 1);
+            ui->tableTransactions->setEditTriggers(QAbstractItemView::NoEditTriggers);
         }
     });
     loadTransactions();
@@ -93,10 +114,8 @@ void transactionsHistoryWindow::on_btnBackTransactionsHistoryWindow_clicked()
 
     if (!payloadObj.isEmpty())
     {
-        // Note: Since this is id_card, we convert it to string as expected by loadAccountInfo
-        QString id_card_str = QString::number(payloadObj["id_card"].toInt());
 
-        // 4. Load the data using id_card
+        QString id_card_str = QString::number(payloadObj["id_card"].toInt());
         menuWin->loadAccountInfo(id_card_str);
     }
     menuWin->show();

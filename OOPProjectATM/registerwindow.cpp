@@ -15,13 +15,12 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
-    pQtimer->setInterval(5000);
+    pQtimer->setInterval(30000);
     connect(pQtimer, &QTimer::timeout, this, &registerWindow::handleTimer);
 
     this->installEventFilter(this);
     resetTimer();
 
-    connect(ui->btnSubmitRegister, &QPushButton::clicked, this, &registerWindow::resetTimer);
     connect(ui->inputFirstName, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
     connect(ui->inputLastName, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
     connect(ui->inputEmail, &QLineEdit::textChanged, this, &registerWindow::resetTimer);
@@ -37,7 +36,7 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
         pQtimer->stop();
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
-        this->hide();
+        this->deleteLater();
     });
 
     // Connect API responses
@@ -66,6 +65,7 @@ registerWindow::registerWindow(QWidget *parent): QWidget(parent), ui(new Ui::reg
 
 void registerWindow::onSubmitRegisterClicked()
 {
+    pQtimer->stop();
     QString firstName = ui->inputFirstName->text();
     QString lastName = ui->inputLastName->text();
     QString email = ui->inputEmail->text();
@@ -95,7 +95,7 @@ void registerWindow::handleTimer(){
     pQtimer->stop();
     MainWindow *mainWin = new MainWindow();
     mainWin->show();
-    this->hide();
+    this->deleteLater();
 }
 
 bool registerWindow::eventFilter(QObject *obj, QEvent *event){
