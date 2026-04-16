@@ -2,7 +2,6 @@
 #include "ui_createnewcardwindow.h"
 #include "loginwindow.h"
 #include "mainwindow.h"
-#include "menuwindow.h"
 #include <QEvent>
 #include <QDebug>
 
@@ -110,31 +109,16 @@ void createNewCardWindow::resetTimer(){
 }
 
 void createNewCardWindow::handleTimer(){
-    pQtimer->stop();
-    if (m_isFromRegister) {
-        apiClient->deleteUser(QString::number(m_userId));
+        pQtimer->stop();
         m_rfidReader->close();
+
+        if (m_isFromRegister) {
+            apiClient->deleteUser(QString::number(m_userId));
+        }
+
         MainWindow *mainWin = new MainWindow();
         mainWin->show();
         this->close();
-        return;
-    }
-
-    m_rfidReader->close();
-
-    menuwindow *menuWin = new menuwindow(m_token);
-
-    QJsonObject payloadObj;
-    apiClient->decodeJwtToken(m_token, payloadObj);
-
-    if (!payloadObj.isEmpty())
-    {
-        QString id_card_str = QString::number(payloadObj["id_card"].toInt());
-        menuWin->loadAccountInfo(id_card_str);
-    }
-
-    menuWin->show();
-    this->close();
 }
 
 bool createNewCardWindow::eventFilter(QObject *obj, QEvent *event){

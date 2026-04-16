@@ -12,7 +12,7 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWin
     {
         LoginWindow *loginWin = new LoginWindow();
         loginWin->show();
-        this->hide(); // hide welcome screen
+        this->hide();
     });
 
     connect(ui->btnRegister, &QPushButton::clicked, this, [this]()
