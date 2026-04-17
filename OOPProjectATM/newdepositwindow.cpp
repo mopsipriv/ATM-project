@@ -75,6 +75,17 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
         padding: 8px 16px;
         font-size: 13px;
     }
+    QPushButton#btnConfirmDeposit {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+    QPushButton#btnConfirmDeposit:hover {
+        background-color: #2563eb;
+    }
 )");
 
 
