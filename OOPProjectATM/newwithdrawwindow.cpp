@@ -105,6 +105,13 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
         background-color: #2563eb;
     }
 
+    QPushButton#continueButton:disabled,
+    QPushButton#confirmpinButton:disabled,
+    QPushButton#confirmSumButton:disabled {
+        background-color: #475569;
+        color: #94a3b8;
+    }
+
     QPushButton#cancelButton,
     QPushButton#cancelpinButton,
     QPushButton#cancelOtrBtn,
@@ -126,6 +133,7 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
 )");
     ui->frame->hide();
     ui->frame_2->hide();
+    ui->continueButton->setEnabled(false);
     ui->sumLabel->setText(QString::number(0));
     apiClient = new ApiClient(this);
 
@@ -177,40 +185,49 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
     }
 
 
-    connect(apiClient, &ApiClient::loginSuccess, this, [this](const QString result){
+    connect(apiClient, &ApiClient::loginSuccess, this, [this](const QString result)
+    {
 
-        if(!result.isEmpty()){
+        if(!result.isEmpty())
+        {
             qDebug() << "login succesfull";
             apiClient->setToken(m_token);
             //int testi = m_idAccount.toInt();
             apiClient->withdrawTransaction(m_idAccount, withDrawSum);
-            //QNetworkReply *reply;
-
-           // if(reply->error() == QNetworkReply::NoError(){
-
-        }
-
-        else{
-            qDebug() << "login failed";
-            ui->sumLabel->setText("WRONG PIN!");
         }
     });
 
-    connect(apiClient, &ApiClient::withdrawSuccesful, this, [this](const QString result){
-
-
-            qDebug() << "withdraw succesfull";
-        pQtimer->stop();
-            // if(reply->error() == QNetworkReply::NoError(){
-            operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Withdrawal", QString::number(withDrawSum));
-            confirmWin->show();
+    connect(apiClient, &ApiClient::loginFailed, this, [this](const QString errorMsg)
+    {
+        qDebug() << "login failed: " << errorMsg;
+        ui->errorLabel->setText(errorMsg);
+        
+        if (errorMsg.contains("locked", Qt::CaseInsensitive))
+        {
+            pQtimer->stop();
+            MainWindow *mainWin = new MainWindow();
+            mainWin->show();
             this->deleteLater();
-
+        }
+        else
+        {
+            ui->pinEdit->clear();
+        }
     });
 
-    connect(apiClient, &ApiClient::withdrawFailed, this, [this](const QString errorMsg){
+    connect(apiClient, &ApiClient::withdrawSuccesful, this, [this](const QString result)
+    {
+        qDebug() << "withdraw succesfull";
+        pQtimer->stop();
+        operationConfirmationWindow *confirmWin = new operationConfirmationWindow(m_token, "Withdrawal", QString::number(withDrawSum));
+        confirmWin->show();
+        this->deleteLater();
+    });
+
+    connect(apiClient, &ApiClient::withdrawFailed, this, [this](const QString errorMsg)
+    {
         qDebug() << "withdraw failed";
-        ui->sumLabel->setText("Withdraw failed");
+        ui->errorLabel->setText("Withdraw failed");
     });
 }
 
@@ -229,6 +246,7 @@ void newWithdrawWindow::setWithdrawSum(int sum)
 void newWithdrawWindow::on_twentyButton_clicked()
 {
     ui->frame_2->hide();
+    ui->continueButton->setEnabled(true);
     withDrawSum = 20;
     ui->sumLabel->setText(QString::number(withDrawSum));
 
@@ -238,6 +256,7 @@ void newWithdrawWindow::on_twentyButton_clicked()
 void newWithdrawWindow::on_fortyButton_clicked()
 {
     ui->frame_2->hide();
+    ui->continueButton->setEnabled(true);
     withDrawSum = 40;
     ui->sumLabel->setText(QString::number(withDrawSum));
 }
@@ -246,6 +265,7 @@ void newWithdrawWindow::on_fortyButton_clicked()
 void newWithdrawWindow::on_fiftyButton_clicked()
 {
     ui->frame_2->hide();
+    ui->continueButton->setEnabled(true);
     withDrawSum = 50;
     ui->sumLabel->setText(QString::number(withDrawSum));
 }
@@ -254,6 +274,7 @@ void newWithdrawWindow::on_fiftyButton_clicked()
 void newWithdrawWindow::on_hundredButton_clicked()
 {
     ui->frame_2->hide();
+    ui->continueButton->setEnabled(true);
     withDrawSum = 100;
     ui->sumLabel->setText(QString::number(withDrawSum));
 }
@@ -277,25 +298,20 @@ void newWithdrawWindow::on_cancelButton_clicked()
 
 void newWithdrawWindow::on_continueButton_clicked()
 {
-    if(state == 1){
-    pQtimer->stop();
-    ui->frame->show();
-    ui->sumEdit->setEnabled(false);
-    ui->clearButton->setEnabled(false);
-    ui->anotherButton->setEnabled(false);
-    ui->twentyButton->setEnabled(false);
-    ui->fortyButton->setEnabled(false);
-    ui->fiftyButton->setEnabled(false);
-    ui->hundredButton->setEnabled(false);
-    ui->cancelOtrBtn->setEnabled(false);
+    if(state == 1)
+    {
+        pQtimer->stop();
+        ui->frame->show();
+        ui->sumEdit->setEnabled(false);
+        ui->clearButton->setEnabled(false);
+        ui->anotherButton->setEnabled(false);
+        ui->twentyButton->setEnabled(false);
+        ui->fortyButton->setEnabled(false);
+        ui->fiftyButton->setEnabled(false);
+        ui->hundredButton->setEnabled(false);
+        ui->cancelOtrBtn->setEnabled(false);
     }
-
 }
-/*
-void newWithdrawWindow::setAccType(QString type) {
-    accType = type;
-}*/
-
 
 void newWithdrawWindow::on_clearButton_clicked()
 {
@@ -304,7 +320,7 @@ void newWithdrawWindow::on_clearButton_clicked()
     ui->frame->hide();
     ui->sumLabel->setText(QString::number(withDrawSum));
     ui->sumEdit->setText(QString::number(withDrawSum));
-
+    ui->continueButton->setEnabled(false);
 }
 
 
@@ -312,12 +328,15 @@ void newWithdrawWindow::on_confirmSumButton_clicked()
 {
     withDrawSum = ui->sumEdit->text().toInt();
     state = 1;
-    if(withDrawSum % 10 == 0){
-
+    if(withDrawSum % 10 == 0)
+    {
+        ui->frame_2->hide();
         ui->sumLabel->setText(QString::number(withDrawSum));
         //ui->frame->show();
+        ui->continueButton->setEnabled(true);
     }
-    else{
+    else
+    {
         ui->sumLabel->setText("Incorrect amount!");
         ui->sumEdit->clear();
     }
