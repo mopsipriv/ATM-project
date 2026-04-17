@@ -22,6 +22,9 @@ private:
     QString m_token;
     QString m_operationType;
     QString m_amount;
+    QTimer *m_countdownTimer;
+    int m_secondsLeft;
+
 
 private slots:
     void handleTimer();
