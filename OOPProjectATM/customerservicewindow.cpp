@@ -9,46 +9,52 @@ customerServiceWindow::customerServiceWindow(const QString &token, QWidget *pare
     ui->setupUi(this);
 
     this->setStyleSheet(R"(
-    QWidget#customerServiceWindow {
+    QWidget {
         background-color: #0f172a;
     }
-
-    #customerServiceWindow {
-        background-color: #0f172a;
-    }
-
     QLabel {
         color: #f1f5f9;
         background: transparent;
-        border-radius: 10px;
-        font-family: 'Segoe UI', sans-serif;
+        font-size: 14px;
     }
-
+    QFrame#phoneFrame, QFrame#emailFrame, QFrame#chatFrame {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+    }
+    QLabel#phoneLabel, QLabel#emailLabel, QLabel#chatLabel {
+        color: #64748b;
+        font-size: 11px;
+    }
+    QLabel#numberLabel, QLabel#addressLabel, QLabel#chat247Label {
+        color: #f1f5f9;
+        font-size: 16px;
+    }
+    QLabel#onlineLabel {
+        color: #22c55e;
+        font-size: 14px;
+    }
+    QLabel#needhelpLabel {
+        color: #64748b;
+        font-size: 11px;
+    }
+    QLabel#customerLabel {
+        color: #f1f5f9;
+        font-size: 22px;
+        font-weight: 500;
+    }
     QPushButton#backserviceButton {
         background-color: transparent;
         color: #94a3b8;
         border: 1px solid #334155;
         border-radius: 8px;
         padding: 10px;
+        font-size: 13px;
     }
-
     QPushButton#backserviceButton:hover {
         border-color: #94a3b8;
         color: #f1f5f9;
         background-color: #1e293b;
-    }
-
-    QPushButton {
-        background-color: #3b82f6;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 12px;
-        font-weight: bold;
-    }
-
-    QPushButton:hover {
-        background-color: #2563eb;
     }
 )");
     apiClient = new ApiClient(this);
