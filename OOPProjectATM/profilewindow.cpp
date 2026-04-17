@@ -66,9 +66,14 @@ profileWindow::profileWindow(const QString &token, QWidget *parent) : QWidget(pa
     QPushButton#profileWindowBackButton:hover {
         border-color: #94a3b8;
         color: #f1f5f9;
-        background-color: #1e293b;
     }
 )");
+
+    /*
+     *     QPushButton#profileWindowBackButton:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+        background-color: #1e293b;*/
 
     apiClient = new ApiClient(this);
     apiClient->setToken(m_token);

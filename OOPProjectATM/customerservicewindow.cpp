@@ -35,7 +35,6 @@ customerServiceWindow::customerServiceWindow(const QString &token, QWidget *pare
     QPushButton#backserviceButton:hover {
         border-color: #94a3b8;
         color: #f1f5f9;
-        background-color: #1e293b;
     }
 
     QPushButton {
@@ -51,6 +50,12 @@ customerServiceWindow::customerServiceWindow(const QString &token, QWidget *pare
         background-color: #2563eb;
     }
 )");
+    /*
+     *     QPushButton#backserviceButton:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+        background-color: #1e293b;*/
+
     apiClient = new ApiClient(this);
 
     //timer
