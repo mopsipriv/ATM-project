@@ -58,6 +58,8 @@ MainWindow::MainWindow(QWidget *parent): QMainWindow(parent), ui(new Ui::MainWin
         registerWin->show();
         this->hide();
     });
+
+
 }
 
 MainWindow::~MainWindow()
