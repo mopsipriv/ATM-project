@@ -34,8 +34,18 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
     QPushButton#createNewCardButton:hover {
         background-color: #2563eb;
     }
+
+    QPushButton#BackCardsInfoWindowButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px;
+    }
     QPushButton#BackCardsInfoWindowButton:hover {
-        background-color: #2563eb;
+        border-color: #94a3b8;
+        color: #f1f5f9;
+        background-color: #1e293b;
     }
 
 )");
@@ -105,17 +115,17 @@ void cardsInformationWindow::handleAccountInfoReceived(const QJsonArray &info)
         {
             ui->accountTypeLabel1->setText("Debit");
             ui->cardIdLabel1->setText("Card: " + cardNumber);
-            ui->currencyAmountLabel1->setText(balance + " $");
+            ui->currencyAmountLabel1->setText(balance + " €");
         }
         else if (type.toLower() == "credit")
         {
             ui->accountTypeLabel2->setText("Credit");
             ui->cardIdLabel2->setText("Card: " + cardNumber);
-            ui->currencyAMountLabel2->setText(balance + " $");
+            ui->currencyAMountLabel2->setText(balance + " €");
 
             ui->creditLimitLabel->setText("Credit limit");
             ui->cardIdLabel3->setText("Card: " + cardNumber);
-            ui->currencyAmountLabel3->setText(creditLimit + " $");
+            ui->currencyAmountLabel3->setText(creditLimit + " €");
         }
     }
 }

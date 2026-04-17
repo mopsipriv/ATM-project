@@ -127,9 +127,8 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
     QPushButton#clearButton:hover,
     QPushButton#cancelpinButton:hover,
     QPushButton#cancelOtrBtn:hover {
-        background-color: #450a0a;
-        color: #f87171;
-        border-color: #7f1d1d;
+        border-color: #94a3b8;
+        color: #f1f5f9;
     }
 )");
     ui->frame->hide();

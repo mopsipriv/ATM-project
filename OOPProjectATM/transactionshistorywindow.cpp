@@ -77,6 +77,10 @@ transactionsHistoryWindow::transactionsHistoryWindow(const QString &token, int a
         padding: 8px 16px;
         font-size: 13px;
     }
+    QPushButton#btnBackTransactionsHistoryWindow:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+    }
 )");
 
     //timer
