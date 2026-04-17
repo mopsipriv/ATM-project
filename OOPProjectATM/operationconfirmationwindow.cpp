@@ -22,24 +22,24 @@ operationConfirmationWindow::operationConfirmationWindow(const QString &token, c
 
     this->setStyleSheet(R"(
         QWidget { background-color: #0f172a; }
-QLabel#checkLabel {
-    color: #f1f5f9;
-    font-size: 22px;
-    font-weight: 500;
-}
-QLabel#infoLabel {
-    color: #94a3b8;
-    font-size: 16px;
-}
-QLabel#countdownLabel {
-    color: #475569;
-    font-size: 13px;
-}
-QLabel#iconLabel {
-    color: #22c55e;
-    font-size: 48px;
-}
-        QProgressBar {
+        QLabel#checkLabel {
+            color: #f1f5f9;
+            font-size: 22px;
+            font-weight: 500;
+        }
+        QLabel#infoLabel {
+            color: #94a3b8;
+            font-size: 16px;
+        }
+        QLabel#countdownLabel {
+            color: #475569;
+            font-size: 13px;
+        }
+        QLabel#iconLabel {
+            color: #22c55e;
+            font-size: 48px;
+        }
+            QProgressBar {
             background-color: #1e293b;
             border: none;
             border-radius: 4px;
