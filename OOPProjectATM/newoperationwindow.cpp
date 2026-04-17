@@ -24,15 +24,8 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
     QLabel {
         color: #f1f5f9;
     }
-<<<<<<< HEAD
-    QPushButton#backBtn1:hover {
-        border-color: #94a3b8;
-        color: #f1f5f9;
-    }
- QPushButton#chooseDebitBtn, QPushButton#chooseCreditBtn, QPushButton#DepositBtn, QPushButton#WithdrawBtn {
-=======
 
-QPushButton#WithdrawBtn {
+    QPushButton#chooseDebitBtn, QPushButton#chooseCreditBtn, QPushButton#DepositBtn, QPushButton#WithdrawBtn {
         background-color: #3b82f6;
         color: white;
         border: none;
@@ -40,85 +33,22 @@ QPushButton#WithdrawBtn {
         padding: 14px;
         font-size: 15px;
     }
-QPushButton#WithdrawBtn:hover {
-        background-color: #2563eb;
-    }
-QPushButton#DepositBtn {
-        background-color: #3b82f6;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 14px;
-        font-size: 15px;
-    }
-QPushButton#DepositBtn:hover {
-        background-color: #2563eb;
-    }
-    QPushButton#backBtn1 {
-        background-color: transparent;
-        color: #94a3b8;
-        border: 1px solid #334155;
-        border-radius: 8px;
-        padding: 10px;
-    }
-    QPushButton#backBtn1:hover {
-        border-color: #94a3b8;
-        color: #f1f5f9;
-        background-color: #1e293b;
-    }
 
-
-QPushButton#chooseCreditBtn {
->>>>>>> 32f3d20a7ef6dfdeeaca0792e8ea80a1c0fce427
-        background-color: #3b82f6;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 14px;
-        font-size: 15px;
-    }
-<<<<<<< HEAD
- QPushButton#chooseDebitBtn:hover, QPushButton#chooseCreditBtn:hover, QPushButton#DepositBtn:hover, QPushButton#WithdrawBtn:hover {
+    QPushButton#chooseDebitBtn:hover, QPushButton#chooseCreditBtn:hover, QPushButton#DepositBtn:hover, QPushButton#WithdrawBtn:hover {
         background-color: #2563eb;
     }
 
-    QPushButton#backBtn:hover {
-        border-color: #94a3b8;
-        color: #f1f5f9;
-    }
     QPushButton#backBtn, QPushButton#backBtn1{
         background-color: transparent;
         color: #94a3b8;
         border: 1px solid #334155;
         border-radius: 8px;
         padding: 10px;
-=======
-QPushButton#chooseCreditBtn:hover {
-        background-color: #2563eb;
->>>>>>> 32f3d20a7ef6dfdeeaca0792e8ea80a1c0fce427
     }
-QPushButton#chooseDebitBtn {
-        background-color: #3b82f6;
-        color: white;
-        border: none;
-        border-radius: 8px;
-        padding: 14px;
-        font-size: 15px;
-    }
-QPushButton#chooseDebitBtn:hover {
-        background-color: #2563eb;
-    }
-    QPushButton#backBtn {
-        background-color: transparent;
-        color: #94a3b8;
-        border: 1px solid #334155;
-        border-radius: 8px;
-        padding: 10px;
-    }
-    QPushButton#backBtn:hover {
+
+    QPushButton#backBtn:hover, QPushButton#backBtn1:hover{
         border-color: #94a3b8;
         color: #f1f5f9;
-        background-color: #1e293b;
     }
 )");
 
