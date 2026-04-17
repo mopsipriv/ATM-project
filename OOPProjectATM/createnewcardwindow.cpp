@@ -16,6 +16,71 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
 
     m_rfidReader = new RfidReader(this);
 
+    //style
+    this->setStyleSheet(R"(
+    QWidget {
+        background-color: #0f172a;
+    }
+    QLabel {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+    QLabel#label {
+        color: #f1f5f9;
+        font-size: 32px;
+        font-weight: 500;
+    }
+    QLabel#createNewCardWindowLabel {
+        color: #ef4444;
+        font-size: 13px;
+    }
+    QLineEdit {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 14px;
+    }
+    QLineEdit:focus {
+        border-color: #3b82f6;
+    }
+    QPushButton#confirmCardButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 14px;
+        font-size: 15px;
+    }
+    QPushButton#confirmCardButton:hover {
+        background-color: #2563eb;
+    }
+    QPushButton#createNewCardCancelCardCreationButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+    QPushButton#createNewCardCancelCardCreationButton:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+    }
+    QComboBox {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 14px;
+    }
+    QComboBox::drop-down {
+        border: none;
+    }
+)");
+
     //timer
     pQtimer=new QTimer(this);
     pQtimer->setSingleShot(true);
