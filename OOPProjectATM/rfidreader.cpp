@@ -25,6 +25,10 @@ bool RfidReader::open(const QString &portName)
         return false;
     }
 
+    // Flush any OS-level buffered data from old scans before the port was opened
+    m_serial->clear();
+    m_buffer.clear();
+
     // Set continuous scanning, one report per tag (mc00)
     m_serial->write("mc00\r\n");
     return true;
