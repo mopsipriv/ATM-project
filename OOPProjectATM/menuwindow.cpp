@@ -35,54 +35,71 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     QDialog {
         background-color: #0f172a;
     }
-
+    QWidget {
+        background-color: #0f172a;
+    }
     QLabel {
         color: #f1f5f9;
         background: transparent;
-        font-family: 'Segoe UI', sans-serif;
+        font-size: 13px;
     }
-
     QPushButton#historyButton,
     QPushButton#operationButton,
     QPushButton#balanceButton,
     QPushButton#customerButton,
     QPushButton#profileButton {
-        background-color: #3b82f6;
-        color: white;
-        border: none;
+        background-color: transparent;
+        color: #f1f5f9;
+        border: 1px solid #334155;
         border-radius: 8px;
         padding: 12px;
         font-size: 14px;
-        font-weight: bold;
+        font-weight: 500;
     }
-
     QPushButton#historyButton:hover,
     QPushButton#operationButton:hover,
     QPushButton#balanceButton:hover,
     QPushButton#customerButton:hover,
     QPushButton#profileButton:hover {
-        background-color: #2563eb;
+        background-color: #1e293b;
+        border-color: #94a3b8;
     }
-
+    QPushButton#operationButton {
+        background-color: #3b82f6;
+        border: none;
+    }
+    QPushButton#operationButton:hover {
+        background-color: #2563eb;
+        border: none;
+    }
     QPushButton#exitButton {
-        background-color: #450a0a;
-        color: #f87171;
-        border: 1px solid #7f1d1d;
+        background-color: transparent;
+        color: #ef4444;
+        border: 1px solid #334155;
         border-radius: 8px;
         padding: 10px;
+        font-size: 13px;
     }
-
     QPushButton#exitButton:hover {
-        background-color: #7f1d1d;
-        color: white;
+        border-color: #ef4444;
     }
-
-    /* Viivat */
     QFrame[frameShape="4"], QFrame[frameShape="5"] {
         color: #1e293b;
         background-color: #1e293b;
     }
-
+    QPushButton#balanceButton {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 13px;
+        text-align: left;
+    }
+    QPushButton#balanceButton:hover {
+        background-color: #273548;
+        border-color: #94a3b8;
+    }
 )");
 
     //timer
