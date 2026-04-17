@@ -20,6 +20,17 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     apiClient->setToken(m_token);
     ui->setupUi(this);
 
+    ui->debitbalancelabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->debitcardlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->debitlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+    ui->line_5->setAttribute(Qt::WA_TransparentForMouseEvents);
+
+    ui->creditbalancelabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->creditcardlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->creditlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+    ui->creditlimitlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
+
     this->setStyleSheet(R"(
     QDialog {
         background-color: #0f172a;
@@ -71,9 +82,8 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         color: #1e293b;
         background-color: #1e293b;
     }
+
 )");
-
-
 
     //timer
     pQtimer=new QTimer(this);
@@ -155,14 +165,14 @@ void menuwindow::handleAccountInfoReceived(const QJsonArray &info)
         // Convert type cleanly to lowercase to compare
         if (type.toLower() == "debit")
         {
-            ui->debitbalancelabel->setText("Debit: " + balance + " $");
+            ui->debitbalancelabel->setText("Debit: " + balance + " €");
             ui->debitcardlabel->setText("Card: " + cardNumber);
             m_id_account = id_account; // tallennetaan myöhempää käyttöä varten
         }
         else if (type.toLower() == "credit")
         {
-            ui->creditlimitlabel->setText("Credit limit: " + creditLimit + " $");
-            ui->creditbalancelabel->setText("Credit: " + balance + " $");
+            ui->creditlimitlabel->setText("Credit limit: " + creditLimit + " €");
+            ui->creditbalancelabel->setText("Credit: " + balance + " €");
             ui->creditcardlabel->setText("Card: " + cardNumber);
             m_credit_id_account = id_account;
         }
