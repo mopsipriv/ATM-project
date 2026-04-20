@@ -62,6 +62,10 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
         border-radius: 10px;
         font-size: 14px;
     }
+    QPushButton#clearButton:hover{
+        border-color: #94a3b8;
+        color: #f1f5f9;
+    }
     QPushButton#continueButton {
         background-color: #3b82f6;
         color: white;
@@ -81,7 +85,7 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
         padding: 10px 20px;
         font-size: 13px;
     }
-    QPushButton#cancelButton:hover {
+    QPushButton#cancelButton:hover, QPushButton#cancelpinButton:hover, QPushButton#cancelOtrBtn:hover {
         border-color: #94a3b8;
         color: #f1f5f9;
     }
