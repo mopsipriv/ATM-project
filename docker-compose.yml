@@ -12,3 +12,18 @@ services:
       - "3306:3306"
     volumes:
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  backend:
+    build: ./backend
+    container_name: bank_backend_container
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_USER: user
+      DB_PASSWORD: user123
+      DB_NAME: bank_project
+      MY_SECRET: 703cb73e7ad660e4ecb29febe26f5862bb7aa9e608ad4fcaa432715e2a216ce2
