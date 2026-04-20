@@ -87,10 +87,11 @@ describe('POST /login', () => {
 
     const res = await request(app)
         .post('/login')
-        .send({ card_number: '1122', pin: '0000' });
+        .send({ card_number: '1122', pin: '1122' });
 
     expect(res.statusCode).toBe(401);
     expect(res.body.message).toBe('Card number and pin do not match');
     expect(bcrypt.compare).toHaveBeenCalled();
     });
+    
 });
