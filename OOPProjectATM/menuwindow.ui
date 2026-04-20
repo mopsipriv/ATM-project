@@ -415,8 +415,8 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="debitlabel">
    <property name="geometry">
     <rect>
-     <x>0</x>
-     <y>150</y>
+     <x>60</x>
+     <y>360</y>
      <width>41</width>
      <height>41</height>
     </rect>
@@ -467,14 +467,14 @@ color: rgb(230, 230, 230);</string>
     <string notr="true"/>
    </property>
    <property name="text">
-    <string>Debit</string>
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="creditlabel">
    <property name="geometry">
     <rect>
-     <x>0</x>
-     <y>210</y>
+     <x>20</x>
+     <y>300</y>
      <width>41</width>
      <height>41</height>
     </rect>
@@ -483,7 +483,7 @@ color: rgb(230, 230, 230);</string>
     <string notr="true"/>
    </property>
    <property name="text">
-    <string>Credit</string>
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="debitcardlabel">
@@ -505,9 +505,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="creditbalancelabel">
    <property name="geometry">
     <rect>
-     <x>50</x>
+     <x>10</x>
      <y>220</y>
-     <width>121</width>
+     <width>161</width>
      <height>20</height>
     </rect>
    </property>
@@ -537,9 +537,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="debitbalancelabel">
    <property name="geometry">
     <rect>
-     <x>50</x>
+     <x>10</x>
      <y>160</y>
-     <width>121</width>
+     <width>161</width>
      <height>20</height>
     </rect>
    </property>
@@ -554,9 +554,9 @@ color: rgb(230, 230, 230);</string>
    <property name="geometry">
     <rect>
      <x>0</x>
-     <y>190</y>
+     <y>180</y>
      <width>181</width>
-     <height>16</height>
+     <height>20</height>
     </rect>
    </property>
    <property name="orientation">
@@ -566,9 +566,9 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="creditlimitlabel">
    <property name="geometry">
     <rect>
-     <x>50</x>
+     <x>10</x>
      <y>240</y>
-     <width>121</width>
+     <width>161</width>
      <height>16</height>
     </rect>
    </property>
