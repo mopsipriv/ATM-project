@@ -75,6 +75,7 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
         padding: 8px 16px;
         font-size: 13px;
     }
+<<<<<<< HEAD
     QLineEdit#inputDepositAmount{
         background-color: #0f172a;
         color: #f1f5f9;
@@ -85,14 +86,17 @@ newDepositWindow::newDepositWindow(const QString &token,int accountId,QWidget *p
         font-weight: bold;
     }
     QPushButton#btnConfirmDeposit{
+=======
+    QPushButton#btnConfirmDeposit {
+>>>>>>> 306e9e8aa8a36988d00a1fca09464345fc7bebd0
         background-color: #3b82f6;
         color: white;
         border: none;
         border-radius: 8px;
-        padding: 12px;
-        font-weight: bold;
+        padding: 14px;
+        font-size: 15px;
     }
-    QPushButton#btnConfirmDeposit:hover{
+    QPushButton#btnConfirmDeposit:hover {
         background-color: #2563eb;
     }
 )");

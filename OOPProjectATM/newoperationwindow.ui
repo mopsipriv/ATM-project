@@ -22,6 +22,9 @@
      <height>581</height>
     </rect>
    </property>
+   <property name="lineWidth">
+    <number>0</number>
+   </property>
    <property name="currentIndex">
     <number>0</number>
    </property>
@@ -30,7 +33,7 @@
      <property name="geometry">
       <rect>
        <x>250</x>
-       <y>90</y>
+       <y>30</y>
        <width>371</width>
        <height>61</height>
       </rect>
@@ -43,6 +46,9 @@
      <property name="frameShape">
       <enum>QFrame::Shape::Box</enum>
      </property>
+     <property name="lineWidth">
+      <number>0</number>
+     </property>
      <property name="text">
       <string> Choose new operation</string>
      </property>
@@ -53,9 +59,9 @@
     <widget class="QPushButton" name="WithdrawBtn">
      <property name="geometry">
       <rect>
-       <x>30</x>
+       <x>130</x>
        <y>240</y>
-       <width>381</width>
+       <width>261</width>
        <height>111</height>
       </rect>
      </property>
@@ -71,9 +77,9 @@
     <widget class="QPushButton" name="DepositBtn">
      <property name="geometry">
       <rect>
-       <x>460</x>
+       <x>510</x>
        <y>240</y>
-       <width>381</width>
+       <width>261</width>
        <height>111</height>
       </rect>
      </property>
@@ -99,14 +105,27 @@
       <string>Back</string>
      </property>
     </widget>
+    <widget class="QLabel" name="subtitleLabel">
+     <property name="geometry">
+      <rect>
+       <x>370</x>
+       <y>80</y>
+       <width>221</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Select operation type</string>
+     </property>
+    </widget>
    </widget>
    <widget class="QWidget" name="page_2">
     <widget class="QPushButton" name="chooseDebitBtn">
      <property name="geometry">
       <rect>
-       <x>30</x>
+       <x>130</x>
        <y>240</y>
-       <width>381</width>
+       <width>261</width>
        <height>111</height>
       </rect>
      </property>
@@ -122,9 +141,9 @@
     <widget class="QPushButton" name="chooseCreditBtn">
      <property name="geometry">
       <rect>
-       <x>460</x>
+       <x>510</x>
        <y>240</y>
-       <width>381</width>
+       <width>261</width>
        <height>111</height>
       </rect>
      </property>
@@ -141,7 +160,7 @@
      <property name="geometry">
       <rect>
        <x>250</x>
-       <y>90</y>
+       <y>30</y>
        <width>371</width>
        <height>61</height>
       </rect>
@@ -149,10 +168,14 @@
      <property name="font">
       <font>
        <pointsize>20</pointsize>
+       <kerning>true</kerning>
       </font>
      </property>
      <property name="frameShape">
       <enum>QFrame::Shape::Box</enum>
+     </property>
+     <property name="lineWidth">
+      <number>0</number>
      </property>
      <property name="text">
       <string>Choose card</string>
@@ -172,6 +195,19 @@
      </property>
      <property name="text">
       <string>Back</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="subtitleLabel2">
+     <property name="geometry">
+      <rect>
+       <x>350</x>
+       <y>80</y>
+       <width>361</width>
+       <height>61</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Select account type to continue</string>
      </property>
     </widget>
    </widget>
