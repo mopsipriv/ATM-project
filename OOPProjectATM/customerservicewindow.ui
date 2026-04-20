@@ -184,26 +184,36 @@
    <property name="geometry">
     <rect>
      <x>400</x>
-     <y>10</y>
+     <y>20</y>
      <width>191</width>
      <height>41</height>
     </rect>
    </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+    </font>
+   </property>
    <property name="text">
-    <string>NEED HELP?</string>
+    <string>Need help?</string>
    </property>
   </widget>
   <widget class="QLabel" name="customerLabel">
    <property name="geometry">
     <rect>
      <x>330</x>
-     <y>70</y>
+     <y>60</y>
      <width>231</width>
      <height>20</height>
     </rect>
    </property>
+   <property name="font">
+    <font>
+     <pointsize>11</pointsize>
+    </font>
+   </property>
    <property name="text">
-    <string>CUSTOMER SERVICE</string>
+    <string>Contact our customer service!</string>
    </property>
   </widget>
  </widget>

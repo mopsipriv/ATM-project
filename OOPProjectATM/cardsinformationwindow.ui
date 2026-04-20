@@ -102,10 +102,10 @@
    <widget class="Line" name="line">
     <property name="geometry">
      <rect>
-      <x>0</x>
+      <x>10</x>
       <y>90</y>
-      <width>731</width>
-      <height>16</height>
+      <width>711</width>
+      <height>20</height>
      </rect>
     </property>
     <property name="orientation">
