@@ -32,9 +32,9 @@
     <widget class="QLabel" name="label_2">
      <property name="geometry">
       <rect>
-       <x>250</x>
-       <y>30</y>
-       <width>371</width>
+       <x>240</x>
+       <y>40</y>
+       <width>381</width>
        <height>61</height>
       </rect>
      </property>
@@ -77,7 +77,7 @@
     <widget class="QPushButton" name="DepositBtn">
      <property name="geometry">
       <rect>
-       <x>510</x>
+       <x>480</x>
        <y>240</y>
        <width>261</width>
        <height>111</height>
@@ -109,10 +109,15 @@
      <property name="geometry">
       <rect>
        <x>370</x>
-       <y>80</y>
-       <width>221</width>
+       <y>90</y>
+       <width>191</width>
        <height>51</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
      </property>
      <property name="text">
       <string>Select operation type</string>
@@ -141,7 +146,7 @@
     <widget class="QPushButton" name="chooseCreditBtn">
      <property name="geometry">
       <rect>
-       <x>510</x>
+       <x>480</x>
        <y>240</y>
        <width>261</width>
        <height>111</height>
@@ -159,10 +164,10 @@
     <widget class="QLabel" name="label">
      <property name="geometry">
       <rect>
-       <x>250</x>
-       <y>30</y>
+       <x>240</x>
+       <y>50</y>
        <width>371</width>
-       <height>61</height>
+       <height>41</height>
       </rect>
      </property>
      <property name="font">
@@ -200,11 +205,16 @@
     <widget class="QLabel" name="subtitleLabel2">
      <property name="geometry">
       <rect>
-       <x>350</x>
-       <y>80</y>
-       <width>361</width>
-       <height>61</height>
+       <x>330</x>
+       <y>90</y>
+       <width>271</width>
+       <height>51</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>11</pointsize>
+      </font>
      </property>
      <property name="text">
       <string>Select account type to continue</string>

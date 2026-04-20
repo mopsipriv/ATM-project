@@ -50,8 +50,8 @@
   <widget class="QLineEdit" name="inputFirstName">
    <property name="geometry">
     <rect>
-     <x>100</x>
-     <y>140</y>
+     <x>120</x>
+     <y>160</y>
      <width>251</width>
      <height>51</height>
     </rect>
@@ -60,8 +60,8 @@
   <widget class="QLabel" name="label_2">
    <property name="geometry">
     <rect>
-     <x>160</x>
-     <y>100</y>
+     <x>180</x>
+     <y>120</y>
      <width>141</width>
      <height>20</height>
     </rect>
@@ -82,8 +82,8 @@
   <widget class="QLabel" name="label_3">
    <property name="geometry">
     <rect>
-     <x>160</x>
-     <y>210</y>
+     <x>180</x>
+     <y>230</y>
      <width>141</width>
      <height>20</height>
     </rect>
@@ -104,8 +104,8 @@
   <widget class="QLineEdit" name="inputLastName">
    <property name="geometry">
     <rect>
-     <x>100</x>
-     <y>250</y>
+     <x>120</x>
+     <y>270</y>
      <width>251</width>
      <height>51</height>
     </rect>
@@ -114,8 +114,8 @@
   <widget class="QLabel" name="label_4">
    <property name="geometry">
     <rect>
-     <x>160</x>
-     <y>330</y>
+     <x>180</x>
+     <y>350</y>
      <width>141</width>
      <height>20</height>
     </rect>
@@ -136,8 +136,8 @@
   <widget class="QLineEdit" name="inputEmail">
    <property name="geometry">
     <rect>
-     <x>100</x>
-     <y>370</y>
+     <x>120</x>
+     <y>390</y>
      <width>251</width>
      <height>51</height>
     </rect>
@@ -146,8 +146,8 @@
   <widget class="QLabel" name="label_5">
    <property name="geometry">
     <rect>
-     <x>520</x>
-     <y>100</y>
+     <x>540</x>
+     <y>120</y>
      <width>141</width>
      <height>20</height>
     </rect>
@@ -168,8 +168,8 @@
   <widget class="QLineEdit" name="inputAddress">
    <property name="geometry">
     <rect>
-     <x>460</x>
-     <y>140</y>
+     <x>480</x>
+     <y>160</y>
      <width>251</width>
      <height>51</height>
     </rect>
@@ -178,8 +178,8 @@
   <widget class="QLabel" name="label_6">
    <property name="geometry">
     <rect>
-     <x>520</x>
-     <y>210</y>
+     <x>540</x>
+     <y>230</y>
      <width>141</width>
      <height>20</height>
     </rect>
@@ -200,8 +200,8 @@
   <widget class="QLineEdit" name="inputPhoneNumber">
    <property name="geometry">
     <rect>
-     <x>460</x>
-     <y>250</y>
+     <x>480</x>
+     <y>270</y>
      <width>251</width>
      <height>51</height>
     </rect>
@@ -210,8 +210,8 @@
   <widget class="QLabel" name="label_7">
    <property name="geometry">
     <rect>
-     <x>520</x>
-     <y>330</y>
+     <x>540</x>
+     <y>350</y>
      <width>141</width>
      <height>20</height>
     </rect>
@@ -232,8 +232,8 @@
   <widget class="QLineEdit" name="inputPassword">
    <property name="geometry">
     <rect>
-     <x>460</x>
-     <y>370</y>
+     <x>480</x>
+     <y>390</y>
      <width>251</width>
      <height>51</height>
     </rect>
@@ -264,10 +264,6 @@
    </property>
    <property name="geometry">
     <rect>
-     <x>0</x>
-     <y>540</y>
-     <width>131</width>
-     <height>41</height>
      <x>10</x>
      <y>530</y>
      <width>90</width>

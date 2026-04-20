@@ -24,6 +24,9 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
     ui->debitcardlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
     ui->debitlabel->setAttribute(Qt::WA_TransparentForMouseEvents);
 
+    ui->balanceFrame->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+    ui->line_5->setLineWidth(1);
+    ui->line_5->setFixedHeight(1);
     ui->line_5->setAttribute(Qt::WA_TransparentForMouseEvents);
 
     ui->creditbalancelabel->setAttribute(Qt::WA_TransparentForMouseEvents);
@@ -100,6 +103,19 @@ menuwindow::menuwindow(const QString &token, QWidget *parent) : QDialog(parent),
         background-color: #273548;
         border-color: #94a3b8;
     }
+    QFrame#balanceFrame {
+    background: transparent;
+    border: none;
+    }
+    QFrame#line_5 {
+    color: #334155;
+    background-color: #334155;
+    border: none;
+    min-height: 1px;
+    max-height: 1px;
+    height: 1px;
+    }
+
 )");
 
     //timer
