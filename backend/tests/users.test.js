@@ -48,4 +48,24 @@ describe('POST /users', () => {
     expect(res.statusCode).toBe(200);
     });
 
+    test('get one user returns 200',async () =>{
+        users.getOneUser.mockImplementationOnce((id,callback) => {
+            callback(null, [{id_user: 1,fname: 'Test' }]);
+        });
+
+    const res = await request(app)
+        .get('/users/1');
+    expect(res.statusCode).toBe(200);    
+    });
+
+    test('delete user returns 200', async () => {
+    users.delete.mockImplementationOnce((id,callback) => {
+        callback(null, [{affectedRows: 1}]);
+    });
+
+    const res = await request(app)
+        .delete('/users/1');
+    expect(res.statusCode).toBe(200);    
+    });
+
 });
