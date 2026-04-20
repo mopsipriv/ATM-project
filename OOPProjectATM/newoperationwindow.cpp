@@ -15,43 +15,76 @@ newOperationWindow::newOperationWindow(QString &token,QWidget *parent)
     ui->setupUi(this);
 
     this->setStyleSheet(R"(
-    Qnewoperationwindow {
-        background-color: #0f172a;
-    }
     QWidget {
         background-color: #0f172a;
     }
-    QLabel {
+    QLabel#label, QLabel#label_2 {
         color: #f1f5f9;
-    }
-
-    QPushButton#chooseDebitBtn, QPushButton#chooseCreditBtn, QPushButton#DepositBtn, QPushButton#WithdrawBtn {
-        background-color: #3b82f6;
-        color: white;
+        font-size: 22px;
+        font-weight: 500;
         border: none;
-        border-radius: 8px;
-        padding: 14px;
-        font-size: 15px;
     }
-
-    QPushButton#chooseDebitBtn:hover, QPushButton#chooseCreditBtn:hover, QPushButton#DepositBtn:hover, QPushButton#WithdrawBtn:hover {
-        background-color: #2563eb;
+    QPushButton#DepositBtn, QPushButton#WithdrawBtn {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 500;
     }
-
-    QPushButton#backBtn, QPushButton#backBtn1{
+    QPushButton#DepositBtn:hover, QPushButton#WithdrawBtn:hover {
+        background-color: #273548;
+        border-color: #3b82f6;
+    }
+    QPushButton#chooseDebitBtn, QPushButton#chooseCreditBtn {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+    QPushButton#chooseDebitBtn:hover, QPushButton#chooseCreditBtn:hover {
+        background-color: #273548;
+        border-color: #3b82f6;
+    }
+    QPushButton#backBtn, QPushButton#backBtn1 {
         background-color: transparent;
         color: #94a3b8;
         border: 1px solid #334155;
         border-radius: 8px;
-        padding: 10px;
+        padding: 10px 16px;
+        font-size: 13px;
     }
-
-    QPushButton#backBtn:hover, QPushButton#backBtn1:hover{
+    QPushButton#backBtn:hover, QPushButton#backBtn1:hover {
         border-color: #94a3b8;
         color: #f1f5f9;
+        background-color: #1e293b;
+    }
+    QLabel#subtitleLabel, QLabel#subtitleLabel2 {
+        color: #64748b;
+        font-size: 14px;
+        border: none;
     }
 )");
 
+    /*
+    QPushButton#chooseDebitBtn,  {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 500;
+    }
+    QPushButton#chooseCreditBtn {
+        background-color: #1e293b;
+        color: #f1f5f9;
+        border: 2px solid #3b82f6;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 500;
+     */
     apiClient = new ApiClient(this);
 
     QStringList tokenParts = m_token.split('.');

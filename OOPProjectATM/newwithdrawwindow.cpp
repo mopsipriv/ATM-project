@@ -17,118 +17,114 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
     ui->setupUi(this);
 
     this->setStyleSheet(R"(
-    QWidget#newWithdrawWindow {
+    QWidget {
         background-color: #0f172a;
     }
-
-    #newWithdrawWindow {
-        background-color: #0f172a;
-    }
-
-    QFrame {
-        background-color: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 12px;
-    }
-
     QLabel {
         color: #f1f5f9;
-        background-color: transparent;
-        border: none;
-        padding: 8px;
-        font-family: 'Segoe UI', sans-serif;
+        background: transparent;
+        font-size: 13px;
     }
-
+    QLabel#label {
+        color: #64748b;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
     QLabel#label_2 {
-        background-color: #1e293b;
-        border: 1px solid #334155;
-        border-radius: 10px;
-        padding: 10px;
+        color: #f1f5f9;
+        font-size: 22px;
+        font-weight: 500;
     }
-
-    QLineEdit#sumEdit {
-        background-color: #0f172a;
+    QLabel#sumLabel {
         color: #3b82f6;
-        border: 1px solid #3b82f6;
-        border-radius: 6px;
-        padding: 5px;
-        font-size: 14px;
-        font-weight: bold;
+        font-size: 32px;
+        font-weight: 500;
     }
-
-    QLineEdit#pinEdit {
-        background-color: #0f172a;
-        color: #3b82f6;
-        border: 1px solid #3b82f6;
-        border-radius: 6px;
-        padding: 5px;
-        font-size: 14px;
-        font-weight: bold;
-    }
-
-    QPushButton#twentyButton,
-    QPushButton#fortyButton,
-    QPushButton#fiftyButton,
-    QPushButton#hundredButton,
+    QPushButton#twentyButton, QPushButton#fortyButton,
+    QPushButton#fiftyButton, QPushButton#hundredButton,
     QPushButton#anotherButton {
         background-color: #1e293b;
         color: #f1f5f9;
         border: 1px solid #334155;
-        border-radius: 8px;
-        padding: 12px;
-        font-weight: bold;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
     }
-
-    QPushButton#twentyButton:hover,
-    QPushButton#fortyButton:hover,
-    QPushButton#fiftyButton:hover,
-    QPushButton#hundredButton:hover,
+    QPushButton#twentyButton:hover, QPushButton#fortyButton:hover,
+    QPushButton#fiftyButton:hover, QPushButton#hundredButton:hover,
     QPushButton#anotherButton:hover {
-        background-color: #334155;
         border-color: #3b82f6;
     }
-
-    QPushButton#continueButton,
-    QPushButton#confirmpinButton,
-    QPushButton#confirmSumButton {
+    QPushButton#clearButton {
+        background-color: transparent;
+        color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 10px;
+        font-size: 14px;
+    }
+    QPushButton#clearButton:hover{
+        border-color: #94a3b8;
+        color: #f1f5f9;
+    }
+    QPushButton#continueButton {
         background-color: #3b82f6;
         color: white;
         border: none;
         border-radius: 8px;
-        padding: 12px;
-        font-weight: bold;
+        padding: 10px 24px;
+        font-size: 13px;
     }
-
-    QPushButton#continueButton:hover,
-    QPushButton#confirmpinButton:hover,
-    QPushButton#confirmSumButton:hover {
+    QPushButton#continueButton:hover {
         background-color: #2563eb;
     }
-
-    QPushButton#continueButton:disabled,
-    QPushButton#confirmpinButton:disabled,
-    QPushButton#confirmSumButton:disabled {
-        background-color: #475569;
+    QPushButton#cancelButton {
+        background-color: transparent;
         color: #94a3b8;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 13px;
     }
-
-    QPushButton#cancelButton,
-    QPushButton#cancelpinButton,
-    QPushButton#cancelOtrBtn,
-    QPushButton#clearButton {
+    QPushButton#cancelButton:hover, QPushButton#cancelpinButton:hover, QPushButton#cancelOtrBtn:hover {
+        border-color: #94a3b8;
+        color: #f1f5f9;
+    }
+    QFrame#frame {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+    }
+    QFrame#frame_2 {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 10px;
+    }
+    QLineEdit#pinEdit, QLineEdit#sumEdit {
+        background-color: #0f172a;
+        color: #f1f5f9;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 14px;
+    }
+    QLineEdit#pinEdit:focus, QLineEdit#sumEdit:focus {
+        border-color: #3b82f6;
+    }
+    QPushButton#confirmpinButton, QPushButton#confirmSumButton {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 13px;
+    }
+    QPushButton#cancelpinButton, QPushButton#cancelOtrBtn {
         background-color: transparent;
         color: #94a3b8;
         border: 1px solid #334155;
         border-radius: 8px;
         padding: 10px;
-    }
-
-    QPushButton#cancelButton:hover,
-    QPushButton#clearButton:hover,
-    QPushButton#cancelpinButton:hover,
-    QPushButton#cancelOtrBtn:hover {
-        border-color: #94a3b8;
-        color: #f1f5f9;
+        font-size: 13px;
     }
 )");
     ui->frame->hide();
