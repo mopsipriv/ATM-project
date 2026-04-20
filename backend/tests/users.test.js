@@ -37,4 +37,15 @@ describe('POST /users', () => {
             });
         expect(res.statusCode).toBe(200);
     });
+
+    test('get all users returns 200', async () => {
+    users.getAllUsers.mockImplementationOnce((callback) => {
+        callback(null, [{ id_user: 1, fname: 'Test' }]);
+    });
+
+    const res = await request(app)
+        .get('/users');
+    expect(res.statusCode).toBe(200);
+    });
+
 });
