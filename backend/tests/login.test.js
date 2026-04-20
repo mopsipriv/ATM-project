@@ -7,6 +7,15 @@ jest.mock('../models/cardModel', () => ({
     resetAttempts: jest.fn(),
     updateAttempts: jest.fn()
 }));
+jest.mock('bcryptjs', () => ({
+    __esModule: true,
+    default: {
+        compare: jest.fn()
+    },
+    compare: jest.fn()
+}));
+
+const bcrypt = require('bcryptjs');
 
 const cards = require('../models/cardModel');
 
@@ -56,5 +65,32 @@ describe('POST /login', () => {
     expect(res.body.message).toBe('Card is locked');
     });
 
+    test('wrong pin returns 401', async () => {
+    cards.check_login.mockImplementationOnce((card, callback) => {
+        callback(null, [{
+                id_card: 1,
+                id_user: 1,
+                card_number: '1122',
+                locked: 0, 
+                pin_hash: 'abc',
+                attempts: 0
+        }]);
+    });
 
+    bcrypt.compare.mockImplementationOnce((pin, hash, callback) => {
+        callback(null,false);
+    });
+
+    cards.updateAttempts.mockImplementationOnce((id, attempts, locked, callback) => {
+        callback(null, {});
+    });
+
+    const res = await request(app)
+        .post('/login')
+        .send({ card_number: '1122', pin: '0000' });
+
+    expect(res.statusCode).toBe(401);
+    expect(res.body.message).toBe('Card number and pin do not match');
+    expect(bcrypt.compare).toHaveBeenCalled();
+    });
 });
