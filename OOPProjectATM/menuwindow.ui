@@ -32,7 +32,7 @@
    <property name="geometry">
     <rect>
      <x>700</x>
-     <y>170</y>
+     <y>160</y>
      <width>161</width>
      <height>71</height>
     </rect>
@@ -53,7 +53,7 @@
    <property name="geometry">
     <rect>
      <x>700</x>
-     <y>270</y>
+     <y>260</y>
      <width>161</width>
      <height>71</height>
     </rect>
@@ -69,9 +69,9 @@
    <property name="geometry">
     <rect>
      <x>0</x>
-     <y>140</y>
+     <y>130</y>
      <width>181</width>
-     <height>121</height>
+     <height>131</height>
     </rect>
    </property>
    <property name="styleSheet">
@@ -84,7 +84,7 @@
   <widget class="QPushButton" name="operationButton">
    <property name="geometry">
     <rect>
-     <x>360</x>
+     <x>350</x>
      <y>260</y>
      <width>181</width>
      <height>91</height>
@@ -281,7 +281,7 @@
    <property name="geometry">
     <rect>
      <x>700</x>
-     <y>370</y>
+     <y>360</y>
      <width>161</width>
      <height>71</height>
     </rect>
@@ -296,8 +296,8 @@
   <widget class="QLabel" name="balancelabel">
    <property name="geometry">
     <rect>
-     <x>0</x>
-     <y>110</y>
+     <x>20</x>
+     <y>100</y>
      <width>71</width>
      <height>21</height>
     </rect>
@@ -318,8 +318,8 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="menulabel">
    <property name="geometry">
     <rect>
-     <x>710</x>
-     <y>130</y>
+     <x>750</x>
+     <y>120</y>
      <width>71</width>
      <height>31</height>
     </rect>
@@ -473,7 +473,7 @@ color: rgb(230, 230, 230);</string>
   <widget class="QLabel" name="creditlabel">
    <property name="geometry">
     <rect>
-     <x>20</x>
+     <x>10</x>
      <y>300</y>
      <width>41</width>
      <height>41</height>
@@ -550,19 +550,6 @@ color: rgb(230, 230, 230);</string>
     <string>123 €</string>
    </property>
   </widget>
-  <widget class="Line" name="line_5">
-   <property name="geometry">
-    <rect>
-     <x>0</x>
-     <y>180</y>
-     <width>181</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="orientation">
-    <enum>Qt::Orientation::Horizontal</enum>
-   </property>
-  </widget>
   <widget class="QLabel" name="creditlimitlabel">
    <property name="geometry">
     <rect>
@@ -595,6 +582,35 @@ color: rgb(230, 230, 230);</string>
     <string/>
    </property>
   </widget>
+  <widget class="QFrame" name="balanceFrame">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>180</y>
+     <width>181</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+  </widget>
+  <widget class="Line" name="line_5">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>190</y>
+     <width>161</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="orientation">
+    <enum>Qt::Orientation::Horizontal</enum>
+   </property>
+  </widget>
   <zorder>balanceButton</zorder>
   <zorder>historyButton</zorder>
   <zorder>customerButton</zorder>
@@ -613,10 +629,11 @@ color: rgb(230, 230, 230);</string>
   <zorder>creditbalancelabel</zorder>
   <zorder>creditcardlabel</zorder>
   <zorder>debitbalancelabel</zorder>
-  <zorder>line_5</zorder>
   <zorder>creditlimitlabel</zorder>
   <zorder>label_datetime</zorder>
   <zorder>exitButton</zorder>
+  <zorder>balanceFrame</zorder>
+  <zorder>line_5</zorder>
  </widget>
  <resources/>
  <connections/>
