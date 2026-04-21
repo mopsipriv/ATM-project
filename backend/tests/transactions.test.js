@@ -68,6 +68,28 @@ describe('POST /transactions/withdraw', () => {
         .send({id_account:1,amount:'20'});
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({message: 'Withdraw successful'});
-    
+      });
+
+    test('ATM cannot dispense this amount with 20€ and 50€ notes 500', async() => {
+        transactionModel.withdraw.mockImplementationOnce((id_account,amount,callback) => {
+            callback(new Error("ATM cannot dispense this amount with 20€ and 50€ notes"));
+            });
+    const res = await request(app)
+        .post('/transactions/withdraw')
+        .send({id_account:1,amount:'45'});
+
+    expect(res.statusCode).toBe(500);
     });
+
+    test('Insufficient funds 500', async() => {
+        transactionModel.withdraw.mockImplementationOnce((id_account,amount,callback) => {
+            callback(new Error("Insufficient funds"));
+            });
+    const res = await request(app)
+        .post('/transactions/withdraw')
+        .send({id_account:1,amount:'50'});
+
+    expect(res.statusCode).toBe(500);
+    });
+
 });
