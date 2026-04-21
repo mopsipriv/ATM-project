@@ -26,4 +26,4 @@ services:
       DB_USER: user
       DB_PASSWORD: user123
       DB_NAME: bank_project
-      MY_SECRET: 703cb73e7ad660e4ecb29febe26f5862bb7aa9e608ad4fcaa432715e2a216ce2
+      MY_SECRET: ${MY_SECRET}

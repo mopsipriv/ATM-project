@@ -47,6 +47,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 | Database | MySQL 8.0 |
 | Container | Docker, Docker Compose |
 | API Docs | Swagger (OpenAPI 3.0) |
+| Testing | Jest, Supertest |
 
 ---
 
@@ -56,6 +57,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 - **Node.js** v18+
 - **Docker** with Docker Compose
 - **RFID reader** (MOD-RFID125) connected on COM3 and COM5
+- **Jest + Supertest** for running API tests
 
 ---
 
@@ -109,6 +111,26 @@ Open Qt Creator → **Open Project** → select the `OOPProjectATM` folder → b
 
 ---
 
+## Testing
+
+This project uses Jest and Supertest for automated API testing. Test files are located in backend/tests/.  
+
+### Running the tests locally  
+
+```bash
+cd backend
+npm test
+```
+
+### Test files  
+
+| File | What it tests |
+|---|---|
+| login.test.js | PIN authentication, JWT token issuing, failed login handling, card locking after 3 attempts |
+| transactions.test.js | Deposits and withdrawals, balance updates, invalid amount handling |
+| users.test.js | User creation, retrieval, update and deletion (CRUD) |
+| cards.test.js | Card registration, linking to accounts, CRUD operations |
+
 ## Project Structure
 
 ```
@@ -130,22 +152,27 @@ group_1/
 │   ├── profilewindow                 # View and edit user info
 │   └── customerservicewindow         # Customer service info screen
 │
-├── backend/                                                                                                  
-│   ├── app.js                        # Express app, route registration
-│   ├── db.js                         # MySQL connection pool
-│   ├── routes/
-│   │   ├── login.js                  # POST /login
-│   │   ├── users.js                  # CRUD /users
-│   │   ├── cards.js                  # CRUD /cards
-│   │   ├── accounts.js               # CRUD /accounts
-│   │   ├── transactions.js           # Deposit / Withdraw
-│   │   └── logs.js                   # Transaction history
-│   ├── models/                       # Database query logic
-│   ├── middleware/auth.js            # JWT verification middleware
-│   └── docs/openapi.js               # Swagger API definition
-│ 
+├── backend/                                                                                        
+│   │   ├── app.js                    # Express app, route registration
+│   │   ├── db.js                     # MySQL connection pool
+│   │   ├── routes/
+│   │   │   ├── login.js              # POST /login
+│   │   │   ├── users.js              # CRUD /users
+│   │   │   ├── cards.js              # CRUD /cards
+│   │   │   ├── accounts.js           # CRUD /accounts
+│   │   │   ├── transactions.js       # Deposit / Withdraw
+│   │   │   └── logs.js               # Transaction history
+│   │   ├── models/                   # Database query logic
+│   │   ├── middleware/auth.js        # JWT verification middleware
+│   │       └── docs/openapi.js       # Swagger API definition
+│   ├── tests/
+│       ├── login.test.js             # Auth endpoint tests
+│       ├── transactions.test.js      # Deposit / Withdraw tests
+│       ├── users.test.js             # User CRUD tests
+│       └── cards.test.js             # Card CRUD tests
+│
 │── database/
-     └── init.sql             # Database schema
+    └── init.sql                      # Database schema
 ```
 
 ---
@@ -155,6 +182,24 @@ group_1/
 Full interactive documentation: **`http://localhost:3000/api-docs`**
 
 ---
+
+## CI/CD  
+
+This project uses GitHub Actions for continuous integration and Render for continuous deployment.
+
+### Pipeline overview
+
+Every push to the repository automatically triggers the following pipeline:
+
+- **Checkout** — GitHub Actions checks out the latest code on an Ubuntu runner
+- **Docker start** — spins up the full environment using Docker Compose
+- **Run tests** — executes npm test inside the backend container via docker compose exec backend npm test
+- **Docker shutdown** — tears down the Docker environment after tests complete
+- **Deploy** — if tests pass, Render automatically redeploys the latest backend
+
+### Workflow file  
+
+The GitHub Actions configuration is located at .github/workflows/node.js.yml
 
 ## Database Schema
 
