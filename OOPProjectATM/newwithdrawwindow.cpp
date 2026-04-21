@@ -77,6 +77,10 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
     QPushButton#continueButton:hover {
         background-color: #2563eb;
     }
+    QPushButton#continueButton:disabled {
+        background-color: #334155;
+        color: #94a3b8;
+    }
     QPushButton#cancelButton {
         background-color: transparent;
         color: #94a3b8;
@@ -117,6 +121,13 @@ newWithdrawWindow::newWithdrawWindow(QString &token, int &idAccount, QWidget *pa
         border-radius: 8px;
         padding: 10px;
         font-size: 13px;
+    }
+    QPushButton#confirmpinButton:hover, QPushButton#confirmSumButton:hover {
+        background-color: #2563eb;
+    }
+    QPushButton#confirmpinButton:disabled, QPushButton#confirmSumButton:disabled {
+        background-color: #334155;
+        color: #94a3b8;
     }
     QPushButton#cancelpinButton, QPushButton#cancelOtrBtn {
         background-color: transparent;
@@ -333,7 +344,7 @@ void newWithdrawWindow::on_confirmSumButton_clicked()
     }
     else
     {
-        ui->sumLabel->setText("Incorrect amount!");
+        ui->errorLabel2->setText("Incorrect amount!");
         ui->sumEdit->clear();
     }
 }
