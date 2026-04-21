@@ -28,9 +28,9 @@
   <widget class="QLabel" name="label">
    <property name="geometry">
     <rect>
-     <x>360</x>
+     <x>350</x>
      <y>10</y>
-     <width>231</width>
+     <width>221</width>
      <height>41</height>
     </rect>
    </property>
@@ -60,10 +60,10 @@
   <widget class="QPushButton" name="twentyButton">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>250</y>
-     <width>121</width>
-     <height>101</height>
+     <x>100</x>
+     <y>170</y>
+     <width>200</width>
+     <height>71</height>
     </rect>
    </property>
    <property name="text">
@@ -73,10 +73,10 @@
   <widget class="QPushButton" name="fortyButton">
    <property name="geometry">
     <rect>
-     <x>240</x>
-     <y>250</y>
-     <width>121</width>
-     <height>101</height>
+     <x>330</x>
+     <y>170</y>
+     <width>200</width>
+     <height>71</height>
     </rect>
    </property>
    <property name="text">
@@ -136,10 +136,10 @@
   <widget class="QPushButton" name="fiftyButton">
    <property name="geometry">
     <rect>
-     <x>400</x>
-     <y>250</y>
-     <width>121</width>
-     <height>101</height>
+     <x>560</x>
+     <y>170</y>
+     <width>200</width>
+     <height>71</height>
     </rect>
    </property>
    <property name="text">
@@ -199,10 +199,10 @@
   <widget class="QPushButton" name="anotherButton">
    <property name="geometry">
     <rect>
-     <x>240</x>
-     <y>370</y>
-     <width>121</width>
-     <height>101</height>
+     <x>330</x>
+     <y>280</y>
+     <width>200</width>
+     <height>71</height>
     </rect>
    </property>
    <property name="text">
@@ -212,10 +212,10 @@
   <widget class="QPushButton" name="hundredButton">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>370</y>
-     <width>121</width>
-     <height>101</height>
+     <x>100</x>
+     <y>280</y>
+     <width>200</width>
+     <height>71</height>
     </rect>
    </property>
    <property name="text">
@@ -225,8 +225,8 @@
   <widget class="QLabel" name="label_3">
    <property name="geometry">
     <rect>
-     <x>130</x>
-     <y>260</y>
+     <x>190</x>
+     <y>170</y>
      <width>41</width>
      <height>31</height>
     </rect>
@@ -238,8 +238,8 @@
   <widget class="QLabel" name="label_4">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>260</y>
+     <x>420</x>
+     <y>170</y>
      <width>41</width>
      <height>31</height>
     </rect>
@@ -251,8 +251,8 @@
   <widget class="QLabel" name="label_5">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>260</y>
+     <x>650</x>
+     <y>170</y>
      <width>41</width>
      <height>31</height>
     </rect>
@@ -264,8 +264,8 @@
   <widget class="QLabel" name="label_6">
    <property name="geometry">
     <rect>
-     <x>120</x>
-     <y>380</y>
+     <x>180</x>
+     <y>280</y>
      <width>51</width>
      <height>31</height>
     </rect>
@@ -277,8 +277,8 @@
   <widget class="QLabel" name="label_7">
    <property name="geometry">
     <rect>
-     <x>290</x>
-     <y>380</y>
+     <x>420</x>
+     <y>270</y>
      <width>41</width>
      <height>31</height>
     </rect>
@@ -287,165 +287,13 @@
     <string>....</string>
    </property>
   </widget>
-  <widget class="QFrame" name="frame">
-   <property name="geometry">
-    <rect>
-     <x>540</x>
-     <y>190</y>
-     <width>301</width>
-     <height>281</height>
-    </rect>
-   </property>
-   <property name="frameShape">
-    <enum>QFrame::Shape::StyledPanel</enum>
-   </property>
-   <property name="frameShadow">
-    <enum>QFrame::Shadow::Raised</enum>
-   </property>
-   <widget class="QLabel" name="label_8">
-    <property name="geometry">
-     <rect>
-      <x>80</x>
-      <y>40</y>
-      <width>161</width>
-      <height>51</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>Enter your PIN code</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="cancelpinButton">
-    <property name="geometry">
-     <rect>
-      <x>10</x>
-      <y>228</y>
-      <width>90</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="palette">
-     <palette>
-      <active>
-       <colorrole role="Button">
-        <brush brushstyle="SolidPattern">
-         <color alpha="255">
-          <red>255</red>
-          <green>0</green>
-          <blue>0</blue>
-         </color>
-        </brush>
-       </colorrole>
-      </active>
-      <inactive>
-       <colorrole role="Button">
-        <brush brushstyle="SolidPattern">
-         <color alpha="255">
-          <red>255</red>
-          <green>0</green>
-          <blue>0</blue>
-         </color>
-        </brush>
-       </colorrole>
-      </inactive>
-      <disabled>
-       <colorrole role="Button">
-        <brush brushstyle="SolidPattern">
-         <color alpha="255">
-          <red>255</red>
-          <green>0</green>
-          <blue>0</blue>
-         </color>
-        </brush>
-       </colorrole>
-      </disabled>
-     </palette>
-    </property>
-    <property name="text">
-     <string>Cancel</string>
-    </property>
-   </widget>
-   <widget class="QPushButton" name="confirmpinButton">
-    <property name="geometry">
-     <rect>
-      <x>200</x>
-      <y>228</y>
-      <width>90</width>
-      <height>41</height>
-     </rect>
-    </property>
-    <property name="palette">
-     <palette>
-      <active>
-       <colorrole role="Button">
-        <brush brushstyle="SolidPattern">
-         <color alpha="255">
-          <red>0</red>
-          <green>85</green>
-          <blue>255</blue>
-         </color>
-        </brush>
-       </colorrole>
-      </active>
-      <inactive>
-       <colorrole role="Button">
-        <brush brushstyle="SolidPattern">
-         <color alpha="255">
-          <red>0</red>
-          <green>85</green>
-          <blue>255</blue>
-         </color>
-        </brush>
-       </colorrole>
-      </inactive>
-      <disabled>
-       <colorrole role="Button">
-        <brush brushstyle="SolidPattern">
-         <color alpha="255">
-          <red>0</red>
-          <green>85</green>
-          <blue>255</blue>
-         </color>
-        </brush>
-       </colorrole>
-      </disabled>
-     </palette>
-    </property>
-    <property name="text">
-     <string>Confirm</string>
-    </property>
-   </widget>
-   <widget class="QLineEdit" name="pinEdit">
-    <property name="geometry">
-     <rect>
-      <x>90</x>
-      <y>100</y>
-      <width>131</width>
-      <height>41</height>
-     </rect>
-    </property>
-   </widget>
-   <widget class="QLabel" name="errorLabel">
-    <property name="geometry">
-     <rect>
-      <x>50</x>
-      <y>150</y>
-      <width>211</width>
-      <height>51</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string/>
-    </property>
-   </widget>
-  </widget>
   <widget class="QPushButton" name="clearButton">
    <property name="geometry">
     <rect>
-     <x>400</x>
-     <y>370</y>
-     <width>121</width>
-     <height>101</height>
+     <x>560</x>
+     <y>280</y>
+     <width>200</width>
+     <height>71</height>
     </rect>
    </property>
    <property name="text">
@@ -471,8 +319,8 @@
   <widget class="QFrame" name="frame_2">
    <property name="geometry">
     <rect>
-     <x>90</x>
-     <y>250</y>
+     <x>190</x>
+     <y>350</y>
      <width>431</width>
      <height>221</height>
     </rect>
@@ -512,8 +360,8 @@
      <rect>
       <x>150</x>
       <y>10</y>
-      <width>113</width>
-      <height>28</height>
+      <width>151</width>
+      <height>51</height>
      </rect>
     </property>
    </widget>
@@ -665,6 +513,174 @@
     </property>
     <property name="text">
      <string>Cancel</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="errorLabel2">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>140</y>
+      <width>271</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignmentFlag::AlignCenter</set>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QFrame" name="frame">
+   <property name="geometry">
+    <rect>
+     <x>260</x>
+     <y>260</y>
+     <width>301</width>
+     <height>281</height>
+    </rect>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QLabel" name="label_8">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>20</y>
+      <width>161</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Enter your PIN code</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="cancelpinButton">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>228</y>
+      <width>90</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="palette">
+     <palette>
+      <active>
+       <colorrole role="Button">
+        <brush brushstyle="SolidPattern">
+         <color alpha="255">
+          <red>255</red>
+          <green>0</green>
+          <blue>0</blue>
+         </color>
+        </brush>
+       </colorrole>
+      </active>
+      <inactive>
+       <colorrole role="Button">
+        <brush brushstyle="SolidPattern">
+         <color alpha="255">
+          <red>255</red>
+          <green>0</green>
+          <blue>0</blue>
+         </color>
+        </brush>
+       </colorrole>
+      </inactive>
+      <disabled>
+       <colorrole role="Button">
+        <brush brushstyle="SolidPattern">
+         <color alpha="255">
+          <red>255</red>
+          <green>0</green>
+          <blue>0</blue>
+         </color>
+        </brush>
+       </colorrole>
+      </disabled>
+     </palette>
+    </property>
+    <property name="text">
+     <string>Cancel</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="confirmpinButton">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>228</y>
+      <width>90</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="palette">
+     <palette>
+      <active>
+       <colorrole role="Button">
+        <brush brushstyle="SolidPattern">
+         <color alpha="255">
+          <red>0</red>
+          <green>85</green>
+          <blue>255</blue>
+         </color>
+        </brush>
+       </colorrole>
+      </active>
+      <inactive>
+       <colorrole role="Button">
+        <brush brushstyle="SolidPattern">
+         <color alpha="255">
+          <red>0</red>
+          <green>85</green>
+          <blue>255</blue>
+         </color>
+        </brush>
+       </colorrole>
+      </inactive>
+      <disabled>
+       <colorrole role="Button">
+        <brush brushstyle="SolidPattern">
+         <color alpha="255">
+          <red>0</red>
+          <green>85</green>
+          <blue>255</blue>
+         </color>
+        </brush>
+       </colorrole>
+      </disabled>
+     </palette>
+    </property>
+    <property name="text">
+     <string>Confirm</string>
+    </property>
+   </widget>
+   <widget class="QLineEdit" name="pinEdit">
+    <property name="geometry">
+     <rect>
+      <x>80</x>
+      <y>100</y>
+      <width>151</width>
+      <height>51</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="errorLabel">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>150</y>
+      <width>211</width>
+      <height>51</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
     </property>
    </widget>
   </widget>

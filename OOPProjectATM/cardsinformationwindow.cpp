@@ -20,7 +20,46 @@ cardsInformationWindow::cardsInformationWindow(const QString &token, const QStri
     QWidget {
         background-color: #0f172a;
     }
+    QLabel#accountTypeLabel1 {
+        color: #94a3b8;
+    }
+    QLabel#cardIdLabel1 {
+        color: #94a3b8;
+    }
+    QLabel#accountTypeLabel2 {
+        color: #94a3b8;
+    }
+    QLabel#cardIdLabel2 {
+        color: #94a3b8;
+    }
+    QLabel#creditLimitLabel {
+        color: #94a3b8;
+    }
+        QLabel#currencyAmountLabel3 {
+        color: #c3ccd4;
+    }
+    QFrame#line {
+        color: #94a3b8;
+        background-color: #2d3748;
+        border: none;
+        max-height: 1px;
+    }
+    QFrame#frame {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 14px;
+    }
+    QFrame#frame_2 {
+        background-color: #1e293b;
+        border: 1px solid #334155;
+        border-radius: 8px;
+        padding: 12px;
+        font-size: 14px;
+    }
     QLabel {
+        background-color: transparent;
         color: #f1f5f9;
     }
     QPushButton#createNewCardButton {
@@ -100,7 +139,7 @@ void cardsInformationWindow::handleAccountInfoReceived(const QJsonArray &info)
     ui->currencyAMountLabel2->setText("0");
 
     ui->creditLimitLabel->setText("-");
-    ui->cardIdLabel3->setText("-");
+    //ui->cardIdLabel3->setText("-");
     ui->currencyAmountLabel3->setText("0");
 
     for (const QJsonValue &val : info)
@@ -124,7 +163,7 @@ void cardsInformationWindow::handleAccountInfoReceived(const QJsonArray &info)
             ui->currencyAMountLabel2->setText(balance + " €");
 
             ui->creditLimitLabel->setText("Credit limit");
-            ui->cardIdLabel3->setText("Card: " + cardNumber);
+           // ui->cardIdLabel3->setText("Card: " + cardNumber);
             ui->currencyAmountLabel3->setText(creditLimit + " €");
         }
     }

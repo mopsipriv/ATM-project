@@ -1,0 +1,24 @@
+name:  Node.js CI
+
+on: [push]
+
+jobs:
+    test-environment:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: starts container
+              run: docker compose up -d --build
+
+            - name: wait for backend startup
+              run: sleep 15 
+
+            - name: runs test on backend
+              run: docker compose exec -T backend npm test
+
+            - name: close container
+              if: always() 
+              run: docker compose down
+
+

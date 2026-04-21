@@ -46,7 +46,7 @@ router.put('/:id', function(request, response) {
     });
 });
 
-router.patch('/:id/password', function(request, response) { // Исправил опечатку в пути "password"
+router.patch('/:id/password', function(request, response) { 
     users.updatePassword(request.params.id, request.body, function(err, result) {
         if (err) {
             response.status(500).json(err);
