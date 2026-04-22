@@ -1,0 +1,48 @@
+name:  QT release
+
+on: 
+  push:
+    tags: 
+      - 'v*'
+
+jobs:
+    test-environment:
+        runs-on: windows-latest
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: install qt
+              uses: jurplel/install-qt-action@v4
+              with:
+                version: '6.11.0'
+                host: 'windows'
+                target: 'desktop'
+                arch: 'win64_mingw'
+                modules: 'qtserialport'
+            
+            - name: configure cmake
+              run: cmake -S OOPProjectATM -B build -DCMAKE_BUILD_TYPE=Release
+
+            - name: run cmake
+              run: cmake --build build --config Release
+
+            - name: packing
+              run: windeployqt build/Release/OOPProjectATM.exe
+                
+            - name: zip
+              run: Compress-Archive -path build/Release/* -DestinationPath OOPProjectATM.zip 
+
+            - name: qt release
+              uses: softprops/action-gh-release@v2
+              with: 
+                files: OOPProjectATM.zip
+
+
+
+
+
+
+    
+
+
+
