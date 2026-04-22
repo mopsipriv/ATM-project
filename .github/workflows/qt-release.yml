@@ -17,11 +17,11 @@ jobs:
                 version: '6.10.0'
                 host: 'windows'
                 target: 'desktop'
-                arch: 'win64_mingw'
+                arch: 'win64_msvc2019_64'
                 modules: 'qtserialport'
             
             - name: configure cmake
-              run: cmake -S OOPProjectATM -B build -DCMAKE_BUILD_TYPE=Release
+              run: cmake -S OOPProjectATM -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="/Zc:__cplusplus"
 
             - name: run cmake
               run: cmake --build build --config Release
