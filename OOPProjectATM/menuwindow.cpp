@@ -270,6 +270,8 @@ void menuwindow::on_operationButton_clicked()
 void menuwindow::on_exitButton_clicked()
 {
     pQtimer->stop();
+    MainWindow *mainWin = new MainWindow();
+    mainWin->show();
     this->deleteLater();
 }
 
