@@ -47,6 +47,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 | Database | MySQL 8.0 |
 | Container | Docker, Docker Compose |
 | API Docs | Swagger (OpenAPI 3.0) |
+| Testing | Jest, Supertest |
 
 ---
 
@@ -56,6 +57,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 - **Node.js** v18+
 - **Docker** with Docker Compose
 - **RFID reader** (MOD-RFID125) connected on COM3 and COM5
+- **Jest + Supertest** for running API tests
 
 ---
 
@@ -68,17 +70,7 @@ git clone https://github.com/tvt25spo-bank/group_1.git
 cd group_1
 ```
 
-### 2. Start the database
-
-Run Docker with administrator permissions:
-
-```bash
-docker-compose up -d
-```
-
-This starts MySQL 8.0 and automatically initializes the schema from `database/init.sql`.
-
-### 3. Configure environment
+### 2. Configure environment
 
 Create a `.env` file in the `backend/` folder:
 
@@ -90,24 +82,58 @@ DB_PASSWORD=user123
 DB_NAME=bank_project
 ```
 
-### 4. Start the backend
+### 3. Start the database and backend
+
+Run Docker with administrator permissions:
 
 ```bash
-cd backend
-npm install
-npm start
+docker-compose up -d
 ```
+
+This starts MySQL 8.0 and Node.js backend automatically. Database schema is initialized from `database/init.sql`.
 
 - API: `http://localhost:3000`
 - Swagger docs: `http://localhost:3000/api-docs`
 
-### 5. Open the frontend in Qt Creator
+
+### 4. Open the frontend in Qt Creator
 
 Open Qt Creator → **Open Project** → select the `OOPProjectATM` folder → build and run.
 
 > The backend must be running before launching the frontend.
 
 ---
+
+## Testing
+
+Backend API is tested using **Jest** and **Supertest** with mock functions — no real database connection required.
+
+### Running the tests locally  
+
+```bash
+cd backend
+npm test
+```
+
+
+### Test files
+
+| File | What it tests |
+|---|---|
+| `login.test.js` | Empty fields → 400, card not found → 401, card locked → 401, wrong PIN → 401 |
+| `users.test.js` | Create user → 200, get all users → 200, get one user → 200, delete user → 200 |
+| `transactions.test.js` | Deposit → 200, negative amount → 400, withdraw → 200, invalid amount → 500, insufficient funds → 500 |
+| `cards.test.js` | Get all cards → 200, get one card → 200, card not found → 404, create card → 201, create card missing fields → 400 |
+
+### Mocked modules
+
+| Module | Mocked functions |
+|---|---|
+| `cardModel` | `check_login`, `resetAttempts`, `updateAttempts`, `getAll`, `getOne`, `add`, `update`, `remove` |
+| `user_model` | `add`, `getAllUsers`, `getOneUser`, `delete`, `update` |
+| `transaction_model` | `deposit`, `withdraw`, `getAll`, `getOne`, `delete`, `update` |
+| `bcryptjs` | `compare` |
+| `auth middleware` | JWT verification bypass for testing |
 
 ## Project Structure
 
@@ -130,22 +156,32 @@ group_1/
 │   ├── profilewindow                 # View and edit user info
 │   └── customerservicewindow         # Customer service info screen
 │
-├── backend/                                                                                                  
-│   ├── app.js                        # Express app, route registration
-│   ├── db.js                         # MySQL connection pool
-│   ├── routes/
-│   │   ├── login.js                  # POST /login
-│   │   ├── users.js                  # CRUD /users
-│   │   ├── cards.js                  # CRUD /cards
-│   │   ├── accounts.js               # CRUD /accounts
-│   │   ├── transactions.js           # Deposit / Withdraw
-│   │   └── logs.js                   # Transaction history
-│   ├── models/                       # Database query logic
-│   ├── middleware/auth.js            # JWT verification middleware
-│   └── docs/openapi.js               # Swagger API definition
-│ 
+├── backend/                                                                                        
+│   │   ├── app.js                    # Express app, route registration
+│   │   ├── db.js                     # MySQL connection pool
+│   │   ├── Dockerfile                # Docker image configuration for backend
+│   │   ├── .dockerignore             # Files excluded from Docker build
+│   │   ├── routes/
+│   │   │   ├── login.js              # POST /login
+│   │   │   ├── users.js              # CRUD /users
+│   │   │   ├── cards.js              # CRUD /cards
+│   │   │   ├── accounts.js           # CRUD /accounts
+│   │   │   ├── transactions.js       # Deposit / Withdraw
+│   │   │   └── logs.js               # Transaction history
+│   │   ├── models/                   # Database query logic
+│   │   ├── middleware/auth.js        # JWT verification middleware
+│   │       └── docs/openapi.js       # Swagger API definition
+│   ├── tests/
+│       ├── login.test.js             # Auth endpoint tests
+│       ├── transactions.test.js      # Deposit / Withdraw tests
+│       ├── users.test.js             # User CRUD tests
+│       └── cards.test.js             # Card CRUD tests
+│
 │── database/
-     └── init.sql             # Database schema
+│   └── init.sql                      # Database schema
+├── .github/
+│   └── workflows/
+│       └── backend-test.yml          # GitHub Actions CI/CD pipeline
 ```
 
 ---
@@ -155,6 +191,24 @@ group_1/
 Full interactive documentation: **`http://localhost:3000/api-docs`**
 
 ---
+
+## CI/CD  
+
+This project uses GitHub Actions for continuous integration and Render for continuous deployment.
+
+### Pipeline overview
+
+Every push to the repository automatically triggers the following pipeline:
+
+- **Checkout** — GitHub Actions checks out the latest code on an Ubuntu runner
+- **Docker start** — spins up the full environment using Docker Compose
+- **Run tests** — executes npm test inside the backend container via docker compose exec backend npm test
+- **Docker shutdown** — tears down the Docker environment after tests complete
+- **Deploy** — if tests pass, Render automatically redeploys the latest backend
+
+### Workflow file  
+
+The GitHub Actions configuration is located at .github/workflows/backend-test.yml
 
 ## Database Schema
 

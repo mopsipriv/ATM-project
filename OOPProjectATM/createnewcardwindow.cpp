@@ -133,6 +133,7 @@ createNewCardWindow::createNewCardWindow(int userId, bool isFromRegister, const 
     connect(apiClient, &ApiClient::cardCreationSuccess, this, [this]()
     {
         pQtimer->stop();
+        m_rfidReader->close();
         ui->createNewCardWindowLabel->setText("Card creation successful!");
         qDebug() << "Card creation successful!";
         
