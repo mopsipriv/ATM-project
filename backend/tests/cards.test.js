@@ -76,11 +76,6 @@ describe('cards route test', () =>
 
     test('create card failed returns 400', async () => 
     {
-        cards.add.mockImplementationOnce((card, callback) => 
-        {
-            callback(new Error('card_number, pin and id_user are required'), null);
-        });
-
         const res = await request(app)
             .post('/cards')
             .send({ });
@@ -90,7 +85,7 @@ describe('cards route test', () =>
 
     test('create card successfully returns 201', async () => 
     {
-        cards.add.mockImplementationOnce((data, callback) => 
+        cards.add.mockImplementationOnce((card, callback) => 
         {
             callback(null, { insertId: 1 });
         });
@@ -101,5 +96,96 @@ describe('cards route test', () =>
         expect(res.statusCode).toBe(201);
         expect(res.body.message).toBe('Card created');
         expect(res.body.id_card).toBe(1);
+    });
+
+    test('update card successfully returns 200', async () => 
+    {
+        cards.update.mockImplementationOnce((id_card, card, callback) => 
+        {
+            callback(null, { affectedRows: 1 });
+        });
+
+        const res = await request(app)
+            .put('/cards/1')
+            .send({ card_number: '2211', pin: '2211', locked: 0, id_user: 1 });
+        expect(res.body.message).toBe('Card updated');
+        expect(res.statusCode).toBe(200);
+    });
+
+    test('update card not found returns 404', async () => 
+    {
+        cards.update.mockImplementationOnce((id_card, card, callback) => 
+        {
+            callback(null, { affectedRows: 0 });
+        });
+
+        const res = await request(app)
+            .put('/cards/999')
+            .send({ card_number: '2211', pin: '2211', locked: 0, id_user: 1 });
+        expect(res.body.error).toBe('Card not found');
+        expect(res.statusCode).toBe(404);
+    });
+
+    test('update card failed returns 400', async () => 
+    {
+        const res = await request(app)
+            .put('/cards/1')
+            .send({ });
+        expect(res.statusCode).toBe(400);
+        expect(res.body.error).toBe('card_number, pin and id_user are required');
+    });
+
+    test('unlock card successfully returns 200', async () =>
+    {
+        cards.resetAttempts.mockImplementationOnce((id_card, callback) =>
+        {
+            callback(null, { affectedRows: 1 });
+        });
+
+        const res = await request(app)
+            .put('/cards/1/unlock')
+            .send();
+        expect(res.body.message).toBe('Card unlocked successfully');
+        expect(res.statusCode).toBe(200);
+    });
+
+    test('unlock card not found returns 404', async () =>
+    {
+        cards.resetAttempts.mockImplementationOnce((id_card, callback) =>
+        {
+            callback(null, { affectedRows: 0 });
+        });
+
+        const res = await request(app)
+            .put('/cards/999/unlock')
+            .send();
+        expect(res.statusCode).toBe(404);
+        expect(res.body.error).toBe('Card not found');
+    });
+
+    test('delete card successfully returns 200', async () => 
+    {
+        cards.remove.mockImplementationOnce((id_card, callback) => 
+        {
+            callback(null, { affectedRows: 1 });
+        });
+
+        const res = await request(app)
+            .delete('/cards/1');
+        expect(res.body.message).toBe('Card deleted');
+        expect(res.statusCode).toBe(200);
+    });
+
+    test('delete card not found returns 404', async () => 
+    {
+        cards.remove.mockImplementationOnce((id_card, callback) => 
+        {
+            callback(null, { affectedRows: 0 });
+        });
+
+        const res = await request(app)
+            .delete('/cards/999');
+        expect(res.body.error).toBe('Card not found');
+        expect(res.statusCode).toBe(404);
     });
 });
