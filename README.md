@@ -181,6 +181,7 @@ group_1/
 │   └── init.sql                      # Database schema
 ├── .github/
 │   └── workflows/
+│       ├── qt-release.yml            # GitHub Actions CI/CD
 │       └── backend-test.yml          # GitHub Actions CI/CD pipeline
 ```
 
