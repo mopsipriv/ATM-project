@@ -34,6 +34,8 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 - **RFID card scanning** — physical card reader support via serial port (COM3 and COM5)
 - **Full CRUD** — all database tables have complete Create/Read/Update/Delete API endpoints
 - **Swagger docs** — interactive API documentation at `/api-docs`
+- **Automated testing** — backend API tested with Jest and Supertest using mock functions
+- **CI/CD** — GitHub Actions automatically runs tests on every push to the repository
 
 ---
 
@@ -48,6 +50,7 @@ A fully functional ATM prototype. The Qt C++ desktop application communicates wi
 | Container | Docker, Docker Compose |
 | API Docs | Swagger (OpenAPI 3.0) |
 | Testing | Jest, Supertest |
+| CI/CD | GitHub Actions |
 
 ---
 
